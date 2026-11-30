@@ -1,0 +1,10 @@
+{
+  "table_height": 0.45,
+  "object_x": 0.42,
+  "object_y": 0.08,
+  "object_half_size": 0.022,
+  "object_mass": 0.08,
+  "object_friction": 1.2,
+  "lift_height": 0.16,
+  "timestep": 0.002
+}

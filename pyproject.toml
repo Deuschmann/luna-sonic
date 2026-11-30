@@ -11,6 +11,7 @@ dependencies = []
 
 [project.optional-dependencies]
 luna = ["openai>=2.0"]
+sim = ["numpy>=1.26,<3", "mujoco>=3.6,<4", "onnxruntime>=1.23,<2", "PyYAML>=6"]
 
 [tool.setuptools.packages.find]
 include = ["luna_sonic*"]
