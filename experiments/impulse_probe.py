@@ -56,6 +56,18 @@ class Experiment:
             return final, estimates
         self.trace = trace
 
+        @jax.jit
+        def fresh_three(key, observation):
+            noise = jax.random.normal(key, (8, 8, 6))
+            observations = jnp.repeat(observation[None], 8, axis=0)
+            def body(carry, _):
+                actions, tau = carry
+                velocity = self.policy(observations, actions, tau)
+                return (actions + velocity/3, tau + 1/3), actions + (1-tau)*velocity
+            (final, _), estimates = jax.lax.scan(body, (noise, 0.), None, length=3)
+            return final, estimates
+        self.fresh_three = fresh_three
+
         def advance_one(carry, actions):
             def body(carry, action):
                 state, ended, total, succeeded, failed, distance = carry
@@ -174,7 +186,7 @@ def main():
     parser.add_argument("--indices", nargs="+", type=int, default=[0, 4, 8, 12])
     parser.add_argument("--impulses", nargs="+", type=float, default=[-4, -2, -1, -.5, 0, .5, 1, 2, 4])
     parser.add_argument("--trajectory-seeds", nargs="+", type=int, default=[-1])
-    parser.add_argument("--pools", nargs="+", default=["old"], choices=["old", "fresh", "refresh"])
+    parser.add_argument("--pools", nargs="+", default=["old"], choices=["old", "fresh", "refresh", "fresh3"])
     parser.add_argument("--continuation-seeds", type=int, default=1)
     parser.add_argument("--steps", type=int, default=64)
     parser.add_argument("--output", default="probe_output/impulse_pilot")
@@ -205,12 +217,19 @@ def main():
                 if "refresh" in args.pools:
                     a, e = exp.trace(noise_key, obs, new_obs, 2)
                     pool_actions["refresh"], pool_estimates["refresh"] = np.asarray(a), np.asarray(e)
+                if "fresh3" in args.pools:
+                    a, e = exp.fresh_three(noise_key, new_obs)
+                    pool_actions["fresh3"], pool_estimates["fresh3"] = np.asarray(a), np.asarray(e)
                 # No-impulse variants must reduce to the same upstream flow path.
                 if impulse == 0:
                     for pool, actions in pool_actions.items():
-                        np.testing.assert_allclose(actions, final, atol=2e-4, rtol=2e-4)
+                        if pool != "fresh3":
+                            np.testing.assert_allclose(actions, final, atol=2e-4, rtol=2e-4)
                 for pool, actions in pool_actions.items():
-                    case["pools"][pool] = exp.evaluate(changed, actions, case_seed, args.continuation_seeds, args.steps)
+                    if pool != "old" and np.array_equal(actions, final):
+                        case["pools"][pool] = dict(case["pools"]["old"], reused_identical_actions_from="old")
+                    else:
+                        case["pools"][pool] = exp.evaluate(changed, actions, case_seed, args.continuation_seeds, args.steps)
                     score = np.asarray(case["pools"][pool]["short_score"])
                     case["selections"][pool+"_full_dynamics"] = {"pool": pool, "index": int(score.argmin())}
                     early_nfe = 3 if pool == "refresh" else 2

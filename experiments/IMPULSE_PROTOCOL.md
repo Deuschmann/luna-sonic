@@ -25,6 +25,14 @@ based on candidate coverage rather than stopping at an inconclusive normal-state
    requires five new evaluations after feedback; condition refresh requires three.
    Their total pre-feedback work is not ignored when discussing compute.
 
+Before validation, add an equal-post-feedback-budget baseline: restart from noise
+with the new observation using only three Euler steps (`fresh3`). Refresh likewise
+uses three remaining velocity evaluations. Both have two sunk pre-feedback calls;
+the five-step fresh restart has two additional calls. Without this baseline,
+refresh-vs-restart differences would conflate conditioning history with step count.
+Zero-impulse `fresh3` need not equal the five-step baseline. Bit-identical action
+pools reuse the same deterministic continuation result, with this reuse recorded.
+
 Selection comparisons include raw/active continuity, exact-physics scoring at early
 and final stages, early retain-two then final scoring, and late-feedback selection
 from two branches kept before the event. The diversity heuristic retains the best
@@ -53,6 +61,21 @@ For each candidate: execute its eight actions, then follow the same frozen polic
 for 56 further steps, with matched noise across candidates/pools/impulse values.
 Track success, negative terminal reward, unfinished outcomes and terminal time
 separately. Actual completion time and inference latency are different quantities.
+
+## Evidence-driven follow-up: value horizon
+
+Discovery showed full-action, exact-physics 8-step scoring succeeding in only 5/11
+mixed pools. This cannot be blamed entirely on early denoising. Compare forecast
+horizons 8,16,32 with a continuation-noise seed independent of the actual outcomes.
+Choose the shortest horizon attaining the highest discovery event-case success
+for full-action scoring, then check that horizon on validation, also scoring the
+early-NFE2 estimates. Two independent forecast seeds are used in validation.
+
+Audit terminal semantics: `engine_step` aggregates physics-substep rewards by max,
+so a terminal can have zero reward. Report all non-success terminals separately
+from unfinished outcomes. Alongside the unchanged reward/distance score, compare
+`1000 * (ended and not success) - 1000 * success + distance`. This is a diagnostic
+correction, not a fitted method. Record finite-state checks during forecasts.
 
 ```bash
 JAX_PLATFORMS=cpu OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
