@@ -1,0 +1,7136 @@
+{
+  "args": {
+    "level": "hard_lunar_lander",
+    "indices": [
+      0,
+      4,
+      8,
+      12
+    ],
+    "impulses": [
+      -2.0,
+      0.0,
+      2.0
+    ],
+    "trajectory_seeds": [
+      20261201
+    ],
+    "pools": [
+      "old",
+      "fresh",
+      "refresh",
+      "fresh3"
+    ],
+    "continuation_seeds": 2,
+    "steps": 64,
+    "output": "probe_output/impulse_validation"
+  },
+  "script_sha256": "615105914bb9d639a735faaa25cf768825dcfc901eb5b48ab2b50eaf39a316a5",
+  "parent_commit": "91a8a0e052bc77da4e83312df9581442b8de920e",
+  "checkpoint_sha256": "ab4ed9eef6a895a0057d1b661b2ded1a6d7d9b7a4a64188253adfa5c1c372512",
+  "devices": [
+    "TFRT_CPU_0"
+  ],
+  "cases": [
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 0,
+      "timestep": 0,
+      "dvx": -2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.808513164520264,
+            4.6110992431640625,
+            4.808449745178223,
+            4.614044666290283,
+            4.628378391265869,
+            4.604925632476807,
+            4.597436904907227,
+            4.6093034744262695
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              64,
+              40,
+              64,
+              40,
+              47,
+              40,
+              40,
+              40
+            ],
+            [
+              64,
+              42,
+              64,
+              47,
+              47,
+              42,
+              50,
+              42
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.812054634094238,
+            4.618242263793945,
+            4.811572551727295,
+            4.629108428955078,
+            4.809860706329346,
+            4.619088172912598,
+            4.780828952789307,
+            4.614499568939209
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              64,
+              40,
+              64,
+              40,
+              64,
+              40,
+              64,
+              40
+            ],
+            [
+              64,
+              51,
+              64,
+              53,
+              64,
+              54,
+              64,
+              42
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            4.8124518394470215,
+            4.62310266494751,
+            4.8114519119262695,
+            4.62873649597168,
+            4.798476219177246,
+            4.620001316070557,
+            4.651640892028809,
+            4.619955062866211
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              64,
+              40,
+              64,
+              40,
+              64,
+              40,
+              48,
+              40
+            ],
+            [
+              64,
+              42,
+              64,
+              53,
+              64,
+              54,
+              47,
+              51
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            4.814497470855713,
+            4.619585990905762,
+            4.813936233520508,
+            4.630380153656006,
+            4.760542869567871,
+            4.614443778991699,
+            4.702564716339111,
+            4.614461898803711
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              0,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              64,
+              51,
+              64,
+              40,
+              64,
+              40,
+              55,
+              40
+            ],
+            [
+              64,
+              53,
+              64,
+              45,
+              64,
+              51,
+              57,
+              42
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 7
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 7
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 7
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 7
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 3
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 7
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 5
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 3
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 6
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.686192035675049,
+          4.624557018280029,
+          4.742404460906982,
+          4.606228828430176,
+          4.683772087097168,
+          4.625919818878174,
+          4.665809631347656,
+          4.612295150756836
+        ],
+        "fresh_early_dynamics": [
+          4.762624263763428,
+          4.725249290466309,
+          4.794915676116943,
+          4.648840427398682,
+          4.767158031463623,
+          4.716303825378418,
+          4.771941661834717,
+          4.700622081756592
+        ],
+        "refresh_early_dynamics": [
+          4.805484294891357,
+          4.644952774047852,
+          4.806678771972656,
+          4.634227752685547,
+          4.799977779388428,
+          4.6440043449401855,
+          4.778110980987549,
+          4.637483596801758
+        ],
+        "fresh3_early_dynamics": [
+          4.794003486633301,
+          4.697088718414307,
+          4.801517009735107,
+          4.633552074432373,
+          4.786724090576172,
+          4.683176040649414,
+          4.776327133178711,
+          4.668261528015137
+        ],
+        "continuity_early2": [
+          0.8207060694694519,
+          1.163283348083496,
+          0.9758440256118774,
+          1.5881779193878174,
+          0.7566592693328857,
+          0.9317066073417664,
+          0.6860690116882324,
+          1.0574836730957031
+        ],
+        "active_continuity_early2": [
+          0.5996381640434265,
+          0.7640625834465027,
+          0.6916400194168091,
+          0.8987985253334045,
+          0.6305136680603027,
+          0.7480258941650391,
+          0.6196980476379395,
+          0.764499306678772
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.0625,
+            "best_in_pool": 0.5,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          },
+          "refresh": {
+            "uniform_success": 0.125,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 0.125,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 0.0,
+          "old_early2_dynamics": 0.0,
+          "old_early2_keep2": 0.0,
+          "fresh_full_dynamics": 0.0,
+          "fresh_early2_dynamics": 0.0,
+          "fresh_early2_keep2": 0.0,
+          "refresh_full_dynamics": 0.0,
+          "refresh_early3_dynamics": 0.0,
+          "refresh_early3_keep2": 0.0,
+          "fresh3_full_dynamics": 0.0,
+          "fresh3_early2_dynamics": 0.0,
+          "fresh3_early2_keep2": 0.0,
+          "old_early2_continuity": 0.0,
+          "old_full_continuity": 0.0,
+          "late_feedback_continuity_keep2": 0.0,
+          "old_early2_active_continuity": 0.0,
+          "late_feedback_diverse_keep2": 0.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 0,
+      "timestep": 0,
+      "dvx": 0.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.591888904571533,
+            4.397823333740234,
+            4.591831684112549,
+            4.400877952575684,
+            4.4132561683654785,
+            4.39032506942749,
+            4.382154941558838,
+            4.395933628082275
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              56,
+              48,
+              56,
+              44,
+              59,
+              54,
+              49,
+              43
+            ],
+            [
+              57,
+              44,
+              58,
+              46,
+              52,
+              50,
+              50,
+              42
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.591888904571533,
+            4.397823333740234,
+            4.591831684112549,
+            4.400877952575684,
+            4.4132561683654785,
+            4.39032506942749,
+            4.382154941558838,
+            4.395933628082275
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              56,
+              48,
+              56,
+              44,
+              59,
+              54,
+              49,
+              43
+            ],
+            [
+              57,
+              44,
+              58,
+              46,
+              52,
+              50,
+              50,
+              42
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "refresh": {
+          "short_score": [
+            4.591888904571533,
+            4.397823333740234,
+            4.591831684112549,
+            4.400877952575684,
+            4.4132561683654785,
+            4.39032506942749,
+            4.382154941558838,
+            4.395933628082275
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              56,
+              48,
+              56,
+              44,
+              59,
+              54,
+              49,
+              43
+            ],
+            [
+              57,
+              44,
+              58,
+              46,
+              52,
+              50,
+              50,
+              42
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "fresh3": {
+          "short_score": [
+            4.5607476234436035,
+            4.399101734161377,
+            4.5944600105285645,
+            4.400106906890869,
+            4.394133567810059,
+            4.388148784637451,
+            4.385720252990723,
+            4.390720367431641
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              57,
+              43,
+              56,
+              44,
+              56,
+              54,
+              54,
+              49
+            ],
+            [
+              58,
+              46,
+              57,
+              47,
+              50,
+              50,
+              50,
+              44
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 7
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 6
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 7
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 7
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 5
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 6
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 6
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.470695495605469,
+          4.410310745239258,
+          4.526256084442139,
+          4.392690658569336,
+          4.468618869781494,
+          4.411547660827637,
+          4.450636863708496,
+          4.397954940795898
+        ],
+        "fresh_early_dynamics": [
+          4.470695495605469,
+          4.410310745239258,
+          4.526256084442139,
+          4.392690658569336,
+          4.468618869781494,
+          4.411547660827637,
+          4.450636863708496,
+          4.397954940795898
+        ],
+        "refresh_early_dynamics": [
+          4.550871849060059,
+          4.398080825805664,
+          4.593827247619629,
+          4.39518928527832,
+          4.490067005157471,
+          4.392435073852539,
+          4.425651550292969,
+          4.390776634216309
+        ],
+        "fresh3_early_dynamics": [
+          4.487699031829834,
+          4.3967695236206055,
+          4.556127548217773,
+          4.394283771514893,
+          4.453819274902344,
+          4.394465923309326,
+          4.4212212562561035,
+          4.389937877655029
+        ],
+        "continuity_early2": [
+          0.8207060694694519,
+          1.163283348083496,
+          0.9758440256118774,
+          1.5881779193878174,
+          0.7566592693328857,
+          0.9317066073417664,
+          0.6860690116882324,
+          1.0574836730957031
+        ],
+        "active_continuity_early2": [
+          0.5996381640434265,
+          0.7640625834465027,
+          0.6916400194168091,
+          0.8987985253334045,
+          0.6305136680603027,
+          0.7480258941650391,
+          0.6196980476379395,
+          0.764499306678772
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 0,
+      "timestep": 0,
+      "dvx": 2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.386989593505859,
+            4.196995735168457,
+            4.386940956115723,
+            4.200191497802734,
+            4.210433483123779,
+            4.188144683837891,
+            4.179217338562012,
+            4.19502592086792
+          ],
+          "success": [
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              35,
+              53,
+              34,
+              49,
+              57,
+              50,
+              48,
+              49
+            ],
+            [
+              38,
+              49,
+              39,
+              51,
+              53,
+              50,
+              50,
+              58
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.173370838165283,
+            4.17104959487915,
+            4.156102180480957,
+            4.17901086807251,
+            4.171699047088623,
+            4.174112319946289,
+            4.1649861335754395,
+            4.173210144042969
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              48,
+              48,
+              47,
+              48,
+              53,
+              49,
+              48,
+              48
+            ],
+            [
+              49,
+              57,
+              55,
+              52,
+              54,
+              48,
+              54,
+              58
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            4.173022747039795,
+            4.171932697296143,
+            4.377199172973633,
+            4.179976463317871,
+            4.16738224029541,
+            4.173471450805664,
+            4.158055305480957,
+            4.173115253448486
+          ],
+          "success": [
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              48,
+              48,
+              35,
+              48,
+              48,
+              51,
+              54,
+              48
+            ],
+            [
+              55,
+              57,
+              36,
+              49,
+              53,
+              49,
+              55,
+              58
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            4.168252468109131,
+            4.171409606933594,
+            4.160941123962402,
+            4.177573204040527,
+            4.168654441833496,
+            4.174428939819336,
+            4.164778709411621,
+            4.173888683319092
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              48,
+              48,
+              54,
+              48,
+              47,
+              48,
+              48,
+              48
+            ],
+            [
+              56,
+              57,
+              55,
+              54,
+              52,
+              56,
+              57,
+              58
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 7
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 6
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 6
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.267356872558594,
+          4.208448886871338,
+          4.322068691253662,
+          4.191619396209717,
+          4.265681266784668,
+          4.209567070007324,
+          4.247706890106201,
+          4.196008682250977
+        ],
+        "fresh_early_dynamics": [
+          4.159492492675781,
+          4.162660598754883,
+          4.166605472564697,
+          4.167905330657959,
+          4.160290718078613,
+          4.167817115783691,
+          4.160045623779297,
+          4.1629414558410645
+        ],
+        "refresh_early_dynamics": [
+          4.163876533508301,
+          4.165924549102783,
+          4.254752159118652,
+          4.172000408172607,
+          4.1655073165893555,
+          4.169113636016846,
+          4.160340309143066,
+          4.166385173797607
+        ],
+        "fresh3_early_dynamics": [
+          4.161540508270264,
+          4.165592193603516,
+          4.15815544128418,
+          4.170507907867432,
+          4.162408828735352,
+          4.170165061950684,
+          4.1618218421936035,
+          4.165908336639404
+        ],
+        "continuity_early2": [
+          0.8207060694694519,
+          1.163283348083496,
+          0.9758440256118774,
+          1.5881779193878174,
+          0.7566592693328857,
+          0.9317066073417664,
+          0.6860690116882324,
+          1.0574836730957031
+        ],
+        "active_continuity_early2": [
+          0.5996381640434265,
+          0.7640625834465027,
+          0.6916400194168091,
+          0.8987985253334045,
+          0.6305136680603027,
+          0.7480258941650391,
+          0.6196980476379395,
+          0.764499306678772
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.75,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 0.9375,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.5,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 0.875,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 0.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 4,
+      "timestep": 16,
+      "dvx": -2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.2011942863464355,
+            4.204166889190674,
+            4.205384731292725,
+            4.202233791351318,
+            4.205568790435791,
+            4.2118377685546875,
+            4.206342697143555,
+            4.201486587524414
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              40,
+              40,
+              41,
+              41,
+              40,
+              40
+            ],
+            [
+              40,
+              41,
+              41,
+              41,
+              40,
+              41,
+              41,
+              40
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.203248500823975,
+            4.204024314880371,
+            4.204880714416504,
+            4.201907634735107,
+            4.205528259277344,
+            4.213271617889404,
+            4.2065863609313965,
+            4.202455043792725
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              41,
+              40,
+              40
+            ],
+            [
+              40,
+              40,
+              40,
+              41,
+              40,
+              40,
+              40,
+              40
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            4.203006267547607,
+            4.203973770141602,
+            4.205160140991211,
+            4.202123165130615,
+            4.205403804779053,
+            4.213082313537598,
+            4.206779956817627,
+            4.2023091316223145
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              41,
+              41,
+              40
+            ],
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              40,
+              40
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            4.205292224884033,
+            4.205445289611816,
+            4.205075263977051,
+            4.2032470703125,
+            4.205954074859619,
+            4.211495399475098,
+            4.207300662994385,
+            4.204273700714111
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              40,
+              40,
+              40,
+              40,
+              40,
+              40
+            ],
+            [
+              40,
+              40,
+              40,
+              40,
+              40,
+              40,
+              40,
+              40
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 3
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 3
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 3
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 3
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 3
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 3
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 3
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 7
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.201783657073975,
+          4.20189905166626,
+          4.201426029205322,
+          4.201080322265625,
+          4.20217227935791,
+          4.202879428863525,
+          4.201250076293945,
+          4.201417446136475
+        ],
+        "fresh_early_dynamics": [
+          4.200687408447266,
+          4.200364112854004,
+          4.2010040283203125,
+          4.199678421020508,
+          4.201845645904541,
+          4.2028608322143555,
+          4.200425148010254,
+          4.201158046722412
+        ],
+        "refresh_early_dynamics": [
+          4.201186656951904,
+          4.2003889083862305,
+          4.201798439025879,
+          4.199594020843506,
+          4.201379776000977,
+          4.204505920410156,
+          4.201887607574463,
+          4.200999736785889
+        ],
+        "fresh3_early_dynamics": [
+          4.200589179992676,
+          4.199936866760254,
+          4.2012176513671875,
+          4.199250221252441,
+          4.201106548309326,
+          4.2038750648498535,
+          4.2010345458984375,
+          4.200614929199219
+        ],
+        "continuity_early2": [
+          0.9598067998886108,
+          1.1581690311431885,
+          1.137622356414795,
+          1.1041651964187622,
+          1.0320478677749634,
+          1.073704481124878,
+          1.0693058967590332,
+          0.8642793893814087
+        ],
+        "active_continuity_early2": [
+          0.012120788916945457,
+          0.025048749521374702,
+          0.021595068275928497,
+          0.023043744266033173,
+          0.024465328082442284,
+          0.018748342990875244,
+          0.019757723435759544,
+          0.01529671624302864
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 4,
+      "timestep": 16,
+      "dvx": 0.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.1861958503723145,
+            4.188954830169678,
+            4.190284252166748,
+            4.187044620513916,
+            4.190501689910889,
+            4.196661949157715,
+            4.191208362579346,
+            4.186404705047607
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              39
+            ],
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              40
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.1861958503723145,
+            4.188954830169678,
+            4.190284252166748,
+            4.187044620513916,
+            4.190501689910889,
+            4.196661949157715,
+            4.191208362579346,
+            4.186404705047607
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              39
+            ],
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              40
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "refresh": {
+          "short_score": [
+            4.1861958503723145,
+            4.188954830169678,
+            4.190284252166748,
+            4.187044620513916,
+            4.190501689910889,
+            4.196661949157715,
+            4.191208362579346,
+            4.186404705047607
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              39
+            ],
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              40
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "fresh3": {
+          "short_score": [
+            4.189450740814209,
+            4.190561294555664,
+            4.1908650398254395,
+            4.18903112411499,
+            4.191808223724365,
+            4.194991111755371,
+            4.192315101623535,
+            4.188850402832031
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              40
+            ],
+            [
+              40,
+              40,
+              41,
+              41,
+              40,
+              40,
+              41,
+              40
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 7
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 3
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 7
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 7
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 7
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 7
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 7
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.186784267425537,
+          4.1866536140441895,
+          4.186574935913086,
+          4.18601655960083,
+          4.187675952911377,
+          4.1875529289245605,
+          4.186307907104492,
+          4.186281204223633
+        ],
+        "fresh_early_dynamics": [
+          4.186784267425537,
+          4.1866536140441895,
+          4.186574935913086,
+          4.18601655960083,
+          4.187675952911377,
+          4.1875529289245605,
+          4.186307907104492,
+          4.186281204223633
+        ],
+        "refresh_early_dynamics": [
+          4.188015937805176,
+          4.188058376312256,
+          4.188868522644043,
+          4.187589168548584,
+          4.188799858093262,
+          4.189815044403076,
+          4.18861722946167,
+          4.187455177307129
+        ],
+        "fresh3_early_dynamics": [
+          4.187320232391357,
+          4.187124252319336,
+          4.187711238861084,
+          4.186777114868164,
+          4.188291549682617,
+          4.189030170440674,
+          4.187617301940918,
+          4.1865129470825195
+        ],
+        "continuity_early2": [
+          0.9598067998886108,
+          1.1581690311431885,
+          1.137622356414795,
+          1.1041651964187622,
+          1.0320478677749634,
+          1.073704481124878,
+          1.0693058967590332,
+          0.8642793893814087
+        ],
+        "active_continuity_early2": [
+          0.012120788916945457,
+          0.025048749521374702,
+          0.021595068275928497,
+          0.023043744266033173,
+          0.024465328082442284,
+          0.018748342990875244,
+          0.019757723435759544,
+          0.01529671624302864
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 4,
+      "timestep": 16,
+      "dvx": 2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            4.082222938537598,
+            4.084383487701416,
+            4.086031436920166,
+            4.083220958709717,
+            4.086091041564941,
+            4.091606616973877,
+            4.086512088775635,
+            4.082345485687256
+          ],
+          "success": [
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              1,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              57,
+              37,
+              34,
+              33,
+              64,
+              64,
+              31,
+              48
+            ],
+            [
+              64,
+              31,
+              30,
+              31,
+              34,
+              31,
+              32,
+              64
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            4.088171005249023,
+            4.093321800231934,
+            4.105568885803223,
+            4.093589782714844,
+            4.094973087310791,
+            4.104234218597412,
+            4.091734409332275,
+            4.092684745788574
+          ],
+          "success": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              32,
+              34,
+              37,
+              35,
+              35,
+              37,
+              33,
+              33
+            ],
+            [
+              32,
+              34,
+              38,
+              35,
+              35,
+              37,
+              33,
+              33
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            4.086049556732178,
+            4.091366291046143,
+            4.102991580963135,
+            4.092398166656494,
+            4.094501972198486,
+            4.102858543395996,
+            4.0903730392456055,
+            4.0905351638793945
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              36,
+              33,
+              36,
+              35,
+              34,
+              36,
+              33,
+              32
+            ],
+            [
+              30,
+              33,
+              37,
+              35,
+              35,
+              37,
+              33,
+              32
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            4.09060001373291,
+            4.094254970550537,
+            4.101112365722656,
+            4.094634532928467,
+            4.097178936004639,
+            4.10056209564209,
+            4.092648506164551,
+            4.094444751739502
+          ],
+          "success": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              32,
+              34,
+              36,
+              35,
+              36,
+              36,
+              34,
+              34
+            ],
+            [
+              32,
+              34,
+              36,
+              35,
+              35,
+              36,
+              34,
+              34
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 7
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 7
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 6
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 6
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 6
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 6
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 6
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 7
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 7
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          4.081667423248291,
+          4.081882476806641,
+          4.082104206085205,
+          4.081296920776367,
+          4.083687782287598,
+          4.082481384277344,
+          4.081694602966309,
+          4.08106803894043
+        ],
+        "fresh_early_dynamics": [
+          4.091099739074707,
+          4.091285705566406,
+          4.0910539627075195,
+          4.092675685882568,
+          4.09437370300293,
+          4.092462062835693,
+          4.087898254394531,
+          4.089847564697266
+        ],
+        "refresh_early_dynamics": [
+          4.091411113739014,
+          4.092189788818359,
+          4.094509601593018,
+          4.0944504737854,
+          4.095736026763916,
+          4.0944390296936035,
+          4.089872360229492,
+          4.091190338134766
+        ],
+        "fresh3_early_dynamics": [
+          4.091214179992676,
+          4.092103958129883,
+          4.093472003936768,
+          4.093905448913574,
+          4.09492826461792,
+          4.094413757324219,
+          4.089273452758789,
+          4.090160846710205
+        ],
+        "continuity_early2": [
+          0.9598067998886108,
+          1.1581690311431885,
+          1.137622356414795,
+          1.1041651964187622,
+          1.0320478677749634,
+          1.073704481124878,
+          1.0693058967590332,
+          0.8642793893814087
+        ],
+        "active_continuity_early2": [
+          0.012120788916945457,
+          0.025048749521374702,
+          0.021595068275928497,
+          0.023043744266033173,
+          0.024465328082442284,
+          0.018748342990875244,
+          0.019757723435759544,
+          0.01529671624302864
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.4375,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 0.9375,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.5,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 0.875,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.5,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 0.9375,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.5,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 0.0,
+          "old_early2_dynamics": 0.0,
+          "old_early2_keep2": 0.0,
+          "fresh_full_dynamics": 0.5,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 0.5,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 0.5,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 0.0,
+          "old_full_continuity": 0.0,
+          "late_feedback_continuity_keep2": 0.0,
+          "old_early2_active_continuity": 0.0,
+          "late_feedback_diverse_keep2": 0.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 8,
+      "timestep": 32,
+      "dvx": -2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            2.7324600219726562,
+            2.754465103149414,
+            2.7496981620788574,
+            2.747131824493408,
+            2.7479283809661865,
+            2.750650644302368,
+            2.7564280033111572,
+            2.760572910308838
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              27,
+              28,
+              28,
+              27,
+              27,
+              28,
+              28,
+              28
+            ],
+            [
+              28,
+              28,
+              28,
+              28,
+              28,
+              28,
+              28,
+              28
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            2.7036876678466797,
+            2.7211263179779053,
+            2.720935583114624,
+            2.7145586013793945,
+            2.7201759815216064,
+            2.7191905975341797,
+            2.7276339530944824,
+            2.72812819480896
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              26,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            2.705044746398926,
+            2.72318434715271,
+            2.7225046157836914,
+            2.716540813446045,
+            2.721804141998291,
+            2.7208595275878906,
+            2.7294023036956787,
+            2.7299435138702393
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              26,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            2.708036422729492,
+            2.719636917114258,
+            2.7189531326293945,
+            2.7151474952697754,
+            2.7177555561065674,
+            2.7181334495544434,
+            2.720522880554199,
+            2.72115421295166
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              26,
+              27,
+              27,
+              26,
+              27,
+              27,
+              27,
+              27
+            ],
+            [
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27,
+              27
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 5
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 0
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          2.745144844055176,
+          2.7464523315429688,
+          2.7460296154022217,
+          2.7453956604003906,
+          2.7469823360443115,
+          2.7459797859191895,
+          2.747051239013672,
+          2.747196674346924
+        ],
+        "fresh_early_dynamics": [
+          2.709709644317627,
+          2.7105722427368164,
+          2.7101969718933105,
+          2.710170030593872,
+          2.71134090423584,
+          2.710315227508545,
+          2.7099978923797607,
+          2.710601806640625
+        ],
+        "refresh_early_dynamics": [
+          2.7069482803344727,
+          2.7124102115631104,
+          2.7118561267852783,
+          2.7101142406463623,
+          2.7110908031463623,
+          2.711459159851074,
+          2.711487293243408,
+          2.711599826812744
+        ],
+        "fresh3_early_dynamics": [
+          2.7067770957946777,
+          2.7107949256896973,
+          2.7104973793029785,
+          2.7093005180358887,
+          2.7100963592529297,
+          2.710132598876953,
+          2.7102200984954834,
+          2.7106642723083496
+        ],
+        "continuity_early2": [
+          1.1811045408248901,
+          1.173117756843567,
+          1.165114402770996,
+          1.29230797290802,
+          1.1626031398773193,
+          1.1303356885910034,
+          1.091530203819275,
+          1.2177231311798096
+        ],
+        "active_continuity_early2": [
+          0.08365875482559204,
+          0.08828604221343994,
+          0.0758916437625885,
+          0.07545696943998337,
+          0.1139909103512764,
+          0.08659479022026062,
+          0.11262747645378113,
+          0.09752366691827774
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 8,
+      "timestep": 32,
+      "dvx": 0.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            2.459158420562744,
+            2.480013370513916,
+            2.4757723808288574,
+            2.4732167720794678,
+            2.473625421524048,
+            2.476594924926758,
+            2.481743335723877,
+            2.4856021404266357
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              24,
+              24,
+              25,
+              24,
+              25,
+              25,
+              24,
+              25
+            ],
+            [
+              24,
+              25,
+              25,
+              24,
+              24,
+              25,
+              25,
+              25
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            2.459158420562744,
+            2.480013370513916,
+            2.4757723808288574,
+            2.4732167720794678,
+            2.473625421524048,
+            2.476594924926758,
+            2.481743335723877,
+            2.4856021404266357
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              24,
+              24,
+              25,
+              24,
+              25,
+              25,
+              24,
+              25
+            ],
+            [
+              24,
+              25,
+              25,
+              24,
+              24,
+              25,
+              25,
+              25
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "refresh": {
+          "short_score": [
+            2.459158420562744,
+            2.480013370513916,
+            2.4757723808288574,
+            2.4732167720794678,
+            2.473625421524048,
+            2.476594924926758,
+            2.481743335723877,
+            2.4856021404266357
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              24,
+              24,
+              25,
+              24,
+              25,
+              25,
+              24,
+              25
+            ],
+            [
+              24,
+              25,
+              25,
+              24,
+              24,
+              25,
+              25,
+              25
+            ]
+          ],
+          "reused_identical_actions_from": "old"
+        },
+        "fresh3": {
+          "short_score": [
+            2.464143753051758,
+            2.4771194458007812,
+            2.473742723464966,
+            2.4722578525543213,
+            2.473128318786621,
+            2.4753944873809814,
+            2.4758005142211914,
+            2.4776737689971924
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              24,
+              25,
+              24,
+              24,
+              24,
+              24,
+              25,
+              25
+            ],
+            [
+              25,
+              25,
+              25,
+              24,
+              24,
+              25,
+              24,
+              25
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 5
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 0
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          2.4705450534820557,
+          2.4718010425567627,
+          2.471574544906616,
+          2.470896005630493,
+          2.4723496437072754,
+          2.471278190612793,
+          2.4724154472351074,
+          2.472683906555176
+        ],
+        "fresh_early_dynamics": [
+          2.4705450534820557,
+          2.4718010425567627,
+          2.471574544906616,
+          2.470896005630493,
+          2.4723496437072754,
+          2.471278190612793,
+          2.4724154472351074,
+          2.472683906555176
+        ],
+        "refresh_early_dynamics": [
+          2.4675164222717285,
+          2.472365140914917,
+          2.4718382358551025,
+          2.4703805446624756,
+          2.4710817337036133,
+          2.4723079204559326,
+          2.4718778133392334,
+          2.471926689147949
+        ],
+        "fresh3_early_dynamics": [
+          2.468066453933716,
+          2.471789598464966,
+          2.4716978073120117,
+          2.470381736755371,
+          2.4711413383483887,
+          2.471676826477051,
+          2.4719948768615723,
+          2.4723219871520996
+        ],
+        "continuity_early2": [
+          1.1811045408248901,
+          1.173117756843567,
+          1.165114402770996,
+          1.29230797290802,
+          1.1626031398773193,
+          1.1303356885910034,
+          1.091530203819275,
+          1.2177231311798096
+        ],
+        "active_continuity_early2": [
+          0.08365875482559204,
+          0.08828604221343994,
+          0.0758916437625885,
+          0.07545696943998337,
+          0.1139909103512764,
+          0.08659479022026062,
+          0.11262747645378113,
+          0.09752366691827774
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 8,
+      "timestep": 32,
+      "dvx": 2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            2.1964869499206543,
+            2.2159042358398438,
+            2.2123687267303467,
+            2.2097506523132324,
+            2.2097253799438477,
+            2.212984800338745,
+            2.2173006534576416,
+            2.2208218574523926
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              1,
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23
+            ],
+            [
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23,
+              23
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            2.223453998565674,
+            2.24543833732605,
+            2.2423574924468994,
+            2.2338836193084717,
+            2.2359495162963867,
+            2.239138126373291,
+            2.241957426071167,
+            2.2518205642700195
+          ],
+          "success": [
+            [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              22,
+              24,
+              24,
+              23,
+              23,
+              22,
+              22,
+              24
+            ],
+            [
+              23,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            2.222100019454956,
+            2.243945360183716,
+            2.240699291229248,
+            2.2327423095703125,
+            2.2343242168426514,
+            2.2379283905029297,
+            2.2408225536346436,
+            2.2503912448883057
+          ],
+          "success": [
+            [
+              1,
+              1,
+              0,
+              0,
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              22,
+              22,
+              24,
+              23,
+              23,
+              22,
+              22,
+              24
+            ],
+            [
+              23,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            2.2291316986083984,
+            2.2421517372131348,
+            2.2399895191192627,
+            2.234205961227417,
+            2.237293004989624,
+            2.2384936809539795,
+            2.2389919757843018,
+            2.244354486465454
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              22,
+              22,
+              22,
+              22,
+              23,
+              23,
+              23,
+              22
+            ],
+            [
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24,
+              24
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 0
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 0
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 0
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 0
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 0
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 6
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 5
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 0
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          2.2062227725982666,
+          2.2074215412139893,
+          2.207453727722168,
+          2.2067136764526367,
+          2.2080037593841553,
+          2.2068424224853516,
+          2.2080626487731934,
+          2.208496570587158
+        ],
+        "fresh_early_dynamics": [
+          2.2338459491729736,
+          2.237478494644165,
+          2.236630916595459,
+          2.2343242168426514,
+          2.235694169998169,
+          2.23469877243042,
+          2.237675905227661,
+          2.2388253211975098
+        ],
+        "refresh_early_dynamics": [
+          2.2323217391967773,
+          2.2377636432647705,
+          2.2370779514312744,
+          2.2333984375,
+          2.2351560592651367,
+          2.235609769821167,
+          2.2367517948150635,
+          2.2379724979400635
+        ],
+        "fresh3_early_dynamics": [
+          2.233219623565674,
+          2.2380735874176025,
+          2.237708806991577,
+          2.23437237739563,
+          2.2358803749084473,
+          2.2359089851379395,
+          2.2377991676330566,
+          2.239044427871704
+        ],
+        "continuity_early2": [
+          1.1811045408248901,
+          1.173117756843567,
+          1.165114402770996,
+          1.29230797290802,
+          1.1626031398773193,
+          1.1303356885910034,
+          1.091530203819275,
+          1.2177231311798096
+        ],
+        "active_continuity_early2": [
+          0.08365875482559204,
+          0.08828604221343994,
+          0.0758916437625885,
+          0.07545696943998337,
+          0.1139909103512764,
+          0.08659479022026062,
+          0.11262747645378113,
+          0.09752366691827774
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          },
+          "fresh": {
+            "uniform_success": 0.1875,
+            "best_in_pool": 0.5,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 0.25,
+            "best_in_pool": 0.5,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 0.3125,
+            "best_in_pool": 0.5,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 0.0,
+          "old_early2_dynamics": 0.0,
+          "old_early2_keep2": 0.0,
+          "fresh_full_dynamics": 0.5,
+          "fresh_early2_dynamics": 0.5,
+          "fresh_early2_keep2": 0.5,
+          "refresh_full_dynamics": 0.5,
+          "refresh_early3_dynamics": 0.5,
+          "refresh_early3_keep2": 0.5,
+          "fresh3_full_dynamics": 0.5,
+          "fresh3_early2_dynamics": 0.5,
+          "fresh3_early2_keep2": 0.5,
+          "old_early2_continuity": 0.0,
+          "old_full_continuity": 0.0,
+          "late_feedback_continuity_keep2": 0.0,
+          "old_early2_active_continuity": 0.0,
+          "late_feedback_diverse_keep2": 0.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 12,
+      "timestep": 48,
+      "dvx": -2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            0.32289889454841614,
+            0.3141005039215088,
+            -999.705322265625,
+            0.31358587741851807,
+            0.31826329231262207,
+            0.3135058283805847,
+            0.32119515538215637,
+            0.323291152715683
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              9,
+              8,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              9,
+              9,
+              8,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            -999.6808471679688,
+            0.3274447023868561,
+            -999.69287109375,
+            0.3304801881313324,
+            0.32965075969696045,
+            -999.680908203125,
+            0.3334755599498749,
+            0.3313016891479492
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              8,
+              9,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ],
+            [
+              8,
+              9,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            -999.6813354492188,
+            0.3301059603691101,
+            -999.6942749023438,
+            0.3295834958553314,
+            0.330125093460083,
+            -999.6813354492188,
+            0.33298420906066895,
+            0.33169421553611755
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              8,
+              9,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ],
+            [
+              8,
+              9,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            -999.6831665039062,
+            -999.6746215820312,
+            -999.688232421875,
+            0.33083632588386536,
+            0.3277393877506256,
+            -999.6819458007812,
+            0.33395302295684814,
+            0.329048752784729
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              8,
+              8,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ],
+            [
+              8,
+              8,
+              8,
+              9,
+              9,
+              8,
+              9,
+              9
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 2
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 2
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          -999.6929321289062,
+          -999.6918334960938,
+          -999.6973876953125,
+          -999.689208984375,
+          -999.6895751953125,
+          -999.6912231445312,
+          -999.6920166015625,
+          -999.6882934570312
+        ],
+        "fresh_early_dynamics": [
+          -999.671630859375,
+          0.3269553482532501,
+          -999.6734619140625,
+          0.3326188623905182,
+          -999.672119140625,
+          -999.671142578125,
+          0.32992321252822876,
+          0.32867783308029175
+        ],
+        "refresh_early_dynamics": [
+          0.327155739068985,
+          0.33101707696914673,
+          -999.6754760742188,
+          0.3390292227268219,
+          0.33134156465530396,
+          0.326520174741745,
+          0.3383224904537201,
+          0.3329640328884125
+        ],
+        "fresh3_early_dynamics": [
+          -999.6697998046875,
+          0.32887163758277893,
+          -999.6751708984375,
+          0.3373187482357025,
+          0.3277685046195984,
+          0.3266349136829376,
+          0.33503133058547974,
+          0.331147700548172
+        ],
+        "continuity_early2": [
+          1.390005350112915,
+          1.346780776977539,
+          1.3163902759552002,
+          1.1426868438720703,
+          1.3740862607955933,
+          1.374927043914795,
+          1.2439106702804565,
+          1.411952257156372
+        ],
+        "active_continuity_early2": [
+          0.16826562583446503,
+          0.1819014996290207,
+          0.18874941766262054,
+          0.1876823455095291,
+          0.18183991312980652,
+          0.1904994249343872,
+          0.1982302963733673,
+          0.20040449500083923
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.875,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 0.0,
+            "mixed": true,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 12,
+      "timestep": 48,
+      "dvx": 0.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            0.5801020264625549,
+            -999.4287109375,
+            -999.4525756835938,
+            -999.4257202148438,
+            -999.4241943359375,
+            -999.424072265625,
+            0.5798156261444092,
+            -999.4160766601562
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ],
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            0.5801020264625549,
+            -999.4287109375,
+            -999.4525756835938,
+            -999.4257202148438,
+            -999.4241943359375,
+            -999.424072265625,
+            0.5798156261444092,
+            -999.4160766601562
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ],
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            0.5801024436950684,
+            -999.4287109375,
+            -999.4525756835938,
+            -999.4257202148438,
+            -999.4241943359375,
+            -999.424072265625,
+            0.5798156261444092,
+            -999.4160766601562
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ],
+            [
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              9,
+              8
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            -999.427978515625,
+            0.5705307722091675,
+            -999.4451904296875,
+            -999.4274291992188,
+            -999.4253540039062,
+            -999.4252319335938,
+            -999.4246826171875,
+            -999.4201049804688
+          ],
+          "success": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              8,
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              9,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 2
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 2
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          -999.429931640625,
+          -999.4296264648438,
+          -999.4324951171875,
+          0.5731795430183411,
+          0.5728229880332947,
+          -999.4285278320312,
+          -999.4300537109375,
+          -999.4266967773438
+        ],
+        "fresh_early_dynamics": [
+          -999.429931640625,
+          -999.4296264648438,
+          -999.4324951171875,
+          0.573180079460144,
+          0.5728221535682678,
+          -999.4285278320312,
+          -999.4300537109375,
+          -999.4266967773438
+        ],
+        "refresh_early_dynamics": [
+          -999.427978515625,
+          -999.4274291992188,
+          -999.4329223632812,
+          -999.4251708984375,
+          -999.42578125,
+          -999.4243774414062,
+          -999.4255981445312,
+          -999.4227905273438
+        ],
+        "fresh3_early_dynamics": [
+          -999.4279174804688,
+          0.5734319686889648,
+          -999.432373046875,
+          -999.4254150390625,
+          -999.4261474609375,
+          -999.4248657226562,
+          -999.4265747070312,
+          -999.4234008789062
+        ],
+        "continuity_early2": [
+          1.390005350112915,
+          1.346780776977539,
+          1.3163902759552002,
+          1.1426868438720703,
+          1.3740862607955933,
+          1.374927043914795,
+          1.2439106702804565,
+          1.411952257156372
+        ],
+        "active_continuity_early2": [
+          0.16826562583446503,
+          0.1819014996290207,
+          0.18874941766262054,
+          0.1876823455095291,
+          0.18183991312980652,
+          0.1904994249343872,
+          0.1982302963733673,
+          0.20040449500083923
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "refresh": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          },
+          "fresh3": {
+            "uniform_success": 1.0,
+            "best_in_pool": 1.0,
+            "worst_in_pool": 1.0,
+            "mixed": false,
+            "all_failed_to_succeed": false
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 1.0,
+          "old_early2_dynamics": 1.0,
+          "old_early2_keep2": 1.0,
+          "fresh_full_dynamics": 1.0,
+          "fresh_early2_dynamics": 1.0,
+          "fresh_early2_keep2": 1.0,
+          "refresh_full_dynamics": 1.0,
+          "refresh_early3_dynamics": 1.0,
+          "refresh_early3_keep2": 1.0,
+          "fresh3_full_dynamics": 1.0,
+          "fresh3_early2_dynamics": 1.0,
+          "fresh3_early2_keep2": 1.0,
+          "old_early2_continuity": 1.0,
+          "old_full_continuity": 1.0,
+          "late_feedback_continuity_keep2": 1.0,
+          "old_early2_active_continuity": 1.0,
+          "late_feedback_diverse_keep2": 1.0
+        }
+      }
+    },
+    {
+      "trajectory_seed": 20261201,
+      "state_index": 12,
+      "timestep": 48,
+      "dvx": 2.0,
+      "pools": {
+        "old": {
+          "short_score": [
+            0.8800167441368103,
+            0.8740051984786987,
+            0.8569245934486389,
+            0.8782461285591125,
+            0.8784289360046387,
+            0.8804019093513489,
+            0.8804233074188232,
+            0.8876491785049438
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0,
+              0,
+              1,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ]
+        },
+        "fresh": {
+          "short_score": [
+            0.858506977558136,
+            0.8412011861801147,
+            0.8320562243461609,
+            0.8506529331207275,
+            0.8510031700134277,
+            0.8679355978965759,
+            0.854783833026886,
+            0.867374062538147
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ]
+        },
+        "refresh": {
+          "short_score": [
+            0.8605044484138489,
+            0.8437290787696838,
+            0.8336865901947021,
+            0.8527493476867676,
+            0.8531357049942017,
+            0.8690367341041565,
+            0.8554593324661255,
+            0.8692557215690613
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ]
+        },
+        "fresh3": {
+          "short_score": [
+            0.8519191741943359,
+            0.8432441353797913,
+            0.8380330801010132,
+            0.8501695990562439,
+            0.8511070013046265,
+            0.8624820113182068,
+            0.8523767590522766,
+            0.8596245050430298
+          ],
+          "success": [
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "failure": [
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              1
+            ]
+          ],
+          "ended": [
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          ],
+          "steps_to_terminal_or_horizon": [
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ],
+            [
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9,
+              9
+            ]
+          ]
+        }
+      },
+      "selections": {
+        "old_full_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_dynamics": {
+          "pool": "old",
+          "index": 2
+        },
+        "old_early2_keep2": {
+          "pool": "old",
+          "index": 2
+        },
+        "fresh_full_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_dynamics": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "fresh_early2_keep2": {
+          "pool": "fresh",
+          "index": 2
+        },
+        "refresh_full_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_dynamics": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "refresh_early3_keep2": {
+          "pool": "refresh",
+          "index": 2
+        },
+        "fresh3_full_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_dynamics": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "fresh3_early2_keep2": {
+          "pool": "fresh3",
+          "index": 2
+        },
+        "old_early2_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_full_continuity": {
+          "pool": "old",
+          "index": 3
+        },
+        "late_feedback_continuity_keep2": {
+          "pool": "old",
+          "index": 3
+        },
+        "old_early2_active_continuity": {
+          "pool": "old",
+          "index": 0
+        },
+        "late_feedback_diverse_keep2": {
+          "pool": "old",
+          "index": 2
+        }
+      },
+      "scores": {
+        "old_early_dynamics": [
+          0.8759090304374695,
+          0.8757570385932922,
+          0.8742638826370239,
+          0.8773755431175232,
+          0.8770518898963928,
+          0.8769664168357849,
+          0.8753242492675781,
+          0.8786967396736145
+        ],
+        "fresh_early_dynamics": [
+          0.8426462411880493,
+          0.8395994901657104,
+          0.831427812576294,
+          0.8436985015869141,
+          0.8443046808242798,
+          0.8454723358154297,
+          0.8394841551780701,
+          0.8457663655281067
+        ],
+        "refresh_early_dynamics": [
+          0.8463484644889832,
+          0.8445274233818054,
+          0.8401697278022766,
+          0.847784161567688,
+          0.8474692106246948,
+          0.8521423935890198,
+          0.8462964296340942,
+          0.8513249158859253
+        ],
+        "fresh3_early_dynamics": [
+          0.8452257513999939,
+          0.8435846567153931,
+          0.8398783206939697,
+          0.8465514183044434,
+          0.8462768197059631,
+          0.8503678441047668,
+          0.8446121215820312,
+          0.8497060537338257
+        ],
+        "continuity_early2": [
+          1.390005350112915,
+          1.346780776977539,
+          1.3163902759552002,
+          1.1426868438720703,
+          1.3740862607955933,
+          1.374927043914795,
+          1.2439106702804565,
+          1.411952257156372
+        ],
+        "active_continuity_early2": [
+          0.16826562583446503,
+          0.1819014996290207,
+          0.18874941766262054,
+          0.1876823455095291,
+          0.18183991312980652,
+          0.1904994249343872,
+          0.1982302963733673,
+          0.20040449500083923
+        ]
+      },
+      "summary": {
+        "pools": {
+          "old": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          },
+          "fresh": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          },
+          "refresh": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          },
+          "fresh3": {
+            "uniform_success": 0.0,
+            "best_in_pool": 0.0,
+            "worst_in_pool": 0.0,
+            "mixed": false,
+            "all_failed_to_succeed": true
+          }
+        },
+        "methods": {
+          "old_full_dynamics": 0.0,
+          "old_early2_dynamics": 0.0,
+          "old_early2_keep2": 0.0,
+          "fresh_full_dynamics": 0.0,
+          "fresh_early2_dynamics": 0.0,
+          "fresh_early2_keep2": 0.0,
+          "refresh_full_dynamics": 0.0,
+          "refresh_early3_dynamics": 0.0,
+          "refresh_early3_keep2": 0.0,
+          "fresh3_full_dynamics": 0.0,
+          "fresh3_early2_dynamics": 0.0,
+          "fresh3_early2_keep2": 0.0,
+          "old_early2_continuity": 0.0,
+          "old_full_continuity": 0.0,
+          "late_feedback_continuity_keep2": 0.0,
+          "old_early2_active_continuity": 0.0,
+          "late_feedback_diverse_keep2": 0.0
+        }
+      }
+    }
+  ],
+  "protocol": "Horizontal velocity impulse on active movable green bodies after old observation, before execution. Same sampled noise across candidate generation variants. Exact physics scoring; shared continuation noise across branches, pools and impulse strengths. No learned world model or wall-clock delay.",
+  "partition": "Complete preplanned trajectory 20261201; split only to schedule forecast diagnostics while remaining trajectories execute."
+}

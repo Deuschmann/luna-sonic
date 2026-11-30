@@ -81,3 +81,32 @@ correction, not a fitted method. Record finite-state checks during forecasts.
 JAX_PLATFORMS=cpu OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
   .venv/bin/python experiments/impulse_probe.py
 ```
+
+After selecting -2 and +2 by the discovery rule:
+
+```bash
+JAX_PLATFORMS=cpu OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
+  .venv/bin/python experiments/impulse_probe.py \
+  --trajectory-seeds 20261201 20261202 20261203 --impulses -2 0 2 \
+  --pools old fresh refresh fresh3 --continuation-seeds 2 \
+  --output probe_output/impulse_validation
+```
+
+`impulse_horizon.py` evaluates the old candidate pool with independent forecast
+noise. Discovery uses horizons 8/16/32 and one forecast seed. Validation uses 8/32
+and two forecast seeds; archived `horizon_input_<seed>.json` partitions contain all
+cases from each planned trajectory and were split only for scheduling.
+
+`first_feedback_probe.py` is a later exploratory mechanism check: compare selection
+after exactly one velocity evaluation under the new observation, using the saved
+validation outcomes. No thresholds are fitted, but it is not a new holdout dataset.
+The branch-mixture audit in `summarize_impulses.py` is also exploratory: replace
+0/1/2/4/8 fresh3 candidates by old candidates chosen through pre-event active-action
+continuity. It does not use actual outcome labels to choose retained branches.
+
+`feedback_timing.py` times the expert only on one GPU. Its early-pruning measurement
+uses precomputed scores; it excludes world-model scoring, feature encoding, and
+inter-module synchronization. `render_impulse_example.py` replays a disclosed case
+and checks its outcomes against the stored validation table.
+
+Completed findings: [2026-12-01 report](results/20261201/RESULTS.md).

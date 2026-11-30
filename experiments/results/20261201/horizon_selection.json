@@ -1,0 +1,9 @@
+{
+  "rule": "best event success of full-action forecasting, tie shorter horizon",
+  "scores": {
+    "8": 0.65625,
+    "16": 0.6875,
+    "32": 0.75
+  },
+  "chosen_horizon": 32
+}

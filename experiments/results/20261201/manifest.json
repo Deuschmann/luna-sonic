@@ -1,0 +1,78 @@
+{
+  "discovery.json": {
+    "source": "probe_output/impulse_pilot/results.json",
+    "sha256": "20c544945501818dc0bc3936220a5fcfa06479225cffc39b363951f016a43401"
+  },
+  "impulse_selection.json": {
+    "source": "probe_output/impulse_pilot/selection.json",
+    "sha256": "8c9f18815bf78a924f2cd940ada52d314aad720fcacf210bb13d47eb98b0f10a"
+  },
+  "validation.json": {
+    "source": "probe_output/impulse_validation/results.json",
+    "sha256": "19cc522775d0bf18b6fe35a37885e3d21b818bf864409a5df17704292eea5810"
+  },
+  "horizon_discovery.json": {
+    "source": "probe_output/horizon_pilot/results.json",
+    "sha256": "3c8d6d11522640b01b756242d7d4d7cf0249f1b4c90fdd9b57de17da1c154035"
+  },
+  "horizon_selection.json": {
+    "source": "probe_output/horizon_pilot/selection.json",
+    "sha256": "dca95442fbfc05cd07616f89855a57458da01e26777fd5b1496252cfced69fce"
+  },
+  "first_feedback.json": {
+    "source": "probe_output/first_feedback.json",
+    "sha256": "d811e2bcf276dcf0a20f0aa8ba1984b970a1b2738c4c474bfb82d9b59e9acbf8"
+  },
+  "feedback_timing.json": {
+    "source": "probe_output/feedback_timing.json",
+    "sha256": "d865c6e4f9ffd3490c623bf65323e605527de4a1060f27a09ba1e17e6278d0c1"
+  },
+  "summary.json": {
+    "source": "probe_output/impulse_summary/summary.json",
+    "sha256": "aedda0b76dc9d0ef531e19795860a77bc2eff9d047c480e66654d3442fe7d93e"
+  },
+  "impulse_results.png": {
+    "source": "probe_output/impulse_summary/impulse_results.png",
+    "sha256": "9491b43c6548a9e9d549c176981207fe74d45a19c988ad9a7bfbf203761fde7c"
+  },
+  "impulse_example.gif": {
+    "source": "probe_output/impulse_media/impulse_example.gif",
+    "sha256": "2d1a0d13e0269a59a992565847ae7cb52c00ef7796ec5270743adfb2dd6a1c50"
+  },
+  "impulse_example.mp4": {
+    "source": "probe_output/impulse_media/impulse_example.mp4",
+    "sha256": "c645a6f2a9c3d6dbf82da5b7b73ec3f9a2f4c370248c44dd5a0f13b303e1ac8b"
+  },
+  "impulse_example_final.png": {
+    "source": "probe_output/impulse_media/impulse_example_final.png",
+    "sha256": "1ddaf6a86f40efc3e5714b78ac5357a5f9bbffecc5ca106e9e70b6936a41b62a"
+  },
+  "example.json": {
+    "source": "probe_output/impulse_media/example.json",
+    "sha256": "3d235d3a78e2b34d55ca85f3574e1b660cc5eff868d19fcf9788b5961e25f2fa"
+  },
+  "horizon_validation_20261201.json": {
+    "source": "probe_output/horizon_validation_20261201/results.json",
+    "sha256": "a675d069576200c48932c0de8af93330cb153cb24f823a088e0b625a0130c927"
+  },
+  "horizon_input_20261201.json": {
+    "source": "probe_output/horizon_validation_20261201/input.json",
+    "sha256": "e72d2325b1d61256649f8e86b31715a4e9df6fcb4311d14378faf043d99e2cd2"
+  },
+  "horizon_validation_20261202.json": {
+    "source": "probe_output/horizon_validation_20261202/results.json",
+    "sha256": "297fd13cea15f8207d6575d54863a67311ef8aaa6019f700dd09f7ee3340e791"
+  },
+  "horizon_input_20261202.json": {
+    "source": "probe_output/horizon_validation_20261202/input.json",
+    "sha256": "f66ec414a3006dc007e7882658db5cef7915dd5f24e9d03c96dcaa3eece0388e"
+  },
+  "horizon_validation_20261203.json": {
+    "source": "probe_output/horizon_validation_20261203/results.json",
+    "sha256": "38ea8adb7ef43c32369d2a72ed6c17936a1c3246739bb9edb0e5cc2c8e5817b4"
+  },
+  "horizon_input_20261203.json": {
+    "source": "probe_output/horizon_validation_20261203/input.json",
+    "sha256": "28a673a97aab481d6ef3f6a8b6e66e6ca38aeb59818bd598cae086450f169438"
+  }
+}

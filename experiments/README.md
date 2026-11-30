@@ -1,5 +1,19 @@
 # Early branch probe
 
+## Research workflow update (2026-12-01)
+
+Use each result to determine the next experiment. If a metric saturates or a
+comparison cannot distinguish the hypothesis, change the state distribution,
+measurement or baseline and continue. Preserve the negative result and the reason
+for the change. Separate discovery from new-trajectory validation; do not select
+validation examples by a method's improvement. Finish with evidence that supports
+or rejects a concrete mechanism and a prioritized next direction.
+
+The first completed loop is [controlled state changes and candidate renewal](results/20261201/RESULTS.md).
+Its main result is that incorporating fresh state information into candidate
+generation matters more than deeper ranking of a stale candidate pool in these
+tests. See [protocol](IMPULSE_PROTOCOL.md) for discovery and validation boundaries.
+
 This experiment uses the official frozen RTC imitation policies. It does not call
 the Luna API, change SONIC, train a model, or implement the proposed full algorithm.
 

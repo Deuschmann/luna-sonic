@@ -1,0 +1,14 @@
+{
+  "trajectory_seed": 20261202,
+  "state_index": 4,
+  "dvx": 2.0,
+  "selected_old_index": 4,
+  "selected_fresh3_index": 3,
+  "success": [
+    1,
+    0,
+    1
+  ],
+  "selection_note": "Illustrative validation case selected because all 16 old candidate continuations fail to succeed and all 16 fresh3 continuations succeed. Aggregate validation includes all cases.",
+  "playback": "10 fps, slowed relative to simulation; this is not measured inference latency."
+}

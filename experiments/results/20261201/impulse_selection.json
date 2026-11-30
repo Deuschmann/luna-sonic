@@ -1,0 +1,63 @@
+{
+  "rule": "max mixed states per sign, tie smaller magnitude",
+  "statistics": {
+    "-4": {
+      "mixed": 1,
+      "covered": 1,
+      "random_sum": 0.75,
+      "cases": 4
+    },
+    "-2": {
+      "mixed": 2,
+      "covered": 3,
+      "random_sum": 1.75,
+      "cases": 4
+    },
+    "-1": {
+      "mixed": 1,
+      "covered": 4,
+      "random_sum": 3.75,
+      "cases": 4
+    },
+    "-0.5": {
+      "mixed": 0,
+      "covered": 4,
+      "random_sum": 4.0,
+      "cases": 4
+    },
+    "0": {
+      "mixed": 0,
+      "covered": 4,
+      "random_sum": 4.0,
+      "cases": 4
+    },
+    "0.5": {
+      "mixed": 0,
+      "covered": 4,
+      "random_sum": 4.0,
+      "cases": 4
+    },
+    "1": {
+      "mixed": 1,
+      "covered": 4,
+      "random_sum": 3.75,
+      "cases": 4
+    },
+    "2": {
+      "mixed": 4,
+      "covered": 4,
+      "random_sum": 2.375,
+      "cases": 4
+    },
+    "4": {
+      "mixed": 2,
+      "covered": 3,
+      "random_sum": 1.75,
+      "cases": 4
+    }
+  },
+  "chosen_impulses": [
+    -2,
+    2
+  ]
+}
