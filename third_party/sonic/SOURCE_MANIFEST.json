@@ -1,0 +1,170 @@
+{
+  "repository": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+  "revision": "1e1ec4f5f27e6c3e03048f693bd7c60cce04afda",
+  "selection": "model source, structure configs, licenses",
+  "weights_downloaded": false,
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 8886,
+      "sha256": "24ab66be50d1aca4fc5e029ef76ce4ceaac6557ea21665caf4b140695a76ffee",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/LICENSE"
+    },
+    {
+      "path": "legal/Apache License - GEAR-SONIC.txt",
+      "bytes": 5946,
+      "sha256": "4d42f1db12bb3b31150f735fdb3e18f40c7984f50f17bcad783e9bb5251e74b7",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/legal/Apache%20License%20-%20GEAR-SONIC.txt"
+    },
+    {
+      "path": "legal/THIRD-PARTY SOFTWARE NOTICES - GEAR-SONIC.txt",
+      "bytes": 856,
+      "sha256": "f88d3638f4eee9e3f3e52c13eccca950755cbaaae4e9923a2d45435b2574d3be",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/legal/THIRD-PARTY%20SOFTWARE%20NOTICES%20-%20GEAR-SONIC.txt"
+    },
+    {
+      "path": "legal/THIRD-PARTY SOFTWARE NOTICES AND ASSET LICENSES - GEAR-SONIC.txt",
+      "bytes": 2786,
+      "sha256": "23fb2ecf02259d8fc78850e4f1466d44e01fbe514c5f2ffbab0578bd0054f0e0",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/legal/THIRD-PARTY%20SOFTWARE%20NOTICES%20AND%20ASSET%20LICENSES%20-%20GEAR-SONIC.txt"
+    },
+    {
+      "path": "gear_sonic/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/__init__.py"
+    },
+    {
+      "path": "gear_sonic/trl/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/__init__.py"
+    },
+    {
+      "path": "gear_sonic/trl/modules/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/modules/__init__.py"
+    },
+    {
+      "path": "gear_sonic/trl/modules/actor_critic_modules.py",
+      "bytes": 26085,
+      "sha256": "6050eca4ea29b312d509201667b1aa7681cbb79ad1f5c957b928c936cb9a85be",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/modules/actor_critic_modules.py"
+    },
+    {
+      "path": "gear_sonic/trl/modules/base_module.py",
+      "bytes": 25285,
+      "sha256": "462dfc4be982f5d6e2d08275df00fccbc49a81f882bdb60fc257be81da8593b6",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/modules/base_module.py"
+    },
+    {
+      "path": "gear_sonic/trl/modules/universal_token_modules.py",
+      "bytes": 58298,
+      "sha256": "46b6a460032932034a23411b10674adee4ce253e51f66af89d58678c41caf415",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/modules/universal_token_modules.py"
+    },
+    {
+      "path": "gear_sonic/trl/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/utils/__init__.py"
+    },
+    {
+      "path": "gear_sonic/trl/utils/common.py",
+      "bytes": 6100,
+      "sha256": "26263d3a3dabcf2bfb9ad0766ba90b910c45246728719497481ec72b28f3e0ad",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/utils/common.py"
+    },
+    {
+      "path": "gear_sonic/trl/utils/rl.py",
+      "bytes": 1308,
+      "sha256": "c74043b94c43914839cc4b17afc645a611b2fda9be862383e75f037d5776269b",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/trl/utils/rl.py"
+    },
+    {
+      "path": "gear_sonic/utils/__init__.py",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/utils/__init__.py"
+    },
+    {
+      "path": "gear_sonic/utils/batch_normalizer.py",
+      "bytes": 1729,
+      "sha256": "75d17e143e48120337257d65a1e7f36de772f460641f2ec3202068fc95fe0db4",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/utils/batch_normalizer.py"
+    },
+    {
+      "path": "gear_sonic/utils/running_mean_std.py",
+      "bytes": 10911,
+      "sha256": "1e5b0b01b72e9cf216229930409a2dc7522051c593d7f7b8ab61b1fb145fb7ea",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/utils/running_mean_std.py"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/mlp.yaml",
+      "bytes": 957,
+      "sha256": "ca9c2f13893a8c9baa38bd9f548280555dafe92e89b789ba6952b91230249fce",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/critics/mlp.yaml",
+      "bytes": 374,
+      "sha256": "1304f7a390d718c0302b31cbd5be61dfd597181c3e6e575a85b3bca328d3fd80",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/critics/mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/decoders/g1_dyn_mlp.yaml",
+      "bytes": 407,
+      "sha256": "4e10d2267500a917c6523280e24518a4826df0135cb6f6879f67a3f7dddac6a4",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/decoders/g1_dyn_mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/decoders/g1_kin_mf_mlp.yaml",
+      "bytes": 516,
+      "sha256": "1582d3cef59650adc6377a90f6c828a9de40f2274475c5feb03a37be8946580c",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/decoders/g1_kin_mf_mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/encoders/g1_mf_mlp.yaml",
+      "bytes": 466,
+      "sha256": "aae7fcb5e043cdf9ea6e2dbbc5da0742c31a4de321ba9867a5537c1e151c739d",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/encoders/g1_mf_mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/encoders/smpl_mlp.yaml",
+      "bytes": 475,
+      "sha256": "93aa26325e2291458c3f5a5613ba1e0cd8098e3537a21030b208ab1cae925e59",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/encoders/smpl_mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/encoders/teleop_mlp.yaml",
+      "bytes": 469,
+      "sha256": "de5ffa95c268263ad92f96d71f57bd75b7c17ded7856a8e630018545050a8a78",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/encoders/teleop_mlp.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/quantizers/fsq.yaml",
+      "bytes": 38,
+      "sha256": "04c18b94f2ef2133c6ee7579c8bede6560cd3b681f7f2eedfdca407c7d6052a4",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/quantizers/fsq.yaml"
+    },
+    {
+      "path": "gear_sonic/config/actor_critic/universal_token/all_mlp_v1.yaml",
+      "bytes": 1997,
+      "sha256": "3966977247a843214ac1c9ef384d9a9fa5b0b93efd484c08e08e54b0241e00c5",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/actor_critic/universal_token/all_mlp_v1.yaml"
+    },
+    {
+      "path": "gear_sonic/config/manager_env/observations/policy/local_dir_hist.yaml",
+      "bytes": 1056,
+      "sha256": "da53d61a86d1f73c7f7b31a9abdcca68ea129572d5982b7d5ee44cc5474ed74e",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/manager_env/observations/policy/local_dir_hist.yaml"
+    },
+    {
+      "path": "gear_sonic/config/manager_env/observations/tokenizer/unitoken_all_noz.yaml",
+      "bytes": 1350,
+      "sha256": "526350ce5a9e2e75a2f493bd8a1760dd202755a1bdb411f854f81c5047070778",
+      "source": "https://github.com/NVlabs/GR00T-WholeBodyControl/blob/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda/gear_sonic/config/manager_env/observations/tokenizer/unitoken_all_noz.yaml"
+    }
+  ]
+}

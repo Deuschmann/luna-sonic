@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "luna-sonic"
+version = "0.1.0"
+description = "Feedback and asynchronous coordination between GPT-6 Luna and SONIC"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+luna = ["openai>=2.0"]
+
+[tool.setuptools.packages.find]
+include = ["luna_sonic*"]
