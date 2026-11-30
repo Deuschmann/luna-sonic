@@ -16,6 +16,8 @@ tests. See [protocol](IMPULSE_PROTOCOL.md) for discovery and validation boundari
 The [flow geometry audit](results/20261201/GEOMETRY_AUDIT.md) explains the
 old-anchor mixture loss and checks whether pre-outcome flow signals identify
 stale candidate pools.
+An independently seeded [holdout test](results/20261201/GEOMETRY_HOLDOUT_RESULTS.md)
+shows that the explored one-call geometry threshold does not transfer.
 
 This experiment uses the official frozen RTC imitation policies. It does not call
 the Luna API, change SONIC, train a model, or implement the proposed full algorithm.

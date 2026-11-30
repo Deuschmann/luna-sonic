@@ -1,0 +1,260 @@
+{
+  "protocol": "Predictions fixed in experiments/results/20261201/GEOMETRY_HOLDOUT_PROTOCOL.md before these seeds were run.",
+  "threshold": 0.583028107881546,
+  "confusion_TN_FP_FN_TP": [
+    6,
+    17,
+    1,
+    0
+  ],
+  "sensitivity": 0.0,
+  "specificity": 0.2608695652173913,
+  "precision": 0.0,
+  "refresh_vs_restart": {
+    "refresh_better": 3,
+    "refresh_worse": 2,
+    "tie": 19
+  },
+  "cases": [
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 0,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.6554394364356995,
+      "updated_branch_spread_after_3": 0.8765560388565063,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 0,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.56351637840271,
+      "updated_branch_spread_after_3": 0.22801099717617035,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 4,
+      "dvx": -2.0,
+      "empty": true,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.6898471117019653,
+      "updated_branch_spread_after_3": 0.13624422252178192,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 4,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.30528923869132996,
+      "updated_branch_spread_after_3": 0.0365295372903347,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 8,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.3755464553833008,
+      "updated_branch_spread_after_3": 0.18595902621746063,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 8,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.7023277282714844,
+      "updated_branch_spread_after_3": 0.22535984218120575,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 12,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.39874547719955444,
+      "updated_branch_spread_after_3": 0.1287473887205124,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261204,
+      "state_index": 12,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5802215337753296,
+      "updated_branch_spread_after_3": 0.1296728551387787,
+      "refresh_minus_restart_success": 0.5
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 0,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.45622408390045166,
+      "updated_branch_spread_after_3": 0.2815609872341156,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 0,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5043891668319702,
+      "updated_branch_spread_after_3": 0.18761804699897766,
+      "refresh_minus_restart_success": -0.5
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 4,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5799757242202759,
+      "updated_branch_spread_after_3": 0.1464219093322754,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 4,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5758019685745239,
+      "updated_branch_spread_after_3": 0.18199290335178375,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 8,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.355426162481308,
+      "updated_branch_spread_after_3": 0.10212477296590805,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 8,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.324084997177124,
+      "updated_branch_spread_after_3": 0.17719987034797668,
+      "refresh_minus_restart_success": 1.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 12,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.287739634513855,
+      "updated_branch_spread_after_3": 0.26613950729370117,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261205,
+      "state_index": 12,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.8074997067451477,
+      "updated_branch_spread_after_3": 0.020020995289087296,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 0,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5331302285194397,
+      "updated_branch_spread_after_3": 0.396025151014328,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 0,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.4808826446533203,
+      "updated_branch_spread_after_3": 0.20466633141040802,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 4,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.6044277548789978,
+      "updated_branch_spread_after_3": 0.1415129452943802,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 4,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.5744937658309937,
+      "updated_branch_spread_after_3": 0.16785892844200134,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 8,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.30545902252197266,
+      "updated_branch_spread_after_3": 0.10168488323688507,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 8,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": true,
+      "one_call_jump_mean": 0.3576872944831848,
+      "updated_branch_spread_after_3": 0.1488645076751709,
+      "refresh_minus_restart_success": 0.5
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 12,
+      "dvx": -2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.6105219721794128,
+      "updated_branch_spread_after_3": 1.1092087030410767,
+      "refresh_minus_restart_success": 0.0
+    },
+    {
+      "trajectory_seed": 20261206,
+      "state_index": 12,
+      "dvx": 2.0,
+      "empty": false,
+      "predicted_empty": false,
+      "one_call_jump_mean": 0.6520856022834778,
+      "updated_branch_spread_after_3": 0.5426346659660339,
+      "refresh_minus_restart_success": -0.5
+    }
+  ]
+}

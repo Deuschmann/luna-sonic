@@ -74,5 +74,33 @@
   "horizon_input_20261203.json": {
     "source": "probe_output/horizon_validation_20261203/input.json",
     "sha256": "28a673a97aab481d6ef3f6a8b6e66e6ca38aeb59818bd598cae086450f169438"
+  },
+  "flow_geometry_audit.json": {
+    "source": "probe_output/flow_geometry_audit.json",
+    "sha256": "f98c4d9b1c1d801b45d144ae38649b0aaaa12327e41fdce39a73b21984ff8e95"
+  },
+  "flow_geometry_summary.json": {
+    "source": "probe_output/flow_geometry_summary.json",
+    "sha256": "51460074d977d807e5e288366d768ee4b5430186d5573ebdb3e3e83919635360"
+  },
+  "flow_geometry_summary.png": {
+    "source": "probe_output/flow_geometry_summary.png",
+    "sha256": "e78e10107481412f02051f994d0b42cf4fd18cfc060a7099be1edccba51b3b3e"
+  },
+  "geometry_holdout_outcomes.json": {
+    "source": "probe_output/geometry_holdout/results.json",
+    "sha256": "c708154aef2b09435198a1df536d85b5e3df099ce5550fa1c13405787e6c1ba0"
+  },
+  "geometry_holdout_features.json": {
+    "source": "probe_output/geometry_holdout/flow_geometry.json",
+    "sha256": "8335ee11a5cfd2c200372bfbc055d473da57127b864a450723e3dd7eb4d72462"
+  },
+  "geometry_holdout_evaluation.json": {
+    "source": "probe_output/geometry_holdout/evaluation.json",
+    "sha256": "c9385e12cf47210a815fb7ade5c77f376f4fe1baae70a3991c677bea2a9886a3"
+  },
+  "geometry_holdout_plot.png": {
+    "source": "probe_output/geometry_holdout/risk_holdout.png",
+    "sha256": "06285f35ff1f0ed83f7fd03fcc94c0568d106b62b3e47555642a85026b4af801"
   }
 }
