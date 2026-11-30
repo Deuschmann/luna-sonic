@@ -102,5 +102,49 @@
   "geometry_holdout_plot.png": {
     "source": "probe_output/geometry_holdout/risk_holdout.png",
     "sha256": "06285f35ff1f0ed83f7fd03fcc94c0568d106b62b3e47555642a85026b4af801"
+  },
+  "one_call_holdout.json": {
+    "source": "probe_output/one_call_holdout.json",
+    "sha256": "c4839983a58b76f8294231caa00420696d4332dcf8201f1adacc1297c79748a0"
+  },
+  "boundary_tight_discovery.json": {
+    "source": "probe_output/boundary_tight_discovery.json",
+    "sha256": "6d5285d271428c91dc2ef53382ba5deb6233a3569400b96f34cd8b0d1396b864"
+  },
+  "boundary_tight_holdout.json": {
+    "source": "probe_output/boundary_tight_holdout.json",
+    "sha256": "22ff8f0813d1e31417ddd8dc342e6ba984f757d0c54d09c2f3085639315c6727"
+  },
+  "boundary_prefix_discovery.json": {
+    "source": "probe_output/boundary_prefix_discovery.json",
+    "sha256": "41f294faa8db95b5f9a66898432914589983643e238c0f80f7050fc328fb82a8"
+  },
+  "boundary_prefix_holdout.json": {
+    "source": "probe_output/boundary_prefix_holdout.json",
+    "sha256": "1ef6b9521ecd746049f891ef8e3de86e98b8c80bfd0dca5645a7e1385694025f"
+  },
+  "boundary_grasp_targeted.json": {
+    "source": "probe_output/boundary_grasp_targeted.json",
+    "sha256": "0daf2b9754594467b66bdfcf0611633c6529e0ae7ace2da63bf687338bd87b56"
+  },
+  "flow_reuse_summary.json": {
+    "source": "probe_output/flow_reuse_summary.json",
+    "sha256": "a19c110c36df2407aa9e8ea5539fde5c81c391b6fe9fe5da206e05edda998ac5"
+  },
+  "flow_reuse_boundary.png": {
+    "source": "probe_output/flow_reuse_boundary.png",
+    "sha256": "72f8aa66eea312b894dba44a4f22f32ab17d74319a05404c0f2a3874d29c5b36"
+  },
+  "no_sim_lander.json": {
+    "source": "probe_output/no_sim_lander.json",
+    "sha256": "7f7c81cf7fa94798c00c308440aa36c4f7f4e29a9a3fec2918d8bb33d7c131c5"
+  },
+  "no_sim_grasp.json": {
+    "source": "probe_output/no_sim_grasp.json",
+    "sha256": "af20e9e5403bd50d3dcc571519917407cdd0821f1485d8ec34ab8eb4dc09e75a"
+  },
+  "no_sim_timing.json": {
+    "source": "probe_output/no_sim_timing.json",
+    "sha256": "d391b3f1de6b53e5b0ecc4b6c4401d2ec42febe15e0675b1583da6e308f926f1"
   }
 }

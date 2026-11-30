@@ -18,6 +18,9 @@ old-anchor mixture loss and checks whether pre-outcome flow signals identify
 stale candidate pools.
 An independently seeded [holdout test](results/20261201/GEOMETRY_HOLDOUT_RESULTS.md)
 shows that the explored one-call geometry threshold does not transfer.
+The [flow-state reuse boundary report](results/20261201/FLOW_REUSE_RESULTS.md)
+tests one-call early pruning, tight remaining budgets, immutable asynchronous
+prefixes, a targeted grasp task, and a no-simulator candidate scorer.
 
 This experiment uses the official frozen RTC imitation policies. It does not call
 the Luna API, change SONIC, train a model, or implement the proposed full algorithm.

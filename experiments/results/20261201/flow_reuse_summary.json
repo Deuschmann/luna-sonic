@@ -1,0 +1,2892 @@
+{
+  "one_call": {
+    "discovery": {
+      "conditions": 24,
+      "success_count": {
+        "refresh_one_new_call": 36,
+        "fresh3_one_new_call": 32,
+        "fresh_one_new_call": 34
+      },
+      "refresh_pairwise": {
+        "fresh3_one_new_call": {
+          "win": 4,
+          "loss": 1,
+          "tie": 19
+        },
+        "fresh_one_new_call": {
+          "win": 2,
+          "loss": 0,
+          "tie": 22
+        }
+      }
+    },
+    "holdout": {
+      "conditions": 24,
+      "success_count": {
+        "refresh_one_new_call": 40,
+        "fresh3_one_new_call": 41,
+        "fresh_one_new_call": 43
+      },
+      "refresh_pairwise": {
+        "fresh3_one_new_call": {
+          "win": 3,
+          "loss": 4,
+          "tie": 17
+        },
+        "fresh_one_new_call": {
+          "win": 2,
+          "loss": 4,
+          "tie": 18
+        }
+      }
+    },
+    "combined": {
+      "conditions": 48,
+      "success_count": {
+        "refresh_one_new_call": 76,
+        "fresh3_one_new_call": 73,
+        "fresh_one_new_call": 77
+      },
+      "refresh_pairwise": {
+        "fresh3_one_new_call": {
+          "win": 7,
+          "loss": 5,
+          "tie": 36
+        },
+        "fresh_one_new_call": {
+          "win": 4,
+          "loss": 4,
+          "tie": 40
+        }
+      }
+    }
+  },
+  "tight_discovery": {
+    "overall": {
+      "conditions": 144,
+      "executions_per_method": 288,
+      "success_count": {
+        "cold": 201,
+        "refresh": 210,
+        "rewind": 218
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 16,
+          "loss": 11,
+          "tie": 117
+        },
+        "rewind_vs_cold": {
+          "win": 16,
+          "loss": 5,
+          "tie": 123
+        }
+      }
+    },
+    "poststate_overall": {
+      "conditions": 108,
+      "executions_per_method": 216,
+      "success_count": {
+        "cold": 159,
+        "refresh": 158,
+        "rewind": 166
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 6,
+          "loss": 9,
+          "tie": 93
+        },
+        "rewind_vs_cold": {
+          "win": 7,
+          "loss": 3,
+          "tie": 98
+        }
+      }
+    },
+    "by_cell": {
+      "0.6_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 11,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 4,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 5,
+            "loss": 0,
+            "tie": 7
+          }
+        }
+      },
+      "0.6_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 16,
+          "refresh": 17,
+          "rewind": 17
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          }
+        }
+      },
+      "0.6_-0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 24,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.6_+0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 22,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.6_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 20,
+          "refresh": 18,
+          "rewind": 19
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 11
+          }
+        }
+      },
+      "0.6_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 8,
+          "refresh": 7,
+          "rewind": 6
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          }
+        }
+      },
+      "0.8_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 10,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 5,
+            "loss": 0,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 5,
+            "loss": 1,
+            "tie": 6
+          }
+        }
+      },
+      "0.8_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 17,
+          "refresh": 16,
+          "rewind": 17
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_-0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 24,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.8_+0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 23,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 11
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.8_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 19,
+          "refresh": 16,
+          "rewind": 20
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          }
+        }
+      },
+      "0.8_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 4,
+          "refresh": 7,
+          "rewind": 7
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 10
+          }
+        }
+      }
+    },
+    "poststate_by_cell": {
+      "0.6_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 12,
+          "rewind": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          }
+        }
+      },
+      "0.6_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 15,
+          "refresh": 16,
+          "rewind": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        }
+      },
+      "0.6_-0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.6_+0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 16,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.6_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 14,
+          "refresh": 12,
+          "rewind": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        }
+      },
+      "0.6_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 6,
+          "refresh": 5,
+          "rewind": 5
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        }
+      },
+      "0.8_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 14,
+          "rewind": 12
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 6
+          }
+        }
+      },
+      "0.8_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 15,
+          "refresh": 15,
+          "rewind": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_-0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_+0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 17,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 13,
+          "refresh": 10,
+          "rewind": 14
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 5
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        }
+      },
+      "0.8_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 4,
+          "refresh": 5,
+          "rewind": 6
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        }
+      }
+    },
+    "by_magnitude": {
+      "0.6_0.5": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 48,
+          "refresh": 46,
+          "rewind": 48
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 22
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 24
+          }
+        }
+      },
+      "0.6_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 36,
+          "refresh": 35,
+          "rewind": 36
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 21
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 22
+          }
+        }
+      },
+      "0.6_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 19,
+          "refresh": 25,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 5,
+            "loss": 2,
+            "tie": 17
+          },
+          "rewind_vs_cold": {
+            "win": 5,
+            "loss": 2,
+            "tie": 17
+          }
+        }
+      },
+      "0.8_0.5": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 48,
+          "refresh": 47,
+          "rewind": 48
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 23
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 24
+          }
+        }
+      },
+      "0.8_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 36,
+          "refresh": 32,
+          "rewind": 37
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 4,
+            "tie": 18
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 1,
+            "tie": 20
+          }
+        }
+      },
+      "0.8_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 14,
+          "refresh": 25,
+          "rewind": 25
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 8,
+            "loss": 0,
+            "tie": 16
+          },
+          "rewind_vs_cold": {
+            "win": 7,
+            "loss": 1,
+            "tie": 16
+          }
+        }
+      }
+    }
+  },
+  "tight_holdout": {
+    "overall": {
+      "conditions": 144,
+      "executions_per_method": 288,
+      "success_count": {
+        "cold": 213,
+        "refresh": 217,
+        "rewind": 222
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 16,
+          "loss": 16,
+          "tie": 112
+        },
+        "rewind_vs_cold": {
+          "win": 14,
+          "loss": 11,
+          "tie": 119
+        }
+      }
+    },
+    "poststate_overall": {
+      "conditions": 108,
+      "executions_per_method": 216,
+      "success_count": {
+        "cold": 168,
+        "refresh": 162,
+        "rewind": 164
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 8,
+          "loss": 13,
+          "tie": 87
+        },
+        "rewind_vs_cold": {
+          "win": 5,
+          "loss": 9,
+          "tie": 94
+        }
+      }
+    },
+    "by_cell": {
+      "0.6_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 9,
+          "refresh": 16,
+          "rewind": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 4,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 4,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.6_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 20,
+          "refresh": 20,
+          "rewind": 19
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 11
+          }
+        }
+      },
+      "0.6_-0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 22,
+          "refresh": 22,
+          "rewind": 22
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          }
+        }
+      },
+      "0.6_+0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 24,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.6_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 21,
+          "refresh": 21,
+          "rewind": 21
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          }
+        }
+      },
+      "0.6_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 10,
+          "refresh": 6,
+          "rewind": 8
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 4,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          }
+        }
+      },
+      "0.8_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 10,
+          "refresh": 15,
+          "rewind": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 4,
+            "loss": 2,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 4,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.8_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 18,
+          "refresh": 17,
+          "rewind": 20
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_-0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 23,
+          "refresh": 24,
+          "rewind": 23
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.8_+0.5": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 24,
+          "refresh": 24,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        }
+      },
+      "0.8_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 23,
+          "refresh": 21,
+          "rewind": 22
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          }
+        }
+      },
+      "0.8_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 9,
+          "refresh": 7,
+          "rewind": 8
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 11
+          }
+        }
+      }
+    },
+    "poststate_by_cell": {
+      "0.6_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 8,
+          "refresh": 10,
+          "rewind": 9
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.6_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 16,
+          "refresh": 16,
+          "rewind": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        }
+      },
+      "0.6_-0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 16,
+          "refresh": 16,
+          "rewind": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 5
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.6_+0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.6_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 16,
+          "refresh": 16,
+          "rewind": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        }
+      },
+      "0.6_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 8,
+          "refresh": 5,
+          "rewind": 7
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          }
+        }
+      },
+      "0.8_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 9,
+          "rewind": 10
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.8_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 17,
+          "refresh": 14,
+          "rewind": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        }
+      },
+      "0.8_-0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 17,
+          "refresh": 18,
+          "rewind": 17
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_+0.5": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 18,
+          "refresh": 18,
+          "rewind": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      },
+      "0.8_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 17,
+          "refresh": 16,
+          "rewind": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          }
+        }
+      },
+      "0.8_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 7,
+          "refresh": 6,
+          "rewind": 7
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        }
+      }
+    },
+    "by_magnitude": {
+      "0.6_0.5": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 46,
+          "refresh": 46,
+          "rewind": 46
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 20
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 22
+          }
+        }
+      },
+      "0.6_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 41,
+          "refresh": 41,
+          "rewind": 40
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 22
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 21
+          }
+        }
+      },
+      "0.6_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 19,
+          "refresh": 22,
+          "rewind": 23
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 4,
+            "loss": 4,
+            "tie": 16
+          },
+          "rewind_vs_cold": {
+            "win": 5,
+            "loss": 4,
+            "tie": 15
+          }
+        }
+      },
+      "0.8_0.5": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 47,
+          "refresh": 48,
+          "rewind": 47
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 23
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 24
+          }
+        }
+      },
+      "0.8_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 41,
+          "refresh": 38,
+          "rewind": 42
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 5,
+            "tie": 16
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 2,
+            "tie": 19
+          }
+        }
+      },
+      "0.8_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 19,
+          "refresh": 22,
+          "rewind": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 5,
+            "loss": 4,
+            "tie": 15
+          },
+          "rewind_vs_cold": {
+            "win": 4,
+            "loss": 2,
+            "tie": 18
+          }
+        }
+      }
+    }
+  },
+  "prefix_discovery": {
+    "overall": {
+      "conditions": 96,
+      "executions_per_method": 192,
+      "success_count": {
+        "cold": 111,
+        "refresh": 118,
+        "rewind": 120,
+        "rtc": 113
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 12,
+          "loss": 11,
+          "tie": 73
+        },
+        "rewind_vs_cold": {
+          "win": 13,
+          "loss": 9,
+          "tie": 74
+        },
+        "rtc_vs_cold": {
+          "win": 11,
+          "loss": 9,
+          "tie": 76
+        }
+      },
+      "boundary_jump_mean": {
+        "cold": 0.3543116632111681,
+        "refresh": 0.35562750755343586,
+        "rewind": 0.34903282842909295,
+        "rtc": 0.30428229742877494
+      }
+    },
+    "poststate_overall": {
+      "conditions": 72,
+      "executions_per_method": 144,
+      "success_count": {
+        "cold": 88,
+        "refresh": 89,
+        "rewind": 90,
+        "rtc": 93
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 6,
+          "loss": 8,
+          "tie": 58
+        },
+        "rewind_vs_cold": {
+          "win": 6,
+          "loss": 7,
+          "tie": 59
+        },
+        "rtc_vs_cold": {
+          "win": 8,
+          "loss": 5,
+          "tie": 59
+        }
+      },
+      "boundary_jump_mean": {
+        "cold": 0.2742985981878721,
+        "refresh": 0.2964138743053708,
+        "rewind": 0.2897923723277118,
+        "rtc": 0.33570777675292146
+      }
+    },
+    "by_cell": {
+      "1_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 12,
+          "refresh": 16,
+          "rewind": 17,
+          "rtc": 17
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 4,
+            "loss": 1,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3975519131248196,
+          "refresh": 0.33947755737851065,
+          "rewind": 0.33232418168336153,
+          "rtc": 0.31479939073324203
+        }
+      },
+      "1_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 13,
+          "refresh": 16,
+          "rewind": 14,
+          "rtc": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.28915460702652734,
+          "refresh": 0.2794376155361533,
+          "rewind": 0.3006485621444881,
+          "rtc": 0.2537843882261465
+        }
+      },
+      "1_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 20,
+          "refresh": 18,
+          "rewind": 19,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.32327338323617977,
+          "refresh": 0.30525713444997865,
+          "rewind": 0.30317895440384746,
+          "rtc": 0.26167437992990017
+        }
+      },
+      "1_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 7,
+          "refresh": 10,
+          "rewind": 10,
+          "rtc": 10
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 10
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 1,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.4138382511834304,
+          "refresh": 0.4129841399068634,
+          "rewind": 0.4202990233898163,
+          "rtc": 0.36617045290768147
+        }
+      },
+      "2_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 14,
+          "refresh": 16,
+          "rewind": 17,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.37457215537627536,
+          "refresh": 0.36983800943319994,
+          "rewind": 0.34586314717307687,
+          "rtc": 0.2726451127479474
+        }
+      },
+      "2_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 17,
+          "refresh": 17,
+          "rewind": 17,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 12
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.26613578277950484,
+          "refresh": 0.360794205373774,
+          "rewind": 0.3391959466971457,
+          "rtc": 0.2507962829743822
+        }
+      },
+      "2_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 16,
+          "refresh": 16,
+          "rewind": 16,
+          "rtc": 18
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 1,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.35324107327808935,
+          "refresh": 0.34780887452264625,
+          "rewind": 0.33304302270213765,
+          "rtc": 0.29247340420261025
+        }
+      },
+      "2_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 12,
+          "refresh": 9,
+          "rewind": 10,
+          "rtc": 10
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.41672613968451816,
+          "refresh": 0.4294225238263607,
+          "rewind": 0.41770978923887014,
+          "rtc": 0.4219149677082896
+        }
+      }
+    },
+    "poststate_by_cell": {
+      "1_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 11,
+          "rewind": 13,
+          "rtc": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2812422898908456,
+          "refresh": 0.2942964823709594,
+          "rewind": 0.28041283165415126,
+          "rtc": 0.3408540685971578
+        }
+      },
+      "1_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 13,
+          "refresh": 13,
+          "rewind": 12,
+          "rtc": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2272930002460877,
+          "refresh": 0.22015556486116516,
+          "rewind": 0.23972678701910707,
+          "rtc": 0.3201735440848602
+        }
+      },
+      "1_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 14,
+          "refresh": 12,
+          "rewind": 13,
+          "rtc": 11
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 5
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2557153935647673,
+          "refresh": 0.2349557781385051,
+          "rewind": 0.24814209445483154,
+          "rtc": 0.3218174171116617
+        }
+      },
+      "1_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 7,
+          "refresh": 8,
+          "rewind": 7,
+          "rtc": 8
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3231743425130844,
+          "refresh": 0.3336557907362779,
+          "rewind": 0.3401301105817159,
+          "rtc": 0.33293799062569934
+        }
+      },
+      "2_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 13,
+          "rewind": 14,
+          "rtc": 11
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2694350911511315,
+          "refresh": 0.3220181425826417,
+          "rewind": 0.2919731452647183,
+          "rtc": 0.3076794495185216
+        }
+      },
+      "2_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 14,
+          "refresh": 14,
+          "rewind": 14,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 0,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.192815281657709,
+          "refresh": 0.3031072784215212,
+          "rewind": 0.28365006525483394,
+          "rtc": 0.31577473175194526
+        }
+      },
+      "2_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 10,
+          "rewind": 10,
+          "rtc": 14
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 6
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2927973349061277,
+          "refresh": 0.29806142093406784,
+          "rewind": 0.28343553841114044,
+          "rtc": 0.3621755830115742
+        }
+      },
+      "2_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 8,
+          "rewind": 7,
+          "rtc": 8
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 6
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.35191605157322353,
+          "refresh": 0.365060536397828,
+          "rewind": 0.3508684059811963,
+          "rtc": 0.38424942932195133
+        }
+      }
+    },
+    "by_magnitude": {
+      "1_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 33,
+          "refresh": 34,
+          "rewind": 33,
+          "rtc": 28
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 3,
+            "tie": 18
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 3,
+            "tie": 18
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 21
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.30621399513135356,
+          "refresh": 0.292347374993066,
+          "rewind": 0.3019137582741678,
+          "rtc": 0.2577293840780233
+        }
+      },
+      "1_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 19,
+          "refresh": 26,
+          "rewind": 27,
+          "rtc": 27
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 6,
+            "loss": 2,
+            "tie": 16
+          },
+          "rewind_vs_cold": {
+            "win": 6,
+            "loss": 1,
+            "tie": 17
+          },
+          "rtc_vs_cold": {
+            "win": 6,
+            "loss": 1,
+            "tie": 17
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.405695082154125,
+          "refresh": 0.376230848642687,
+          "rewind": 0.3763116025365889,
+          "rtc": 0.34048492182046175
+        }
+      },
+      "2_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 33,
+          "refresh": 33,
+          "rewind": 33,
+          "rtc": 33
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 21
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 22
+          },
+          "rtc_vs_cold": {
+            "win": 4,
+            "loss": 3,
+            "tie": 17
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3096884280287971,
+          "refresh": 0.3543015399482101,
+          "rewind": 0.33611948469964165,
+          "rtc": 0.27163484358849627
+        }
+      },
+      "2_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 26,
+          "refresh": 25,
+          "rewind": 27,
+          "rtc": 25
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 4,
+            "tie": 18
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 4,
+            "tie": 17
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 21
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.39564914753039676,
+          "refresh": 0.39963026662978035,
+          "rewind": 0.3817864682059735,
+          "rtc": 0.3472800402281185
+        }
+      }
+    }
+  },
+  "prefix_holdout": {
+    "overall": {
+      "conditions": 96,
+      "executions_per_method": 192,
+      "success_count": {
+        "cold": 131,
+        "refresh": 129,
+        "rewind": 137,
+        "rtc": 124
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 11,
+          "loss": 13,
+          "tie": 72
+        },
+        "rewind_vs_cold": {
+          "win": 11,
+          "loss": 5,
+          "tie": 80
+        },
+        "rtc_vs_cold": {
+          "win": 9,
+          "loss": 14,
+          "tie": 73
+        }
+      },
+      "boundary_jump_mean": {
+        "cold": 0.3059889031477117,
+        "refresh": 0.3065499332539427,
+        "rewind": 0.2884532021950387,
+        "rtc": 0.23071208642795682
+      }
+    },
+    "poststate_overall": {
+      "conditions": 72,
+      "executions_per_method": 144,
+      "success_count": {
+        "cold": 98,
+        "refresh": 93,
+        "rewind": 101,
+        "rtc": 90
+      },
+      "pairwise": {
+        "refresh_vs_cold": {
+          "win": 7,
+          "loss": 12,
+          "tie": 53
+        },
+        "rewind_vs_cold": {
+          "win": 8,
+          "loss": 5,
+          "tie": 59
+        },
+        "rtc_vs_cold": {
+          "win": 5,
+          "loss": 11,
+          "tie": 56
+        }
+      },
+      "boundary_jump_mean": {
+        "cold": 0.2905623371480033,
+        "refresh": 0.31377789717064136,
+        "rewind": 0.2995533904823888,
+        "rtc": 0.2417486442459954
+      }
+    },
+    "by_cell": {
+      "1_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 14,
+          "refresh": 16,
+          "rewind": 16,
+          "rtc": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.5066784974187613,
+          "refresh": 0.3814237502713998,
+          "rewind": 0.3850788840403159,
+          "rtc": 0.3551180114348729
+        }
+      },
+      "1_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 21,
+          "refresh": 18,
+          "rewind": 20,
+          "rtc": 19
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 11
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.29891424998641014,
+          "refresh": 0.3385596138735612,
+          "rewind": 0.2893015488128488,
+          "rtc": 0.23106097988784313
+        }
+      },
+      "1_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 22,
+          "refresh": 22,
+          "rewind": 21,
+          "rtc": 19
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 10
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 10
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.18368203728459775,
+          "refresh": 0.2223228830844164,
+          "rewind": 0.19536174251697958,
+          "rtc": 0.2013245040240387
+        }
+      },
+      "1_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 10,
+          "refresh": 7,
+          "rewind": 11,
+          "rtc": 7
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rtc_vs_cold": {
+            "win": 2,
+            "loss": 4,
+            "tie": 6
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.20867935956145325,
+          "refresh": 0.2804863937199116,
+          "rewind": 0.24914455972611904,
+          "rtc": 0.18265631701797247
+        }
+      },
+      "2_-4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 15,
+          "refresh": 16,
+          "rewind": 16,
+          "rtc": 16
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 11
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.40323099431892234,
+          "refresh": 0.27858166955411434,
+          "rewind": 0.3046227308611075,
+          "rtc": 0.22620664536952972
+        }
+      },
+      "2_-2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 18,
+          "refresh": 18,
+          "rewind": 20,
+          "rtc": 19
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 1,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 2,
+            "loss": 1,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.20271287625655532,
+          "refresh": 0.24779327493160963,
+          "rewind": 0.21230140483627716,
+          "rtc": 0.1388034966463844
+        }
+      },
+      "2_+2": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 20,
+          "refresh": 22,
+          "rewind": 24,
+          "rtc": 20
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.27127110740790766,
+          "refresh": 0.30274305135632557,
+          "rewind": 0.27529398251014453,
+          "rtc": 0.20076815333838263
+        }
+      },
+      "2_+4": {
+        "conditions": 12,
+        "executions_per_method": 24,
+        "success_count": {
+          "cold": 11,
+          "refresh": 10,
+          "rewind": 9,
+          "rtc": 8
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 3,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 9
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3727421029470861,
+          "refresh": 0.4004888292402029,
+          "rewind": 0.3965207642565171,
+          "rtc": 0.30975858370463055
+        }
+      }
+    },
+    "poststate_by_cell": {
+      "1_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 8,
+          "refresh": 10,
+          "rewind": 10,
+          "rtc": 10
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.4631965830922127,
+          "refresh": 0.46520262128776974,
+          "rewind": 0.4437300389011701,
+          "rtc": 0.4002351363499959
+        }
+      },
+      "1_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 17,
+          "refresh": 14,
+          "rewind": 16,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3212811069356071,
+          "refresh": 0.4001411779059304,
+          "rewind": 0.3434462713388105,
+          "rtc": 0.26301462120480007
+        }
+      },
+      "1_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 16,
+          "refresh": 16,
+          "rewind": 15,
+          "rtc": 13
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2039367470683323,
+          "refresh": 0.2381771066122585,
+          "rewind": 0.22613386851218012,
+          "rtc": 0.20977399022214943
+        }
+      },
+      "1_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 8,
+          "refresh": 6,
+          "rewind": 9,
+          "rtc": 7
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 5
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.17252741443614164,
+          "refresh": 0.25660786860518986,
+          "rewind": 0.225116657714049,
+          "rtc": 0.18927317071292135
+        }
+      },
+      "2_-4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 9,
+          "refresh": 10,
+          "rewind": 10,
+          "rtc": 10
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 0,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3659783825278282,
+          "refresh": 0.307822326819102,
+          "rewind": 0.32710885504881543,
+          "rtc": 0.22681062585777706
+        }
+      },
+      "2_-2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 16,
+          "refresh": 14,
+          "rewind": 16,
+          "rtc": 15
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 1,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 1,
+            "tie": 8
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.20550081154538524,
+          "refresh": 0.20991280716326502,
+          "rewind": 0.21265479715334046,
+          "rtc": 0.15234367590811518
+        }
+      },
+      "2_+2": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 14,
+          "refresh": 16,
+          "rewind": 18,
+          "rtc": 14
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 2,
+            "tie": 4
+          },
+          "rewind_vs_cold": {
+            "win": 3,
+            "loss": 0,
+            "tie": 6
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 6
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2687143853141202,
+          "refresh": 0.2800028905686405,
+          "rewind": 0.26809706611351836,
+          "rtc": 0.22715604450139734
+        }
+      },
+      "2_+4": {
+        "conditions": 9,
+        "executions_per_method": 18,
+        "success_count": {
+          "cold": 10,
+          "refresh": 7,
+          "rewind": 7,
+          "rtc": 6
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 6
+          },
+          "rewind_vs_cold": {
+            "win": 0,
+            "loss": 2,
+            "tie": 7
+          },
+          "rtc_vs_cold": {
+            "win": 0,
+            "loss": 3,
+            "tie": 6
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.3233632662643989,
+          "refresh": 0.35235637840297485,
+          "rewind": 0.3501395690772269,
+          "rtc": 0.26538188921080696
+        }
+      }
+    },
+    "by_magnitude": {
+      "1_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 43,
+          "refresh": 40,
+          "rewind": 41,
+          "rtc": 38
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 1,
+            "loss": 3,
+            "tie": 20
+          },
+          "rewind_vs_cold": {
+            "win": 1,
+            "loss": 2,
+            "tie": 21
+          },
+          "rtc_vs_cold": {
+            "win": 1,
+            "loss": 4,
+            "tie": 19
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.24129814363550395,
+          "refresh": 0.2804412484789888,
+          "rewind": 0.2423316456649142,
+          "rtc": 0.21619274195594093
+        }
+      },
+      "1_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 24,
+          "refresh": 23,
+          "rewind": 27,
+          "rtc": 23
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 2,
+            "loss": 3,
+            "tie": 19
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 0,
+            "tie": 22
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 4,
+            "tie": 17
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.35767892849010724,
+          "refresh": 0.3309550719956557,
+          "rewind": 0.3171117218832175,
+          "rtc": 0.2688871642264227
+        }
+      },
+      "2_2": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 38,
+          "refresh": 40,
+          "rewind": 44,
+          "rtc": 39
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 5,
+            "loss": 4,
+            "tie": 15
+          },
+          "rewind_vs_cold": {
+            "win": 6,
+            "loss": 1,
+            "tie": 17
+          },
+          "rtc_vs_cold": {
+            "win": 3,
+            "loss": 3,
+            "tie": 18
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.2369919918322315,
+          "refresh": 0.27526816314396757,
+          "rewind": 0.24379769367321083,
+          "rtc": 0.1697858249923835
+        }
+      },
+      "2_4": {
+        "conditions": 24,
+        "executions_per_method": 48,
+        "success_count": {
+          "cold": 26,
+          "refresh": 26,
+          "rewind": 25,
+          "rtc": 24
+        },
+        "pairwise": {
+          "refresh_vs_cold": {
+            "win": 3,
+            "loss": 3,
+            "tie": 18
+          },
+          "rewind_vs_cold": {
+            "win": 2,
+            "loss": 2,
+            "tie": 20
+          },
+          "rtc_vs_cold": {
+            "win": 2,
+            "loss": 3,
+            "tie": 19
+          }
+        },
+        "boundary_jump_mean": {
+          "cold": 0.38798654863300425,
+          "refresh": 0.3395352493971586,
+          "rewind": 0.3505717475588123,
+          "rtc": 0.2679826145370801
+        }
+      }
+    }
+  }
+}
