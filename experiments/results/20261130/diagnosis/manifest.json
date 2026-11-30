@@ -1,0 +1,14 @@
+{
+  "diagnosis.json": {
+    "source": "probe_output/diagnosis/diagnosis.json",
+    "sha256": "818773647cf0761a1e4954551e733e330cac3ddde0ccfa29c8471989727cc95e"
+  },
+  "grasp_easy_diagnosis.png": {
+    "source": "probe_output/diagnosis/grasp_easy_diagnosis.png",
+    "sha256": "09eda7a120fe3cb2f08c2037d2a1e6f3a28c088baf3d22c3d823fdcf4f9845ae"
+  },
+  "hard_lunar_lander_diagnosis.png": {
+    "source": "probe_output/diagnosis/hard_lunar_lander_diagnosis.png",
+    "sha256": "5463348fac8fa0aa2a4d9337fd3077f40a719d78c80e0b1124c60d1f8618fdb1"
+  }
+}

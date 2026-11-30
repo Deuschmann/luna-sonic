@@ -192,10 +192,16 @@ def probe_level(name, args, out):
         all_obs.append(cpu(obs))
         spread = rows[-1]["final_green_endpoint_max_separation"]
         if selected_visual is None or spread > selected_visual["spread"]:
+            active_dims = np.zeros(action_dim, bool)
+            motor_mask = np.asarray(cpu(state.joint.active & state.joint.motor_on &
+                                        ~state.joint.is_fixed_joint & ~state.motor_auto))
+            active_dims[np.asarray(cpu(state.motor_bindings))[motor_mask]] = True
+            active_dims[static.num_motor_bindings + np.asarray(cpu(state.thruster_bindings))[
+                np.asarray(cpu(state.thruster.active))]] = True
             selected_visual = {"state_index": index, "spread": spread,
                 "frame": render_frame(state), "xy": xy, "estimates": estimates_np,
                 "final": final_np, "initial_xy": np.asarray(cpu(position(state))),
-                "branch_states": cpu(final_states)}
+                "branch_states": cpu(final_states), "active_action_dims": np.flatnonzero(active_dims)}
         # Visit states using one randomly sampled branch, execute 4 actions.
         stopped = False
         for action in final[0, :4]:
@@ -259,8 +265,10 @@ def probe_level(name, args, out):
 def draw(name, data, aggregate, timing, out):
     fig, axes = plt.subplots(2, 3, figsize=(15, 8), constrained_layout=True)
     colors = plt.cm.tab10(np.arange(data["final"].shape[0]))
-    # Choose a varying action dimension only for display; save every dimension in NPZ.
-    dim = int(np.argmax(np.var(data["final"], axis=(0, 1))))
+    # Only display a dimension that actually actuates this level. In particular,
+    # the lunar lander has only thrusters (4,5); motor dimension 0 is irrelevant.
+    active_dims = data["active_action_dims"]
+    dim = int(active_dims[np.argmax(np.var(data["final"][..., active_dims], axis=(0, 1)))])
     for col, nfe in enumerate((1, 2, data["estimates"].shape[0])):
         ax = axes[0, col]
         for k, color in enumerate(colors):

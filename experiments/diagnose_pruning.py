@@ -228,7 +228,8 @@ def plot(name, result, output):
     fig, axes = plt.subplots(2, 2, figsize=(11, 8), constrained_layout=True)
     axes[0, 0].plot(x, [a[str(i)]["effective_direction_cosine"] for i in x], "o-", label="Direction cosine")
     axes[0, 0].plot(x, [a[str(i)]["effective_norm_ratio"] for i in x], "o-", label="Action magnitude ratio")
-    axes[0, 0].set(title="Executed-action estimate vs final", ylim=(0, 1.1))
+    magnitude_max = max(a[str(i)]["effective_norm_ratio"] for i in x)
+    axes[0, 0].set(title="Executed-action estimate vs final", ylim=(0, max(1.1, magnitude_max + .08)))
     labels = {"continuity": "Continuity", "active_continuity": "Active-action continuity",
               "exact_dynamics": "Exact dynamics", "oracle_amplitude_dynamics": "Exact dynamics + oracle magnitude"}
     for method, label in labels.items():
@@ -246,6 +247,7 @@ def plot(name, result, output):
     axes[1, 1].set(title="Exact winner vs near-optimal selection", ylim=(-.03, 1.03))
     for ax in axes.flat:
         ax.set_xlabel("Velocity calls before pruning")
+        ax.set_xticks(x)
         ax.grid(alpha=.2)
         ax.legend(fontsize=7)
     fig.suptitle(f"{name}: matched-candidate root-cause diagnostic\n16 correlated states; exact simulator; no learned world model or dynamic event")

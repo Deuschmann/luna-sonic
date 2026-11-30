@@ -41,3 +41,8 @@ the branch choice is evaluated once from each saved state. States remain correla
 The best observed continuation in the candidate pool is a sample oracle with
 selection bias; it is not an estimate of an optimal policy's true success probability.
 No learned world model is trained, so its accuracy and inference cost remain untested.
+
+Completed results: [2026-11-30 diagnosis](results/20261130/diagnosis/RESULTS.md).
+The follow-up plotting fix also restricts the original probe's displayed action
+dimension to active actuator bindings. Archived original plots are retained and
+annotated in their report rather than silently replaced.
