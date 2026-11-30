@@ -8,7 +8,7 @@
 
 ## 流态复用实验
 
-[研究分支 `research/flow-reuse-kinetix`](https://github.com/Deuschmann/luna-sonic/tree/research/flow-reuse-kinetix) 保存独立的 RTC/Kinetix 实验代码、事前协议、逐条件数据和[接触动作验证报告](https://github.com/Deuschmann/luna-sonic/blob/research/flow-reuse-kinetix/experiments/results/20261201/COMPLEX_ACTION_RESULTS.md)。该分支基于官方 Kinetix 仓库，有自己的 Git 历史，与本分支的 G1/SONIC 仿真分别运行。
+[研究分支 `research/flow-reuse-kinetix`](https://github.com/Deuschmann/luna-sonic/tree/research/flow-reuse-kinetix) 保存独立的 RTC/Kinetix 实验代码、事前协议、逐条件数据和[有效动作维度纠错后的接触任务报告](https://github.com/Deuschmann/luna-sonic/blob/research/flow-reuse-kinetix/experiments/results/20261201/ACTION_DIM_CORRECTION_RESULTS.md)。该分支基于官方 Kinetix 仓库，有自己的 Git 历史，与本分支的 G1/SONIC 仿真分别运行。旧接球免仿真评分漏算推进器维度，已重新实验并保留旧数据供审计。
 
 ## 先看这两个文件
 
