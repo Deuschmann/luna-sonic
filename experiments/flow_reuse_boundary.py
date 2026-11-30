@@ -37,19 +37,26 @@ def sampler(exp):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('--seeds',nargs='+',type=int,required=True)
+    ap.add_argument('--level',default='hard_lunar_lander')
+    ap.add_argument('--indices',nargs='+',type=int,default=[0,4,8,12])
+    ap.add_argument('--impulses',nargs='+',type=float)
+    ap.add_argument('--t-indices',nargs='+',type=int)
     ap.add_argument('--mode',choices=['tight','prefix'],required=True)
     ap.add_argument('--output',required=True)
     args=ap.parse_args()
     out=ROOT/args.output;out.parent.mkdir(parents=True,exist_ok=True)
-    exp=Experiment();sample=sampler(exp)
+    exp=Experiment(args.level);sample=sampler(exp)
+    @functools.partial(jax.jit,static_argnames=('d',))
+    def rtc_action(key,ob,old,d):
+        return exp.policy.realtime_action(key,ob[None],5,old[None],d,4,'exp',5.0)[0]
     result={'args':vars(args),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'protocol':'experiments/results/20261201/FLOW_REUSE_BOUNDARY_PROTOCOL.md',
             'cases':[]}
     for seed in args.seeds:
-        for index,obs,state,previous,key,old_final,_ in exp.new_states(seed,[0,4,8,12]):
-            for dvx in ([-.5,.5,-2.,2.,-4.,4.] if args.mode=='tight' else [-2.,2.,-4.,4.]):
+        for index,obs,state,previous,key,old_final,_ in exp.new_states(seed,args.indices):
+            for dvx in (args.impulses if args.impulses is not None else ([-.5,.5,-2.,2.,-4.,4.] if args.mode=='tight' else [-2.,2.,-4.,4.])):
                 changed=exp.impulse(state,dvx);new_obs=exp.env.get_obs(changed)
-                for k in ([3,4] if args.mode=='tight' else [3]):
+                for k in (args.t_indices if args.t_indices is not None else ([3,4] if args.mode=='tight' else [3])):
                     for d in ([0] if args.mode=='tight' else [1,2]):
                         fixed=np.asarray(old_final[0,:d])
                         names=['cold','refresh','rewind']
@@ -69,8 +76,7 @@ def main():
                         if d:
                             # Upstream guided RTC, single branch, then the same hard
                             # committed prefix used by the other methods.
-                            rtc=np.array(exp.policy.realtime_action(key,new_obs[None],5,
-                                 jnp.asarray(old_final[0:1]),d,4,'exp',5.0))[0]
+                            rtc=np.array(rtc_action(key,new_obs,jnp.asarray(old_final[0]),d))
                             rtc[:d]=fixed
                             actions.append(rtc);names.append('rtc')
                             v=np.clip(rtc[:,4:6],0,1)

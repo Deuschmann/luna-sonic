@@ -31,21 +31,36 @@ def summarize(cases,methods):
 
 
 def main():
+    one_old=[c for c in json.loads((ROOT/'experiments/results/20261201/first_feedback.json').read_text())['cases'] if c['dvx']]
+    one_new=json.loads((ROOT/'probe_output/one_call_holdout.json').read_text())['cases']
+    def one_value(c,m):
+        x=c['methods'][m]['success']
+        return float(np.mean(x)) if isinstance(x,list) else float(x)
+    one_call={}
+    one_methods=['refresh_one_new_call','fresh3_one_new_call','fresh_one_new_call']
+    for label,part in [('discovery',one_old),('holdout',one_new),('combined',one_old+one_new)]:
+        one_call[label]={'conditions':len(part),'success_count':{m:int(round(2*sum(one_value(c,m) for c in part))) for m in one_methods},
+                         'refresh_pairwise':{m:{'win':sum(one_value(c,one_methods[0])>one_value(c,m) for c in part),
+                                                'loss':sum(one_value(c,one_methods[0])<one_value(c,m) for c in part),
+                                                'tie':sum(one_value(c,one_methods[0])==one_value(c,m) for c in part)} for m in one_methods[1:]}}
     sets={'tight_discovery':load('boundary_tight_discovery.json'),
           'tight_holdout':load('boundary_tight_holdout.json'),
           'prefix_discovery':load('boundary_prefix_discovery.json'),
           'prefix_holdout':load('boundary_prefix_holdout.json')}
     assert len(sets['tight_discovery'])==len(sets['tight_holdout'])==144
     assert len(sets['prefix_discovery'])==len(sets['prefix_holdout'])==96
-    result={}
+    result={'one_call':one_call}
     for name,cases in sets.items():
         methods=['cold','refresh','rewind']+(['rtc'] if name.startswith('prefix') else [])
         axes=({'t':[.6,.8],'dvx':[-4.,-2.,-.5,.5,2.,4.]}
               if name.startswith('tight') else {'d':[1,2],'dvx':[-4.,-2.,2.,4.]})
         axis=list(axes)[0]
         result[name]={'overall':summarize(cases,methods),
+                      'poststate_overall':summarize([c for c in cases if c['state_index']>0],methods),
                       'by_cell':{f'{v:g}_{dvx:+g}':summarize([c for c in cases if abs(c[axis]-v)<1e-5 and c['dvx']==dvx],methods)
                                  for v in axes[axis] for dvx in axes['dvx']},
+                      'poststate_by_cell':{f'{v:g}_{dvx:+g}':summarize([c for c in cases if c['state_index']>0 and abs(c[axis]-v)<1e-5 and c['dvx']==dvx],methods)
+                                           for v in axes[axis] for dvx in axes['dvx']},
                       'by_magnitude':{f'{v:g}_{mag:g}':summarize([c for c in cases if abs(c[axis]-v)<1e-5 and abs(c['dvx'])==mag],methods)
                                       for v in axes[axis] for mag in sorted({abs(x) for x in axes['dvx']})}}
     out=ROOT/'probe_output/flow_reuse_summary.json';out.write_text(json.dumps(result,indent=2))
@@ -66,7 +81,7 @@ def main():
                    xlabel='Velocity impulse (m/s)',ylabel='Feedback τ' if mode=='tight' else 'Fixed prefix d',
                    title=f'{mode}: {phase} | refresh minus cold successes / 24')
     fig.savefig(ROOT/'probe_output/flow_reuse_boundary.png',dpi=160);plt.close(fig)
-    print(json.dumps({k:v['overall'] for k,v in result.items()},indent=2))
+    print(json.dumps({k:v['overall'] for k,v in result.items() if k!='one_call'},indent=2))
 
 
 if __name__=='__main__':main()
