@@ -50,7 +50,7 @@ def main():
             dt=(1-t)/2
             for j in range(2):x=x+dt*policy(obs,x,jnp.asarray(t+j*dt,dtype=jnp.float32))
             residual=policy(obs,(x+z)/2,jnp.asarray(.5,dtype=jnp.float32))-(x-z)
-            score=jnp.mean(jnp.square(residual[...,4:6]),axis=(1,2))
+            score=jnp.mean(jnp.square(residual[...,jnp.array([0,4,5])]),axis=(1,2))
             return x[jnp.argmin(score)]
         return run
     x_old=old_prefix(key,old)
@@ -59,10 +59,11 @@ def main():
     for kind in ['cold','refresh','rewind']:
         results[kind+'2_N8_plus_flow_score']=measure(batch(kind),key,new,x_old)
     data={'device':[d.device_kind for d in jax.devices()],'jax':jax.__version__,
+          'active_action_dims':[0,4,5],
           'precision':'highest/FP32','timing':results,
           'scope':'Expert plus one new-observation flow-consistency query and selection; old N8 prefix separately reported. Precomputed symbolic features, no visual encoder, environment, transport or full robot end-to-end latency.',
           'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
-    out=ROOT/'probe_output/no_sim_timing.json';out.write_text(json.dumps(data,indent=2))
+    out=ROOT/'probe_output/action_dim_no_sim_timing.json';out.write_text(json.dumps(data,indent=2))
     print(json.dumps({k:v['median_ms'] for k,v in results.items()},indent=2))
 
 

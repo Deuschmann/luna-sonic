@@ -23,7 +23,7 @@ def main():
     assert args.steps >= 8 and (args.steps-8)%4 == 0
     assert 0 <= args.prefix <= 2
     exp=Experiment(args.level);sample=sampler(exp)
-    dims=jnp.array([4,5] if args.level=='hard_lunar_lander' else [0,1,2,3])
+    dims=jnp.asarray(exp.action_dims)
     @jax.jit
     def consistency(key,ob,final):
         z=jax.random.normal(key,(8,8,6))
@@ -32,7 +32,8 @@ def main():
         residual=jnp.take(v-(final-z),dims,axis=-1)
         return jnp.mean(jnp.square(residual),axis=(1,2))
     out=ROOT/args.output;out.parent.mkdir(parents=True,exist_ok=True)
-    result={'args':vars(args),'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    result={'args':vars(args),'active_action_dims':exp.action_dims,
+            'script_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
             'protocol':'experiments/results/20261201/NO_SIM_SCORER_PROTOCOL.md','cases':[]}
     for seed in args.seeds:
         for index,obs,state,_,key,old_final,_ in exp.new_states(seed,args.indices):

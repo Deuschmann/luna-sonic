@@ -37,6 +37,15 @@ class Experiment:
         obs, _ = self.reset(jax.random.key(0))
         self.policy = FlowPolicy(obs_dim=obs.size, action_dim=6, config=ModelConfig(), rngs=nnx.Rngs(0))
         self.checkpoint = ROOT / f"assets/bc/31/policies/worlds_l_{name}.pkl"
+        motor_mask = (np.asarray(self.level.joint.active) & np.asarray(self.level.joint.motor_on)
+                      & (np.asarray(self.level.joint.motor_power) > 0) & ~np.asarray(self.level.motor_auto))
+        thruster_mask = np.asarray(self.level.thruster.active) & (np.asarray(self.level.thruster.power) > 0)
+        self.active_motor_dims = tuple(sorted(set(np.asarray(self.level.motor_bindings)[motor_mask].astype(int).tolist())))
+        self.active_thruster_dims = tuple(sorted(set(
+            (self.static.num_motor_bindings + np.asarray(self.level.thruster_bindings)[thruster_mask])
+            .astype(int).tolist())))
+        self.action_dims = self.active_motor_dims + self.active_thruster_dims
+        assert self.action_dims, f"No controllable action dimensions in {name}"
         with self.checkpoint.open("rb") as f:
             graph, weights = nnx.split(self.policy)
             weights.replace_by_pure_dict(pickle.load(f))

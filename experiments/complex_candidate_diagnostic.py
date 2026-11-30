@@ -21,17 +21,20 @@ def main():
     assert 0 <= args.prefix <= 2
     exp = Experiment('catcher_v3')
     sample = sampler(exp)
+    dims = jnp.asarray(exp.action_dims)
 
     @jax.jit
     def consistency(key, obs, final):
         z = jax.random.normal(key, (8, 8, 6))
         x = (final + z) / 2
         v = exp.policy(jnp.repeat(obs[None], 8, axis=0), x, jnp.asarray(.5, dtype=jnp.float32))
-        return jnp.mean(jnp.square((v - (final - z))[:, :, :4]), axis=(1, 2))
+        residual = jnp.take(v - (final - z), dims, axis=-1)
+        return jnp.mean(jnp.square(residual), axis=(1, 2))
 
     out = ROOT / args.output
     out.parent.mkdir(parents=True, exist_ok=True)
-    result = {'args': vars(args), 'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    result = {'args': vars(args), 'active_action_dims': exp.action_dims,
+              'script_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
               'protocol': 'experiments/results/20261201/COMPLEX_ACTION_PROTOCOL.md', 'cases': []}
     for seed in args.seeds:
         for index, obs, state, _, key, old_final, _ in exp.new_states(seed, [12]):

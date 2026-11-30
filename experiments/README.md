@@ -21,6 +21,9 @@ shows that the explored one-call geometry threshold does not transfer.
 The [flow-state reuse boundary report](results/20261201/FLOW_REUSE_RESULTS.md)
 tests one-call early pruning, tight remaining budgets, immutable asynchronous
 prefixes, a targeted grasp task, and a no-simulator candidate scorer.
+The [action-dimension correction](results/20261201/ACTION_DIM_CORRECTION_RESULTS.md)
+is the canonical result for that scorer and the later catcher/catapult contact tests;
+the earlier scorer omitted active control channels in two tasks.
 
 This experiment uses the official frozen RTC imitation policies. It does not call
 the Luna API, change SONIC, train a model, or implement the proposed full algorithm.
@@ -33,7 +36,7 @@ From the repository root:
 git submodule update --init
 uv sync --frozen --python 3.11
 mkdir -p assets/bc/31/policies
-for level in grasp_easy hard_lunar_lander; do
+for level in grasp_easy hard_lunar_lander catcher_v3 catapult; do
   curl -fL --connect-timeout 15 --max-time 180 --retry 3 \
     "https://storage.googleapis.com/rtc-assets/bc/31/policies/worlds_l_${level}.pkl" \
     -o "assets/bc/31/policies/worlds_l_${level}.pkl"
