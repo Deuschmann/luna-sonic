@@ -1,0 +1,165 @@
+{
+  "args": {
+    "level": "catcher_v3",
+    "seeds": [
+      20261210,
+      20261211,
+      20261212
+    ],
+    "indices": [
+      4,
+      8,
+      12
+    ],
+    "steps": 128,
+    "output": "probe_output/complex_catcher_screen.json"
+  },
+  "checkpoint_sha256": "1ca8de7904a21842dd20e7d1b8ccda5e5ac2d5ac1137001b11294124e68efa30",
+  "script_sha256": "8ad1c3be3d6f28bba0c061972b0b6360292fab3b069125cd567261aba73cb22d",
+  "cases": [
+    {
+      "seed": 20261210,
+      "index": 4,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        62,
+        51
+      ]
+    },
+    {
+      "seed": 20261210,
+      "index": 8,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        39,
+        42
+      ]
+    },
+    {
+      "seed": 20261210,
+      "index": 12,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        18,
+        19
+      ]
+    },
+    {
+      "seed": 20261211,
+      "index": 4,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        48,
+        47
+      ]
+    },
+    {
+      "seed": 20261211,
+      "index": 8,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        33,
+        31
+      ]
+    },
+    {
+      "seed": 20261211,
+      "index": 12,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        18,
+        17
+      ]
+    },
+    {
+      "seed": 20261212,
+      "index": 4,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        52,
+        49
+      ]
+    },
+    {
+      "seed": 20261212,
+      "index": 8,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        35,
+        36
+      ]
+    },
+    {
+      "seed": 20261212,
+      "index": 12,
+      "success": [
+        1,
+        1
+      ],
+      "ended": [
+        1,
+        1
+      ],
+      "steps_to_terminal_or_horizon": [
+        17,
+        17
+      ]
+    }
+  ]
+}

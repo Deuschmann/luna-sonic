@@ -41,9 +41,11 @@ def main():
     ap.add_argument('--indices',nargs='+',type=int,default=[0,4,8,12])
     ap.add_argument('--impulses',nargs='+',type=float)
     ap.add_argument('--t-indices',nargs='+',type=int)
+    ap.add_argument('--steps',type=int,default=64)
     ap.add_argument('--mode',choices=['tight','prefix'],required=True)
     ap.add_argument('--output',required=True)
     args=ap.parse_args()
+    assert args.steps >= 8 and (args.steps-8)%4 == 0
     out=ROOT/args.output;out.parent.mkdir(parents=True,exist_ok=True)
     exp=Experiment(args.level);sample=sampler(exp)
     @functools.partial(jax.jit,static_argnames=('d',))
@@ -71,7 +73,8 @@ def main():
                             actions.append(final[chosen])
                             score_details[kind]={'selected':chosen,'scores':scores.tolist()}
                             if d:
-                                v=np.clip(final[chosen,:,4:6],0,1)
+                                v=(np.clip(final[chosen,:,4:6],0,1) if args.level=='hard_lunar_lander'
+                                   else np.clip(final[chosen,:,:4],-1,1))
                                 boundaries[kind]=float(np.linalg.norm(v[d]-v[d-1]))
                         if d:
                             # Upstream guided RTC, single branch, then the same hard
@@ -79,9 +82,10 @@ def main():
                             rtc=np.array(rtc_action(key,new_obs,jnp.asarray(old_final[0]),d))
                             rtc[:d]=fixed
                             actions.append(rtc);names.append('rtc')
-                            v=np.clip(rtc[:,4:6],0,1)
+                            v=(np.clip(rtc[:,4:6],0,1) if args.level=='hard_lunar_lander'
+                               else np.clip(rtc[:,:4],-1,1))
                             boundaries['rtc']=float(np.linalg.norm(v[d]-v[d-1]))
-                        outcome=exp.evaluate(changed,np.stack(actions),seed+index*997,2,64)
+                        outcome=exp.evaluate(changed,np.stack(actions),seed+index*997,2,args.steps)
                         c={'trajectory_seed':seed,'state_index':index,'dvx':dvx,'t':k*.2,'d':d,
                            'results':{name:{'success':np.asarray(outcome['success'])[:,i].tolist(),
                                             'boundary_jump':boundaries.get(name)}
