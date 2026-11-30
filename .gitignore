@@ -216,3 +216,7 @@ tags
 # End of https://www.toptal.com/developers/gitignore/api/visualstudiocode,python,vim
 
 wandb/
+
+# Local experiment assets and generated artifacts
+assets/
+probe_output/
