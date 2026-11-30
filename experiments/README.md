@@ -13,6 +13,9 @@ The first completed loop is [controlled state changes and candidate renewal](res
 Its main result is that incorporating fresh state information into candidate
 generation matters more than deeper ranking of a stale candidate pool in these
 tests. See [protocol](IMPULSE_PROTOCOL.md) for discovery and validation boundaries.
+The [flow geometry audit](results/20261201/GEOMETRY_AUDIT.md) explains the
+old-anchor mixture loss and checks whether pre-outcome flow signals identify
+stale candidate pools.
 
 This experiment uses the official frozen RTC imitation policies. It does not call
 the Luna API, change SONIC, train a model, or implement the proposed full algorithm.
