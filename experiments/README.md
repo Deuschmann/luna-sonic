@@ -25,6 +25,13 @@ Use `JAX_PLATFORMS=cpu` for a CPU diagnostic; CPU timings must not be reported a
 Downloaded weights, the virtual environment, and generated outputs are ignored by Git.
 Source code, protocol, and the final small result summary are version controlled.
 
+On the current server, system cuDNN 9.10.2 is available as `libcudnn.so.9`.
+The initial run installed the upstream lock with `uv sync --frozen
+--no-install-package nvidia-cudnn-cu12`, then used this system library instead of
+the lock's cuDNN 9.7.0.66 wheel. JAX GPU initialization and matrix multiplication
+were checked successfully on one RTX 5060 Ti. This dependency deviation is recorded
+here and in the GPU result metadata; the original lock file is unchanged.
+
 ## Protocol
 
 - Official final epoch (31) checkpoints; 5 Euler steps, chunk length 8, 8 noise seeds
@@ -40,6 +47,12 @@ Source code, protocol, and the final small result summary are version controlled
   top 1/2 candidates, regret, action RMSE and pairwise-distance rank correlation.
 - Real N-to-1 pruning after NFE 1/2 is timed and checked against the corresponding
   fully denoised branch. The benchmark includes 5 warm-ups and 30 synchronized calls.
+  All reported timing methods include random-noise generation.
+  All use JAX `highest` matrix multiplication precision (FP32). The first GPU
+  attempt with default precision showed a 0.000713 maximum action discrepancy
+  when shrinking batch size; it failed the equivalence assertion. We changed
+  precision rather than loosening the assertion. These FP32 timings must not be
+  compared directly to published BF16/TF32 timings.
 - Physics rollouts compare actual task-object displacement. An additional oracle
   score uses reward and distance from deterministic simulator rollouts. This is
   diagnostic ground truth, NOT a cheap deployable verifier. Terminal states freeze.
@@ -68,3 +81,25 @@ a cost comparison. These timings do not constitute a matched closed-loop benchma
 Next gate: establish genuine alternative feasible modes; then introduce a controlled
 event at different times relative to pruning and measure retention of a feasible
 post-event branch. Do not claim dynamic responsiveness from this initial probe.
+
+## Completed first run (2026-11-30)
+
+See [results and interpretation](results/20261130/RESULTS.md).
+The completed physics/selection run used CPU; GPU measurements were run separately
+on its saved observations with `gpu_timing.py`. A combined GPU physics/render probe
+ended with SIGTERM before producing results, so it is not reported as completed.
+
+```bash
+JAX_PLATFORMS=cpu OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4 \
+  .venv/bin/python experiments/early_branch_probe.py --states 16 --output probe_output/cpu_initial
+CUDA_VISIBLE_DEVICES=0 JAX_PLATFORMS=cuda XLA_PYTHON_CLIENT_PREALLOCATE=false \
+  .venv/bin/python experiments/gpu_timing.py
+```
+
+Archived CPU output was generated from initial commit `4594c11`, before the explicit
+FP32 setting and noise-inclusive pruning timer were added. Its CPU pruning timing
+excludes noise generation and must not be used for the final latency comparison.
+The final comparison uses only `gpu_timing.json`, whose methods all include noise.
+In the original CPU `summary.json`, `upstream_commit` names the then-current code
+commit, not the pristine upstream base; the base is
+`9296f31d62d5bfeb5779dcb2f9bcf71ca37f448b`. Later code corrects this field name.

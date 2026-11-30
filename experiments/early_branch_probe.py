@@ -5,6 +5,7 @@ Estimates are recorded using the velocity from NFE 1, 2 and 5, BEFORE that Euler
 Time runs noise(0) -> action(1). No extra velocity evaluations are used for estimates.
 """
 import argparse
+import ctypes
 import hashlib
 import json
 import os
@@ -31,6 +32,10 @@ from kinetix.environment import env_state as ks
 from kinetix.render.renderer_pixels import make_render_pixels
 from kinetix.util.saving import load_from_json_file
 from model import FlowPolicy, ModelConfig, get_prefix_weights
+
+# A batch-size change can select different TF32 kernels. Use FP32 matmuls for
+# the branch-equivalence diagnostic and all of its timing comparators.
+jax.config.update("jax_default_matmul_precision", "highest")
 
 
 def cpu(x):
@@ -210,7 +215,10 @@ def probe_level(name, args, out):
     timing = {"single_branch": measure(sample, noise_key, obs, single_noise),
               "all_branches": measure(sample, noise_key, obs, noise)}
     for cut, fn in pruners.items():
-        timing[f"prune_at_nfe_{cut}"] = measure(fn, obs, noise, previous)
+        # Include random-noise generation, as in upstream action/RTC/BID timings.
+        timed_pruner = jax.jit(lambda key, ob, prev, fn=fn:
+                              fn(ob, jax.random.normal(key, (n, horizon, action_dim)), prev))
+        timing[f"prune_at_nfe_{cut}"] = measure(timed_pruner, noise_key, obs, previous)
     rtc = jax.jit(lambda key, ob, prev: policy.realtime_action(key, ob[None], steps, prev[None], 0, 4, "exp", 5.0))
     bid = jax.jit(lambda key, ob, prev: policy.bid_action(key, ob[None], steps, prev[None], 0, 4, n))
     timing["rtc_delay0_prefix4"] = measure(rtc, noise_key, obs, previous)
@@ -295,10 +303,15 @@ def main():
     out = ROOT / args.output
     out.mkdir(parents=True, exist_ok=True)
     print(f"Devices: {jax.devices()}", flush=True)
-    metadata = {"args": vars(args), "jax": jax.__version__, "devices": [str(d) for d in jax.devices()],
-                "upstream_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+    metadata = {"args": vars(args), "jax": jax.__version__,
+                "devices": [{"device": str(d), "kind": d.device_kind, "platform": d.platform} for d in jax.devices()],
+                "upstream_commit": subprocess.check_output(["git", "merge-base", "HEAD", "origin/HEAD"], text=True).strip(),
+                "code_parent_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                "matmul_precision": "highest",
                 "script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 "scope": "Static-state diagnostic. Consecutive states are correlated. No task-mode labels or dynamic-event test. Timing is action-model-only, excluding vision/physics/encoding. Physics scoring is oracle-only."}
+    if jax.default_backend() == "gpu":
+        metadata["system_cudnn_version"] = ctypes.CDLL("libcudnn.so.9").cudnnGetVersion()
     metadata["results"] = [probe_level(name, args, out) for name in args.levels]
     (out / "summary.json").write_text(json.dumps(metadata, indent=2, allow_nan=False))
     print(f"Saved {out}", flush=True)
