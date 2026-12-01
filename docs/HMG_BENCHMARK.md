@@ -13,6 +13,9 @@ bash scripts/run_hmg_benchmark.sh --smoke --output runs/hmg_smoke_new
 # 实际 GPT + SONIC，九任务顺序执行
 bash scripts/run_hmg_benchmark.sh --output runs/hmg_nine_new
 
+# 两任务并行；子进程仍通过上述脚本设置本项目的隔离环境
+python3 -B -m luna_sonic.sim.hmg_parallel --workers 2 --output runs/hmg_nine_parallel_new
+
 # 单任务；输出目录必须不存在
 bash scripts/run_hmg_benchmark.sh --task 02_push_button --output runs/hmg_button_new
 
@@ -23,6 +26,8 @@ bash scripts/run_hmg_benchmark.sh --initialization reset --seed 1 --output runs/
 复用相邻 `humanoidmimicgen/.venv` 与 `SONIC` 权重，读取本仓库 `.env` 的已有 API 设置。CPU ONNX 推理与 Mesa/EGL 软件渲染，串行执行，不占 GPU。线程、代理和渲染变量只影响本次进程；缓存和临时文件在 VLA 目录。每个任务单独子进程，异常后保留记录并继续下一个。
 
 渲染入口根据 `EGL_MESA_device_software` 标识查找软件设备，而不是假定设备 0。这样即使服务器暴露多张 GPU，RoboSuite 也不会误选硬件设备；找不到软件设备时显式报错。
+
+本次首轮在用户要求下从顺序执行切换为两任务并发，调度变更记录在 `manifest.json` 中。已经开始的任务继续执行，已完成的任务不重复运行；控制器、提示词和每任务次数上限不变。并发时的墙钟延迟不用于与串行或论文数据直接比较。`hmg_parallel` 对已有目录只跳过已完成任务；遇到没有结果的旧目录会停止并要求核查，防止重复 API 调用。
 
 ## 首轮固定协议
 
