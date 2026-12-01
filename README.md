@@ -6,6 +6,8 @@
 
 **HumanoidMimicGen Drill Lift（2026-12-01）：** 已在官方 `LMDrillLift` 场景完成一次 GPT + SONIC 抓取，官方任务成功条件触发。双视角视频、GPT 决策轨迹、失败尝试与复现边界见 [HMG GPT + SONIC 抓取记录](docs/HMG_GPT_SONIC.md)。
 
+**HumanoidMimicGen 九任务入口：** 新增双手控制与顺序评测，覆盖全部九个环境。运行 `bash scripts/run_hmg_benchmark.sh --output runs/hmg_nine_new`；协议、资源限制、输出及首轮评测边界见 [九任务评测说明](docs/HMG_BENCHMARK.md)。
+
 初始版本提供**不依赖仿真的调度框架、离线逻辑示例、文献清单和 SONIC 模型结构源码切片**。以下离线示例仍独立保留；它们不是模型性能实验，也不是物理仿真。
 
 ## 流态复用实验
