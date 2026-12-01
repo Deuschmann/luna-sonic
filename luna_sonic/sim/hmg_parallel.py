@@ -54,6 +54,9 @@ def run_task(task, root, manifest, adopted):
     command = ['bash', str(ROOT/'scripts/run_hmg_benchmark.sh'), '--task', task,
                '--output', str(folder), '--max-decisions', str(manifest['max_decisions_per_task']),
                '--max-seconds', str(manifest['max_sim_seconds_per_task']),
+               '--max-requests', str(manifest.get('max_requests_per_task',manifest['max_decisions_per_task'])),
+               '--api-timeout', str(manifest.get('api_timeout_s',45)),
+               '--api-retries', str(manifest.get('api_retries_per_decision',0)),
                '--initialization', manifest['initialization'], '--seed', str(manifest['seed'])]
     if manifest.get('smoke_test'):
         command.append('--smoke')
@@ -85,6 +88,9 @@ def main():
     parser.add_argument('--initialization', choices=['source','reset'], default='source')
     parser.add_argument('--seed', type=int, default=0)
     parser.add_argument('--smoke', action='store_true')
+    parser.add_argument('--max-requests', type=int)
+    parser.add_argument('--api-timeout', type=float, default=45.)
+    parser.add_argument('--api-retries', type=int, choices=[0,1,2], default=0)
     args = parser.parse_args()
     root = args.output.resolve()
     if root.exists():
@@ -96,12 +102,16 @@ def main():
             parser.error('Use 1..100 decisions and .4..300 simulation seconds')
         if not 1 <= args.task_timeout <= 3600:
             parser.error('Use 1..3600 wall seconds per task')
+        if (args.max_requests is not None and not 1 <= args.max_requests <= 100) or not 1 <= args.api_timeout <= 120:
+            parser.error('Use 1..100 requests and 1..120 seconds per API request')
         root.mkdir(parents=True,exist_ok=False)
         manifest = {'created_utc':datetime.now(timezone.utc).isoformat(), 'tasks':list(TASKS),
                     'initialization':args.initialization, 'seed':args.seed, 'smoke_test':args.smoke,
                     'max_decisions_per_task':args.max_decisions,
                     'max_sim_seconds_per_task':args.max_seconds,
                     'max_wall_seconds_per_task':args.task_timeout,
+                    'max_requests_per_task':args.max_requests or args.max_decisions,
+                    'api_timeout_s':args.api_timeout, 'api_retries_per_decision':args.api_retries,
                     'concurrency':args.workers, 'retry_policy':'none; retain first attempt',
                     'api_wait_behavior':'simulation_paused', 'gpu':'none; software EGL and CPU ONNX',
                     'repositories':{name:subprocess.check_output(['git','rev-parse','HEAD'],

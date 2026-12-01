@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from luna_sonic.sim.hmg_tasks import TASKS, TaskDecision
-from luna_sonic.sim.hmg_benchmark import aggregate
+from luna_sonic.sim.hmg_benchmark import aggregate, request_with_retry, RequestBudgetExceeded
 
 
 class HMGContractTests(unittest.TestCase):
@@ -44,6 +44,34 @@ class HMGContractTests(unittest.TestCase):
             self.assertEqual(summary['completed'], 1)
             self.assertEqual(summary['successes'], 0)
             self.assertEqual(summary['tasks'][1]['outcome'], 'pending')
+
+    def test_transport_retry_counts_requests_but_returns_one_decision(self):
+        state = {'api_calls_started':0, 'api_calls_completed':0}
+        error = type('APIConnectionError',(Exception,),{})
+        attempts = iter([error(), 'decision'])
+        def call():
+            value = next(attempts)
+            if isinstance(value,Exception): raise value
+            return value
+        result = request_with_retry(call,state,3,2,lambda:None,sleep=lambda _:None)
+        self.assertEqual(result,'decision')
+        self.assertEqual(state['api_calls_started'],2)
+        self.assertEqual(state['api_calls_completed'],1)
+
+    def test_retry_cannot_exceed_request_budget(self):
+        state = {'api_calls_started':0, 'api_calls_completed':0}
+        error = type('APIConnectionError',(Exception,),{})
+        def call(): raise error()
+        with self.assertRaises(RequestBudgetExceeded):
+            request_with_retry(call,state,1,2,lambda:None,sleep=lambda _:None)
+        self.assertEqual(state['api_calls_started'],1)
+
+    def test_invalid_decision_is_not_retried(self):
+        state = {'api_calls_started':0, 'api_calls_completed':0}
+        def call(): raise ValueError('invalid motion')
+        with self.assertRaises(ValueError):
+            request_with_retry(call,state,3,2,lambda:None,sleep=lambda _:None)
+        self.assertEqual(state['api_calls_started'],1)
 
 
 if __name__ == '__main__':

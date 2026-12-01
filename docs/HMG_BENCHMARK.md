@@ -16,6 +16,10 @@ bash scripts/run_hmg_benchmark.sh --output runs/hmg_nine_new
 # 两任务并行；子进程仍通过上述脚本设置本项目的隔离环境
 python3 -B -m luna_sonic.sim.hmg_parallel --workers 2 --output runs/hmg_nine_parallel_new
 
+# 网络不稳定时，最多两次重连；每次请求（包含失败）均计入总上限
+python3 -B -m luna_sonic.sim.hmg_parallel --workers 2 --api-timeout 90 \
+  --api-retries 2 --max-requests 24 --output runs/hmg_nine_resilient_new
+
 # 单任务；输出目录必须不存在
 bash scripts/run_hmg_benchmark.sh --task 02_push_button --output runs/hmg_button_new
 
@@ -28,6 +32,8 @@ bash scripts/run_hmg_benchmark.sh --initialization reset --seed 1 --output runs/
 渲染入口根据 `EGL_MESA_device_software` 标识查找软件设备，而不是假定设备 0。这样即使服务器暴露多张 GPU，RoboSuite 也不会误选硬件设备；找不到软件设备时显式报错。
 
 本次首轮在用户要求下从顺序执行切换为两任务并发，调度变更记录在 `manifest.json` 中。已经开始的任务继续执行，已完成的任务不重复运行；控制器、提示词和每任务次数上限不变。并发时的墙钟延迟不用于与串行或论文数据直接比较。`hmg_parallel` 对已有目录只跳过已完成任务；遇到没有结果的旧目录会停止并要求核查，防止重复 API 调用。
+
+本次遇到间歇性的 API 超时和连接失败。正常结束的任务不重跑；通信中断的尝试保留在独立目录。补跑增加了可选的请求超时与有限重连，失败请求也计入预算，收到有效回复前不执行新动作。`network_errors` 和 `request_budget` 写入每任务结果，不能把通信异常计作完整的机器人任务失败。
 
 ## 首轮固定协议
 

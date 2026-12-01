@@ -21,8 +21,12 @@ def main():
     args.destination.mkdir(parents=True, exist_ok=False)
     shutil.copy2(args.run/'summary.json', args.destination/'summary.json')
     shutil.copy2(args.run/'manifest.json', args.destination/'manifest.json')
-    lines = ['# HMG 九任务首次执行结果', '',
-             '每任务一次，使用 GPT + SONIC 双手接口。没有对失败任务重跑后替换结果。',
+    manifest = json.loads((args.run/'manifest.json').read_text())
+    title = 'HMG 连接故障补跑记录' if manifest.get('retry_of') else 'HMG 九任务首次尝试结果'
+    note = ('本目录仅补跑被 API 连接故障中断的任务；首次尝试全部另行保留，不覆盖原结果。'
+            if manifest.get('retry_of') else
+            '每任务一次尝试，使用 GPT + SONIC 双手接口；包含通信异常，不替换首次记录。')
+    lines = ['# '+title, '', note,
              '源示范仅提供初始场景和状态；执行轨迹来自物理仿真，不是示范回放。', '',
              '图像与模拟器真值共同输入 GPT；等待 API 时仿真暂停。',
              '使用官方任务成功谓词，物理设置沿用本项目的 SONIC 适配器。',

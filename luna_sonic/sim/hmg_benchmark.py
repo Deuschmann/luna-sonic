@@ -19,6 +19,36 @@ from .hmg_tasks import TASKS, TaskDecision
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class RequestBudgetExceeded(RuntimeError):
+    pass
+
+
+def request_with_retry(call, result, max_requests, retries, on_progress, sleep=time.sleep):
+    """Retry transport failures before executing any new robot action; count every request."""
+    for attempt in range(retries+1):
+        if result['api_calls_started'] >= max_requests:
+            raise RequestBudgetExceeded('Episode request budget exhausted')
+        result['api_calls_started'] += 1
+        on_progress()
+        try:
+            decision = call()
+        except Exception as exc:
+            transient = (type(exc).__name__ in ('APITimeoutError', 'APIConnectionError') or
+                         getattr(exc, 'status_code', None) in (408, 409, 429, 500, 502, 503, 504))
+            if not transient:
+                raise
+            result.setdefault('network_errors', []).append({
+                'request_number': result['api_calls_started'], 'type': type(exc).__name__,
+                'http_status': getattr(exc, 'status_code', None)})
+            on_progress()
+            if attempt == retries:
+                raise
+            sleep(10*(attempt+1))
+        else:
+            result['api_calls_completed'] += 1
+            return decision
+
+
 def write_json(path, value):
     temporary = path.with_suffix(path.suffix + '.tmp')
     temporary.write_text(json.dumps(value, indent=2, ensure_ascii=False, allow_nan=False))
@@ -42,7 +72,7 @@ def aggregate(folder, tasks):
                      **{key: result.get(key) for key in ('outcome', 'success', 'final_success',
                            'simulation_seconds', 'api_calls_started', 'api_calls_completed',
                            'longest_success_s', 'error', 'video')}})
-    summary = {'tasks': rows, 'completed': sum(row['outcome'] != 'pending' for row in rows),
+    summary = {'tasks': rows, 'completed': sum(row['outcome'] not in ('pending','running') for row in rows),
                'successes': sum(row['success'] is True for row in rows),
                'total': len(tasks), 'scope': 'one first-pass episode per task; not a generalization success rate'}
     write_json(folder/'summary.json', summary)
@@ -75,6 +105,8 @@ def run_episode(args):
     result = {'task': args.task, 'task_name': TASKS[args.task][0], 'success': False,
               'final_success': False, 'outcome': 'initialization_error', 'error': None,
               'api_calls_started': 0, 'api_calls_completed': 0, 'simulation_seconds': 0.,
+              'request_budget': args.max_requests or args.max_decisions,
+              'api_timeout_s': args.api_timeout, 'api_retries_per_decision': args.api_retries,
               'initialization': args.initialization, 'requested_seed': args.seed,
               'api_wait_behavior': 'simulation_paused', 'observation': 'RGB plus simulator ground truth',
               'controller': 'SONIC body policy; two independent finger position servos',
@@ -111,6 +143,7 @@ def run_episode(args):
             settings = APISettings.load(args.env_file)
             result['model'] = settings.model
             planner = TaskPlanner(settings)
+            planner.client = planner.client.with_options(timeout=args.api_timeout, max_retries=0)
         result['outcome'] = 'decision_limit'
         for index in range(1 if args.smoke else args.max_decisions):
             phase = 'api'
@@ -121,10 +154,11 @@ def run_episode(args):
             else:
                 rgb = sim.capture()
                 (folder/f'api_observation_{index:02d}.png').write_bytes(png_bytes(rgb))
-                result['api_calls_started'] += 1
-                write_json(folder/'result.json', {**result, 'outcome': 'running'})
-                decision = planner.decide(observation, [r['decision'] for r in decisions], png_bytes(rgb))
-                result['api_calls_completed'] += 1
+                result['simulation_seconds'] = float(sim.data.time)
+                decision = request_with_retry(
+                    lambda: planner.decide(observation, [r['decision'] for r in decisions], png_bytes(rgb)),
+                    result, args.max_requests or args.max_decisions, args.api_retries,
+                    lambda: write_json(folder/'result.json', {**result, 'outcome': 'running'}))
                 record = planner.last_record.copy()
                 record['simulation_tick'] = sim.tick
                 decisions.append(record)
@@ -172,6 +206,8 @@ def run_episode(args):
                 break
         if args.smoke:
             result['outcome'] = 'smoke_passed'
+    except RequestBudgetExceeded:
+        result['outcome'] = 'request_limit'
     except Exception as exc:
         result['outcome'] = phase+'_error'
         result['error'] = {'type': type(exc).__name__, 'http_status': getattr(exc, 'status_code', None)}
@@ -214,6 +250,8 @@ def run_batch(args):
                 'initialization': args.initialization, 'seed': args.seed, 'smoke_test': args.smoke,
                 'max_decisions_per_task': args.max_decisions, 'max_sim_seconds_per_task': args.max_seconds,
                 'max_wall_seconds_per_task': args.task_timeout,
+                'max_requests_per_task': args.max_requests or args.max_decisions,
+                'api_timeout_s': args.api_timeout, 'api_retries_per_decision': args.api_retries,
                 'concurrency': 1, 'retry_policy': 'none; retain first attempt',
                 'api_wait_behavior': 'simulation_paused', 'gpu': 'none; software EGL and CPU ONNX',
                 'repositories': {name: subprocess.check_output(['git', 'rev-parse', 'HEAD'],
@@ -228,6 +266,8 @@ def run_batch(args):
                '--output', str(folder/task), '--initialization', args.initialization,
                '--seed', str(args.seed), '--max-decisions', str(args.max_decisions),
                '--max-seconds', str(args.max_seconds), '--sonic-root', str(args.sonic_root),
+               '--max-requests', str(args.max_requests or args.max_decisions),
+               '--api-timeout', str(args.api_timeout), '--api-retries', str(args.api_retries),
                '--source-root', str(args.source_root), '--env-file', str(args.env_file)]
         if args.smoke:
             cmd.append('--smoke')
@@ -261,6 +301,9 @@ def main():
     parser.add_argument('--max-decisions', type=int, default=24)
     parser.add_argument('--max-seconds', type=float, default=60.)
     parser.add_argument('--task-timeout', type=float, default=900.)
+    parser.add_argument('--max-requests', type=int)
+    parser.add_argument('--api-timeout', type=float, default=45.)
+    parser.add_argument('--api-retries', type=int, choices=[0,1,2], default=0)
     parser.add_argument('--sonic-root', type=Path, default=ROOT.parent/'SONIC')
     parser.add_argument('--source-root', type=Path, default=ROOT.parent/'humanoidmimicgen/external/source_demo')
     parser.add_argument('--env-file', type=Path, default=ROOT/'.env')
@@ -270,6 +313,8 @@ def main():
         parser.error('use 1..100 decisions and .4..300 simulation seconds')
     if not 1 <= args.task_timeout <= 3600:
         parser.error('task timeout must be 1..3600 seconds')
+    if (args.max_requests is not None and not 1 <= args.max_requests <= 100) or not 1 <= args.api_timeout <= 120:
+        parser.error('use 1..100 requests and 1..120 seconds per API request')
     return run_episode(args) if args.task else run_batch(args)
 
 
