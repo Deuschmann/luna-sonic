@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "held_fraction": 1.0,
+  "final": {
+    "time": 21.999999999998685,
+    "phase": "hold",
+    "base": [
+      5.0691072246744495,
+      -0.10539976735747257,
+      0.7862185540754729
+    ],
+    "object": [
+      5.362785437324692,
+      0.09879822494002807,
+      0.9706732492996627
+    ],
+    "hand": [
+      5.399275993085174,
+      0.10050555488474953,
+      0.977327896149165
+    ],
+    "lift": 0.17067324929966265,
+    "contacts": [
+      "left_hand_index_0_link",
+      "left_hand_index_1_link",
+      "left_hand_middle_0_link",
+      "left_hand_middle_1_link",
+      "left_hand_thumb_1_link",
+      "left_hand_thumb_2_link",
+      "left_wrist_yaw_link"
+    ],
+    "ik_error": 0.00012420239653343926
+  },
+  "seconds": 21.999999999998685,
+  "wall_seconds": 7.838463165331632,
+  "controller": "SONIC locomotion/balance + arm IK/PD + native finger PD",
+  "object_attachment": false,
+  "continuous_physics": true,
+  "close_fingers": true,
+  "hold_duration_s": 2.4,
+  "base_displacement": 5.081978453187411,
+  "pelvis_min": 0.7301721650552401
+}
