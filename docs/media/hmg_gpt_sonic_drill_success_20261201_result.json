@@ -1,0 +1,85 @@
+{
+  "task": "HumanoidMimicGen LMDrillLift",
+  "success": true,
+  "any_success": true,
+  "first_success_tick": 409,
+  "success_steps": 98,
+  "final": {
+    "time": 10.200000000000076,
+    "base": [
+      1.2017899008447377,
+      0.09462025635832344,
+      0.7861713018040668
+    ],
+    "base_quaternion_wxyz": [
+      0.9995923354629812,
+      -0.0012185404540507113,
+      -0.026620060347992365,
+      -0.010249411197405146
+    ],
+    "object": [
+      1.727712479059592,
+      -0.028270929305895098,
+      1.1454895662513018
+    ],
+    "object_quaternion_wxyz": [
+      0.33267777649648705,
+      0.15501056195507396,
+      -0.3079261027001388,
+      -0.8777691826349503
+    ],
+    "right_hand": [
+      1.5424950335588279,
+      -0.024033278180426013,
+      1.2002840721692423
+    ],
+    "right_fingertips": {
+      "thumb_2": [
+        1.6309140526332704,
+        0.032615511369469156,
+        1.216049876128328
+      ],
+      "index_1": [
+        1.678469688827055,
+        0.015716339337773836,
+        1.254380410475206
+      ],
+      "middle_1": [
+        1.6890706602376224,
+        0.014539191008816215,
+        1.1983871672735942
+      ]
+    },
+    "right_wrist_quaternion_wxyz": [
+      0.9953038357512911,
+      -0.012703887498381429,
+      -0.09389126245230485,
+      0.019832211583888842
+    ],
+    "right_hand_target": [
+      1.537,
+      -0.02,
+      1.196
+    ],
+    "right_hand_closure": 1.0,
+    "object_lift_m": 0.34546856625130173,
+    "official_task_success": true,
+    "right_hand_to_object_m": 0.1931991140861699,
+    "right_hand_contacts": [
+      "gripper0_right_right_hand_index_0_link / bottle_body",
+      "gripper0_right_right_hand_index_1_link / bottle_body",
+      "gripper0_right_right_hand_middle_0_link / bottle_body",
+      "gripper0_right_right_hand_thumb_2_link / bottle_body"
+    ]
+  },
+  "error": null,
+  "outcome": "model_finished",
+  "api_calls_completed": 9,
+  "model": "gpt-6-luna",
+  "simulation_seconds": 10.200000000000076,
+  "wall_seconds": 46.714069825131446,
+  "body_control": "SONIC ONNX planner and encoder/decoder, all 29 body joint targets",
+  "finger_control": "independent right-hand position actuators commanded by GPT closure scalar",
+  "scene_source": "official HMG LMDrillLift human source demo initial state and XML only",
+  "api_wait_behavior": "simulation_paused"
+}

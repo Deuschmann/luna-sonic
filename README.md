@@ -4,6 +4,8 @@
 
 **本机新增（2026-11-30）：** 已实测 Luna API 决策 → SONIC 原生在线规划与全身控制 → G1 物理抓取。当前入口为 `bash scripts/run_g1_native_api.sh --output runs/g1_native_new`，使用相邻 `../SONIC` 的官方资产和权重。身体 29 个关节由 SONIC 生成，手指通过独立通道执行 Luna 的开合命令。运行方法、结果及限制见 [G1 仿真](docs/G1仿真.md)。等待 API 时暂停仿真，尚未将下述异步调度框架用于此入口。
 
+**HumanoidMimicGen Drill Lift（2026-12-01）：** 已在官方 `LMDrillLift` 场景完成一次 GPT + SONIC 抓取，官方任务成功条件触发。双视角视频、GPT 决策轨迹、失败尝试与复现边界见 [HMG GPT + SONIC 抓取记录](docs/HMG_GPT_SONIC.md)。
+
 初始版本提供**不依赖仿真的调度框架、离线逻辑示例、文献清单和 SONIC 模型结构源码切片**。以下离线示例仍独立保留；它们不是模型性能实验，也不是物理仿真。
 
 ## 流态复用实验

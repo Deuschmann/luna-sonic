@@ -1,0 +1,63 @@
+{
+  "task": "HumanoidMimicGen LMDrillLift",
+  "success": false,
+  "any_success": false,
+  "first_success_tick": null,
+  "success_steps": 0,
+  "final": {
+    "time": 58.300000000025285,
+    "base": [
+      1.2313803292101804,
+      -0.030267948363279933,
+      0.7874734058100619
+    ],
+    "base_quaternion_wxyz": [
+      0.9999710009866004,
+      0.000987971069553628,
+      0.003580003094453996,
+      0.006648659779775613
+    ],
+    "object": [
+      1.7529070575704306,
+      0.03667100701426443,
+      0.8382901016677349
+    ],
+    "object_quaternion_wxyz": [
+      0.6998053470327104,
+      -0.7139074543305127,
+      0.01761774663619778,
+      -0.017269566271827557
+    ],
+    "right_hand": [
+      1.6008809304043414,
+      -0.009696837581595261,
+      0.9541162259999068
+    ],
+    "right_wrist_quaternion_wxyz": [
+      0.994570306667495,
+      -0.05002598599363607,
+      0.08714258664853945,
+      -0.027082751206123745
+    ],
+    "right_hand_target": [
+      1.66,
+      0.02,
+      0.94
+    ],
+    "right_hand_closure": 1.0,
+    "object_lift_m": 0.038269101667734784,
+    "official_task_success": false,
+    "right_hand_to_object_m": 0.1966662437516857,
+    "right_hand_contacts": []
+  },
+  "error": null,
+  "outcome": "decision_limit",
+  "api_calls_completed": 28,
+  "model": "gpt-6-luna",
+  "simulation_seconds": 58.300000000025285,
+  "wall_seconds": 171.0187334343791,
+  "body_control": "SONIC ONNX planner and encoder/decoder, all 29 body joint targets",
+  "finger_control": "independent right-hand position actuators commanded by GPT closure scalar",
+  "scene_source": "official HMG LMDrillLift human source demo initial state and XML only",
+  "api_wait_behavior": "simulation_paused"
+}

@@ -1,0 +1,80 @@
+{
+  "task": "HumanoidMimicGen LMDrillLift",
+  "success": false,
+  "any_success": false,
+  "first_success_tick": null,
+  "success_steps": 0,
+  "final": {
+    "time": 39.300000000002065,
+    "base": [
+      1.214330502356085,
+      -0.23468429024466247,
+      0.7842580080771977
+    ],
+    "base_quaternion_wxyz": [
+      0.999940865590796,
+      0.008183844452387479,
+      -0.001138360902966819,
+      0.007070653856755095
+    ],
+    "object": [
+      1.741171367014008,
+      0.02329612583455393,
+      0.79949984322206
+    ],
+    "object_quaternion_wxyz": [
+      0.9985616372498989,
+      1.7150034222514947e-09,
+      3.1940880273957014e-08,
+      -0.053615824276054914
+    ],
+    "right_hand": [
+      1.435744691193147,
+      -0.2218515159673859,
+      0.8351061754327073
+    ],
+    "right_fingertips": {
+      "thumb_2": [
+        1.4926231828809324,
+        -0.19120965975338566,
+        0.7733252473487654
+      ],
+      "index_1": [
+        1.5370523300391932,
+        -0.29626528880267444,
+        0.7243901982703522
+      ],
+      "middle_1": [
+        1.4932665575600153,
+        -0.28328293524269516,
+        0.6902827300294574
+      ]
+    },
+    "right_wrist_quaternion_wxyz": [
+      0.8637664596067977,
+      0.010520755448714364,
+      0.44842313336247147,
+      -0.2295942299547366
+    ],
+    "right_hand_target": [
+      1.490401209260813,
+      -0.15574306078810407,
+      0.9061223092202417
+    ],
+    "right_hand_closure": 0.0,
+    "object_lift_m": -0.0005211567779400683,
+    "official_task_success": false,
+    "right_hand_to_object_m": 0.3932564449281518,
+    "right_hand_contacts": []
+  },
+  "error": null,
+  "outcome": "decision_limit",
+  "api_calls_completed": 22,
+  "model": "gpt-6-luna",
+  "simulation_seconds": 39.300000000002065,
+  "wall_seconds": 136.74689000472426,
+  "body_control": "SONIC ONNX planner and encoder/decoder, all 29 body joint targets",
+  "finger_control": "independent right-hand position actuators commanded by GPT closure scalar",
+  "scene_source": "official HMG LMDrillLift human source demo initial state and XML only",
+  "api_wait_behavior": "simulation_paused"
+}

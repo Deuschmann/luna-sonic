@@ -1,0 +1,389 @@
+[
+  {
+    "decision_number": 1,
+    "simulation_time_s": 0.0,
+    "decision": {
+      "mode": "walk",
+      "speed": 0.5,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 2,
+      "right_grasp_position": [
+        1.25,
+        -0.05,
+        1.15
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 0,
+      "done": false,
+      "rationale": "朝钻头方向前进，同时抬高并保持张开右手，避免接近桌沿时手指碰撞。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 5.046,
+    "usage": {
+      "input_tokens": 1492,
+      "input_tokens_details": {
+        "cache_write_tokens": 1489,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1489
+        }
+      },
+      "output_tokens": 300,
+      "output_tokens_details": {
+        "reasoning_tokens": 185
+      },
+      "total_tokens": 1792
+    }
+  },
+  {
+    "decision_number": 2,
+    "simulation_time_s": 2.0,
+    "decision": {
+      "mode": "walk",
+      "speed": 0.5,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 2,
+      "right_grasp_position": [
+        1.58,
+        -0.03,
+        0.93
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 0,
+      "done": false,
+      "rationale": "继续向桌边前进，同时保持右手张开、手腕近水平并抬高；逐步将腕部引向钻头后方的抓取位置。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.76,
+    "usage": {
+      "input_tokens": 1709,
+      "input_tokens_details": {
+        "cache_write_tokens": 1706,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1706
+        }
+      },
+      "output_tokens": 408,
+      "output_tokens_details": {
+        "reasoning_tokens": 283
+      },
+      "total_tokens": 2117
+    }
+  },
+  {
+    "decision_number": 3,
+    "simulation_time_s": 4.0,
+    "decision": {
+      "mode": "walk",
+      "speed": 0.4,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 1.2,
+      "right_grasp_position": [
+        1.58,
+        -0.03,
+        1.05
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 0,
+      "done": false,
+      "rationale": "继续向桌边谨慎前进，并将张开的右腕抬高、保持近水平，避免手指撞到桌沿。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.137,
+    "usage": {
+      "input_tokens": 1852,
+      "input_tokens_details": {
+        "cache_write_tokens": 1849,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1849
+        }
+      },
+      "output_tokens": 278,
+      "output_tokens_details": {
+        "reasoning_tokens": 159
+      },
+      "total_tokens": 2130
+    }
+  },
+  {
+    "decision_number": 4,
+    "simulation_time_s": 5.2,
+    "decision": {
+      "mode": "walk",
+      "speed": 0.28,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 0.8,
+      "right_grasp_position": [
+        1.58,
+        -0.03,
+        0.96
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 0,
+      "done": false,
+      "rationale": "谨慎向桌边靠近，并保持张开的右腕近水平、抬高后逐步移向钻头后方；等待腕部接近目标后再下降包围钻头。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.684,
+    "usage": {
+      "input_tokens": 1988,
+      "input_tokens_details": {
+        "cache_write_tokens": 1985,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 1985
+        }
+      },
+      "output_tokens": 375,
+      "output_tokens_details": {
+        "reasoning_tokens": 243
+      },
+      "total_tokens": 2363
+    }
+  },
+  {
+    "decision_number": 5,
+    "simulation_time_s": 6.0,
+    "decision": {
+      "mode": "walk",
+      "speed": 0.25,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 1,
+      "right_grasp_position": [
+        1.58,
+        -0.03,
+        0.93
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 0,
+      "done": false,
+      "rationale": "向桌边缓慢前进，并把张开的右腕引向钻头后方的抓取位置，保持手腕近水平。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.201,
+    "usage": {
+      "input_tokens": 2136,
+      "input_tokens_details": {
+        "cache_write_tokens": 2133,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2133
+        }
+      },
+      "output_tokens": 345,
+      "output_tokens_details": {
+        "reasoning_tokens": 228
+      },
+      "total_tokens": 2481
+    }
+  },
+  {
+    "decision_number": 6,
+    "simulation_time_s": 7.0,
+    "decision": {
+      "mode": "idle",
+      "speed": 0,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 0.8,
+      "right_grasp_position": [
+        1.58,
+        -0.027,
+        0.93
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 1,
+      "done": false,
+      "rationale": "腕部已到钻头后方的抓取位置，指尖已围近钻头；保持腕位并闭合手指抓取。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.648,
+    "usage": {
+      "input_tokens": 2258,
+      "input_tokens_details": {
+        "cache_write_tokens": 2255,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2255
+        }
+      },
+      "output_tokens": 271,
+      "output_tokens_details": {
+        "reasoning_tokens": 152
+      },
+      "total_tokens": 2529
+    }
+  },
+  {
+    "decision_number": 7,
+    "simulation_time_s": 7.8,
+    "decision": {
+      "mode": "idle",
+      "speed": 0,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 1.2,
+      "right_grasp_position": [
+        1.58,
+        -0.027,
+        1.14
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 1,
+      "done": false,
+      "rationale": "手指已接触物体且保持闭合；原位向上抬腕，检查钻头是否随手离开桌面。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 3.954,
+    "usage": {
+      "input_tokens": 2427,
+      "input_tokens_details": {
+        "cache_write_tokens": 2424,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2424
+        }
+      },
+      "output_tokens": 279,
+      "output_tokens_details": {
+        "reasoning_tokens": 161
+      },
+      "total_tokens": 2706
+    }
+  },
+  {
+    "decision_number": 8,
+    "simulation_time_s": 9.0,
+    "decision": {
+      "mode": "idle",
+      "speed": 0,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 1.2,
+      "right_grasp_position": [
+        1.537,
+        -0.02,
+        1.196
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 1,
+      "done": false,
+      "rationale": "钻头虽已离开桌面，但尚无手部接触且任务未确认成功；将闭合手腕微调到钻头后方、上方的抓取位并保持片刻，检查是否建立稳定抓持。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 4.635,
+    "usage": {
+      "input_tokens": 2527,
+      "input_tokens_details": {
+        "cache_write_tokens": 2524,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2524
+        }
+      },
+      "output_tokens": 402,
+      "output_tokens_details": {
+        "reasoning_tokens": 263
+      },
+      "total_tokens": 2929
+    }
+  },
+  {
+    "decision_number": 9,
+    "simulation_time_s": 10.2,
+    "decision": {
+      "mode": "idle",
+      "speed": 0,
+      "movement_yaw": 0,
+      "facing_yaw": 0,
+      "seconds": 0.2,
+      "right_grasp_position": [
+        1.537,
+        -0.02,
+        1.196
+      ],
+      "right_wrist_quaternion": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_hand_closure": 1,
+      "done": true,
+      "rationale": "反馈确认任务成功：钻头已抬离桌面超过0.1米，且手部有接触；保持闭合并停止。"
+    },
+    "response_model": "gpt-6-luna",
+    "api_latency_s": 2.779,
+    "usage": {
+      "input_tokens": 2742,
+      "input_tokens_details": {
+        "cache_write_tokens": 2739,
+        "cached_tokens": 0,
+        "cache_write_tokens_details": {
+          "ttl_12h_tokens": 0,
+          "ttl_30m_tokens": 2739
+        }
+      },
+      "output_tokens": 158,
+      "output_tokens_details": {
+        "reasoning_tokens": 39
+      },
+      "total_tokens": 2900
+    }
+  }
+]
