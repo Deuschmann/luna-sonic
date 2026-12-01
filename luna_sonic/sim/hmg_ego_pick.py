@@ -148,7 +148,8 @@ def fit_expert(robot, sensors, teacher):
     return {'anchor': anchor.tolist(), 'phases': phases, 'demonstrations': 1}
 
 
-def execute(robot, sensors, first_frame, expert, selection, out, *, retarget=True, record_video=True):
+def execute(robot, sensors, first_frame, expert, selection, out, *, retarget=True, record_video=True,
+            learned_wrist=None):
     observations, commands = [], []
     if selection['skill'] != 'pick_right':
         return observations, commands, 'gpt_stopped'
@@ -166,6 +167,7 @@ def execute(robot, sensors, first_frame, expert, selection, out, *, retarget=Tru
              if record_video else None)
     if video is not None and not video.isOpened():
         raise RuntimeError('Could not open episode video')
+    learned_correction = np.zeros(3)
     try:
         for index, phase in enumerate(expert['phases']):
             action = DrillDecision.parse(json.dumps(phase['action']))
@@ -180,10 +182,15 @@ def execute(robot, sensors, first_frame, expert, selection, out, *, retarget=Tru
                     if .02 < np.linalg.norm(delta) < .07:
                         shift = shift + .5*delta
             goal = anchor+phase['wrist_offset']+shift
+            wrist_record = {}
+            if learned_wrist is not None and index in (4, 5):
+                predicted, wrist_record = learned_wrist(sensors.capture().rgb, goal)
+                learned_correction = predicted-goal
+            goal = goal+learned_correction
             action = replace(action, right_grasp_position=goal.tolist())
             commands.append({'tick': robot.tick, 'phase': index+1, 'target_shift_m': shift.tolist(),
                              'wrist_target_m': goal.tolist(), 'speed_m_s': action.speed,
-                             'hand_closure': action.right_hand_closure})
+                             'hand_closure': action.right_hand_closure, **wrist_record})
             for _ in range(round(action.seconds*50)):
                 observations.append(robot.step(action))  # Official scores go only to the evaluator.
                 if video is not None and robot.tick % 5 == 0:
@@ -207,9 +214,15 @@ def main():
     parser.add_argument('--shift-y', type=float, default=0., help='Shift the drill for a held-out simulation case')
     parser.add_argument('--fixed-wrist', action='store_true', help='Ablation: keep the demonstration wrist targets')
     parser.add_argument('--no-video', action='store_true', help='Skip rendering the output video')
+    parser.add_argument('--learned-wrist', type=Path, help='Use a learned correction for the final wrist translation')
+    parser.add_argument('--rule-forward', action='store_true', help='Diagnostic: keep the rule wrist goal along world x')
     args = parser.parse_args()
     if (args.expert is None) == (args.fit is None):
         parser.error('choose exactly one of --expert and --fit')
+    if args.learned_wrist and (args.fit or args.fixed_wrist):
+        parser.error('--learned-wrist requires a rollout with visual retargeting')
+    if args.rule_forward and not args.learned_wrist:
+        parser.error('--rule-forward requires --learned-wrist')
     args.output.mkdir(parents=True, exist_ok=False)
     select_software_egl()
     from .hmg_drill_api import HMGDrillSonic
@@ -243,14 +256,21 @@ def main():
                 (args.output/'gpt_request.json').write_text(json.dumps(planner.last_record, ensure_ascii=False, indent=2))
                 planner.close()
         print(json.dumps(selection, ensure_ascii=False), flush=True)
+        learned_wrist = None
+        if args.learned_wrist:
+            from .hmg_wrist_learning import LearnedWrist
+            learned_wrist = LearnedWrist(robot, args.learned_wrist, keep_forward=args.rule_forward)
         frames, commands, outcome = execute(robot, sensors, first, expert, selection, args.output,
-                                            retarget=not args.fixed_wrist, record_video=not args.no_video)
+                                            retarget=not args.fixed_wrist, record_video=not args.no_video,
+                                            learned_wrist=learned_wrist)
         success = [i for i, obs in enumerate(frames) if obs['official_task_success']]
         result = {'outcome': outcome, 'any_success': bool(success), 'final_success': bool(frames and frames[-1]['official_task_success']),
                   'max_lift_m': max((obs['object_lift_m'] for obs in frames), default=0.),
                   'first_success_s': frames[success[0]]['time'] if success else None,
                   'success_frames': len(success), 'ticks': robot.tick, 'api_calls': api_calls,
                   'shift_y_m': args.shift_y, 'visual_retargeting': not args.fixed_wrist,
+                  'learned_wrist': args.learned_wrist is not None,
+                  'rule_forward': args.rule_forward,
                   'selector': selection, 'commands': commands}
         (args.output/'result.json').write_text(json.dumps(result, ensure_ascii=False, indent=2))
         print(json.dumps(result, ensure_ascii=False), flush=True)

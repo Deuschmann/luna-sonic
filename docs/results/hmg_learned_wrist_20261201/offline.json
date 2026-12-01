@@ -1,0 +1,67 @@
+{
+  "episodes": {
+    "train": [
+      0,
+      6,
+      12,
+      24,
+      36,
+      42,
+      48,
+      60,
+      66,
+      78,
+      84,
+      90,
+      102,
+      108,
+      120
+    ],
+    "validation": [
+      18,
+      54,
+      96
+    ],
+    "test": [
+      30,
+      72,
+      114
+    ]
+  },
+  "samples": {
+    "train": 2284,
+    "validation": 455,
+    "test": 480
+  },
+  "active_samples": {
+    "train": 514,
+    "validation": 105,
+    "test": 106
+  },
+  "hold_current_wrist": {
+    "mean_cm": 2.1290345191955566,
+    "active_mean_cm": 4.064428806304932,
+    "active_p90_cm": 6.375602722167969
+  },
+  "joints_only": {
+    "epoch": 23,
+    "validation_active_cm": 1.488293170928955,
+    "parameters": 10627,
+    "mean_cm": 0.4217643141746521,
+    "active_mean_cm": 1.3708558082580566,
+    "active_p90_cm": 2.352904796600342
+  },
+  "rgb_and_joints": {
+    "epoch": 23,
+    "validation_active_cm": 1.339665174484253,
+    "parameters": 50367,
+    "mean_cm": 0.3938434422016144,
+    "active_mean_cm": 1.2602484226226807,
+    "active_p90_cm": 2.168865203857422
+  },
+  "images_shuffled_within_activity": {
+    "mean_cm": 0.43634259700775146,
+    "active_mean_cm": 1.4028908014297485,
+    "active_p90_cm": 2.516550064086914
+  }
+}

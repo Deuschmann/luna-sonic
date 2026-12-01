@@ -1,0 +1,181 @@
+{
+  "outcome": "motion_finished",
+  "any_success": true,
+  "final_success": true,
+  "max_lift_m": 0.36294776699327946,
+  "first_success_s": 8.219999999999414,
+  "success_frames": 100,
+  "ticks": 510,
+  "api_calls": 0,
+  "shift_y_m": 0.0,
+  "visual_retargeting": true,
+  "learned_wrist": true,
+  "rule_forward": true,
+  "selector": {
+    "skill": "pick_right",
+    "pixel_xy": [
+      473,
+      140
+    ]
+  },
+  "commands": [
+    {
+      "tick": 0,
+      "phase": 1,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.25,
+        -0.05,
+        1.15
+      ],
+      "speed_m_s": 0.5,
+      "hand_closure": 0
+    },
+    {
+      "tick": 100,
+      "phase": 2,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        0.93
+      ],
+      "speed_m_s": 0.5,
+      "hand_closure": 0
+    },
+    {
+      "tick": 200,
+      "phase": 3,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        1.05
+      ],
+      "speed_m_s": 0.4,
+      "hand_closure": 0
+    },
+    {
+      "tick": 260,
+      "phase": 4,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        0.96
+      ],
+      "speed_m_s": 0.28,
+      "hand_closure": 0
+    },
+    {
+      "tick": 300,
+      "phase": 5,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.024546719328096624,
+        0.9295087988425196
+      ],
+      "speed_m_s": 0.25,
+      "hand_closure": 0,
+      "model_local_wrist_m": [
+        0.18940487504005432,
+        -0.09859486669301987,
+        0.13363972306251526
+      ],
+      "model_proposed_world_goal_m": [
+        1.3792281522637388,
+        -0.002368274122093887,
+        0.9275110879943627
+      ],
+      "applied_wrist_correction_m": [
+        0.0,
+        0.0054532806719033745,
+        -0.0004912011574804698
+      ]
+    },
+    {
+      "tick": 350,
+      "phase": 6,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.0013453112628220507,
+        0.923923973428133
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1,
+      "model_local_wrist_m": [
+        0.2224276214838028,
+        0.010292455554008484,
+        0.10996725410223007
+      ],
+      "model_proposed_world_goal_m": [
+        1.419320035820551,
+        0.11003252472067167,
+        0.8975453765998638
+      ],
+      "applied_wrist_correction_m": [
+        0.0,
+        0.025654688737177946,
+        -0.00607602657186701
+      ]
+    },
+    {
+      "tick": 390,
+      "phase": 7,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.0013453112628220507,
+        1.133923973428133
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1
+    },
+    {
+      "tick": 450,
+      "phase": 8,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.537,
+        0.005654688737177942,
+        1.189923973428133
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1
+    }
+  ]
+}
