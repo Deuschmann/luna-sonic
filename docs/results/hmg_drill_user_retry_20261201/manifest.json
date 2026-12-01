@@ -1,0 +1,25 @@
+{
+  "created_utc": "2026-12-01T13:17:58.395213+00:00",
+  "tasks": [
+    "05_drill_lift"
+  ],
+  "initialization": "source",
+  "seed": 0,
+  "smoke_test": false,
+  "max_decisions_per_task": 24,
+  "max_sim_seconds_per_task": 60.0,
+  "max_wall_seconds_per_task": 900.0,
+  "max_requests_per_task": 29,
+  "api_timeout_s": 120.0,
+  "api_retries_per_decision": 2,
+  "concurrency": 1,
+  "retry_policy": "none; retain first attempt",
+  "api_wait_behavior": "simulation_paused",
+  "gpu": "none; software EGL and CPU ONNX",
+  "repositories": {
+    "luna-sonic": "2b451a13731467b8b4098671eddc38b268955a6c",
+    "SONIC": "1e1ec4f5f27e6c3e03048f693bd7c60cce04afda",
+    "humanoidmimicgen": "d82844dcec242c82d6b82628ccc45933c3ad5cbd"
+  },
+  "entry_code_sha256": "068b9184c396b37c56d72a9af2a9fdd1611c85a4341c4fcc82921ab2afd1b29d"
+}

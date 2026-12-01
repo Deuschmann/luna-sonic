@@ -1,0 +1,26 @@
+{
+  "left": {
+    "site_minus_wrist_local": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "right": {
+    "site_minus_wrist_local": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "largest_jump": {
+    "tick": 640,
+    "joint": "robot0_right_shoulder_pitch_joint",
+    "before": -2.6273950243968134,
+    "after": 2.2032107149944915,
+    "limit": [
+      -3.0892,
+      2.6704
+    ]
+  }
+}

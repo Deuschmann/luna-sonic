@@ -1,0 +1,21 @@
+{
+  "tasks": [
+    {
+      "task": "05_drill_lift",
+      "name": "抬起电钻",
+      "outcome": "decision_limit",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 26.799999999996025,
+      "api_calls_started": 24,
+      "api_calls_completed": 24,
+      "longest_success_s": 0.0,
+      "error": null,
+      "video": "episode.mp4"
+    }
+  ],
+  "completed": 1,
+  "successes": 0,
+  "total": 1,
+  "scope": "one first-pass episode per task; not a generalization success rate"
+}

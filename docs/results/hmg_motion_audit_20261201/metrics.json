@@ -1,0 +1,773 @@
+{
+  "interpretation": "Command changes are not measured joint motion. Hand errors refer to the adapter slew-limited goal.",
+  "episodes": [
+    {
+      "task": "01_box_lift_floor",
+      "samples": 1440,
+      "control_period_s": 0.02,
+      "target_delta_p99_rad": 0.41367985471856134,
+      "largest_target_changes": [
+        {
+          "target_array_index": 4,
+          "time_s": 0.10000000000000007,
+          "joint_index": 4,
+          "target_before_rad": -0.35448959678603237,
+          "target_after_rad": 0.6925730167210102,
+          "target_delta_rad": 1.0470626135070427,
+          "decision_before": 1,
+          "decision_after": 1,
+          "control_mode_before": "motion_reference",
+          "control_mode_after": "motion_reference",
+          "mode_changed": false
+        },
+        {
+          "target_array_index": 5,
+          "time_s": 0.12000000000000009,
+          "joint_index": 18,
+          "target_before_rad": 0.36144043548206367,
+          "target_after_rad": -0.6282231830379156,
+          "target_delta_rad": 0.9896636185199792,
+          "decision_before": 1,
+          "decision_after": 1,
+          "control_mode_before": "motion_reference",
+          "control_mode_after": "motion_reference",
+          "mode_changed": false
+        },
+        {
+          "target_array_index": 6,
+          "time_s": 0.1400000000000001,
+          "joint_index": 25,
+          "target_before_rad": -0.6001700719404327,
+          "target_after_rad": -1.5701118987103482,
+          "target_delta_rad": 0.9699418267699155,
+          "decision_before": 1,
+          "decision_after": 1,
+          "control_mode_before": "motion_reference",
+          "control_mode_after": "motion_reference",
+          "mode_changed": false
+        }
+      ],
+      "decision_endpoints": [
+        {
+          "decision": 1,
+          "time_s": 2.4999999999999463,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7807995422181211,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 2,
+          "time_s": 4.499999999999726,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.77928157199965,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 3,
+          "time_s": 5.999999999999561,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7795718226420388,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 4,
+          "time_s": 7.199999999999429,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7761124565211701,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 5,
+          "time_s": 8.399999999999475,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7717745797292982,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.2230189403699408,
+            "right": 0.21893977760088834
+          }
+        },
+        {
+          "decision": 6,
+          "time_s": 9.599999999999875,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7377213618383254,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.40999735352218153,
+            "right": 0.40436544948614794
+          }
+        },
+        {
+          "decision": 7,
+          "time_s": 10.800000000000276,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7241427477277157,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4537785262652195,
+            "right": 0.45946274480302424
+          }
+        },
+        {
+          "decision": 8,
+          "time_s": 12.000000000000677,
+          "requested_height_m": 0.52,
+          "measured_base_z_m": 0.7687562095025837,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.27166233483232116,
+            "right": 0.27651235270445934
+          }
+        },
+        {
+          "decision": 9,
+          "time_s": 13.500000000001178,
+          "requested_height_m": 0.45,
+          "measured_base_z_m": 0.6911925044138061,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4533155946952087,
+            "right": 0.4400344488888529
+          }
+        },
+        {
+          "decision": 10,
+          "time_s": 14.700000000001578,
+          "requested_height_m": 0.5,
+          "measured_base_z_m": 0.7305676439259917,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.2758182410804187,
+            "right": 0.2729576409900376
+          }
+        },
+        {
+          "decision": 11,
+          "time_s": 15.90000000000198,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.6992572619578622,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4048353489349144,
+            "right": 0.41312711755960135
+          }
+        },
+        {
+          "decision": 12,
+          "time_s": 17.400000000001235,
+          "requested_height_m": 0.52,
+          "measured_base_z_m": 0.7704011793849479,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.18141899146527485,
+            "right": 0.18277505943740713
+          }
+        },
+        {
+          "decision": 13,
+          "time_s": 19.400000000000126,
+          "requested_height_m": 0.45,
+          "measured_base_z_m": 0.6741849705969509,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4318281794623398,
+            "right": 0.439233609412654
+          }
+        },
+        {
+          "decision": 14,
+          "time_s": 20.399999999999572,
+          "requested_height_m": 0.42,
+          "measured_base_z_m": 0.7398929509229025,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.27420115630981895,
+            "right": 0.27100368916169476
+          }
+        },
+        {
+          "decision": 15,
+          "time_s": 21.399999999999018,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.6939494390093832,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4024604065433126,
+            "right": 0.40475164437817923
+          }
+        },
+        {
+          "decision": 16,
+          "time_s": 22.399999999998464,
+          "requested_height_m": 0.52,
+          "measured_base_z_m": 0.7409834902211215,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.24912113804286776,
+            "right": 0.2466806157705955
+          }
+        },
+        {
+          "decision": 17,
+          "time_s": 23.19999999999802,
+          "requested_height_m": 0.45,
+          "measured_base_z_m": 0.7179419675421553,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.38074537069473313,
+            "right": 0.38047622959847227
+          }
+        },
+        {
+          "decision": 18,
+          "time_s": 23.999999999997577,
+          "requested_height_m": 0.45,
+          "measured_base_z_m": 0.7506365857599225,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.24534390349894422,
+            "right": 0.24182219966468446
+          }
+        },
+        {
+          "decision": 19,
+          "time_s": 24.799999999997134,
+          "requested_height_m": 0.4,
+          "measured_base_z_m": 0.7368385215230958,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.32027710360559297,
+            "right": 0.31729791437549226
+          }
+        },
+        {
+          "decision": 20,
+          "time_s": 25.79999999999658,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7743854938422037,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.16114099009417812,
+            "right": 0.1604407752898512
+          }
+        },
+        {
+          "decision": 21,
+          "time_s": 26.799999999996025,
+          "requested_height_m": 0.4,
+          "measured_base_z_m": 0.7486274863754769,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.33546815806770397,
+            "right": 0.32438448794550534
+          }
+        },
+        {
+          "decision": 22,
+          "time_s": 27.599999999995582,
+          "requested_height_m": 0.4,
+          "measured_base_z_m": 0.6993826183583106,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.4413941112903348,
+            "right": 0.44635005478019363
+          }
+        },
+        {
+          "decision": 23,
+          "time_s": 28.19999999999525,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7128121993519833,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.3322134603943794,
+            "right": 0.32808015875329805
+          }
+        },
+        {
+          "decision": 24,
+          "time_s": 28.799999999994917,
+          "requested_height_m": 0.48,
+          "measured_base_z_m": 0.7473230274000626,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.24852798998774941,
+            "right": 0.2409007650663503
+          }
+        }
+      ]
+    },
+    {
+      "task": "02_push_button",
+      "samples": 1815,
+      "control_period_s": 0.02,
+      "target_delta_p99_rad": 0.8458453988237751,
+      "largest_target_changes": [
+        {
+          "target_array_index": 110,
+          "time_s": 2.219999999999977,
+          "joint_index": 18,
+          "target_before_rad": 1.1670815050240355,
+          "target_after_rad": -2.4381112351671708,
+          "target_delta_rad": 3.6051927401912063,
+          "decision_before": 2,
+          "decision_after": 3,
+          "control_mode_before": "motion_reference",
+          "control_mode_after": "teleop",
+          "mode_changed": true
+        },
+        {
+          "target_array_index": 1690,
+          "time_s": 33.81999999999537,
+          "joint_index": 22,
+          "target_before_rad": -1.8577039178077952,
+          "target_after_rad": 1.7453275688115473,
+          "target_delta_rad": 3.6030314866193427,
+          "decision_before": 23,
+          "decision_after": 24,
+          "control_mode_before": "teleop",
+          "control_mode_after": "motion_reference",
+          "mode_changed": true
+        },
+        {
+          "target_array_index": 1500,
+          "time_s": 30.01999999999424,
+          "joint_index": 18,
+          "target_before_rad": 1.1190922439674649,
+          "target_after_rad": -2.162298096090474,
+          "target_delta_rad": 3.281390340057939,
+          "decision_before": 17,
+          "decision_after": 18,
+          "control_mode_before": "motion_reference",
+          "control_mode_after": "teleop",
+          "mode_changed": true
+        }
+      ],
+      "decision_endpoints": [
+        {
+          "decision": 1,
+          "time_s": 1.0000000000000007,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7822631048812515,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 2,
+          "time_s": 2.1999999999999793,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7861507198815301,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 3,
+          "time_s": 3.399999999999847,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7877578863914186,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.050844040815012564
+          }
+        },
+        {
+          "decision": 4,
+          "time_s": 4.899999999999682,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.786174056145734,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 5,
+          "time_s": 6.899999999999462,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7824392316338745,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 6,
+          "time_s": 8.899999999999642,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7845027941861286,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 7,
+          "time_s": 10.90000000000031,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.778281806172612,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 8,
+          "time_s": 13.400000000001144,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7782774602221343,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 9,
+          "time_s": 15.400000000001812,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7810815360293738,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 10,
+          "time_s": 16.60000000000168,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7871076186002087,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.05146844012298674
+          }
+        },
+        {
+          "decision": 11,
+          "time_s": 19.100000000000293,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7863797677556389,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 12,
+          "time_s": 21.599999999998907,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7845943018489101,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 13,
+          "time_s": 22.799999999998242,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.787181916559172,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.06433473121321821
+          }
+        },
+        {
+          "decision": 14,
+          "time_s": 24.799999999997134,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7852703799872706,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 15,
+          "time_s": 26.799999999996025,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7852508061535795,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 16,
+          "time_s": 27.99999999999536,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.786373791555671,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 17,
+          "time_s": 29.99999999999425,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7867209313922936,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 18,
+          "time_s": 30.999999999993697,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7870607296058357,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.00894381357962411
+          }
+        },
+        {
+          "decision": 19,
+          "time_s": 31.799999999993254,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7883697211545467,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.027985684782446334
+          }
+        },
+        {
+          "decision": 20,
+          "time_s": 32.29999999999351,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.787756102832422,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.011063981122398347
+          }
+        },
+        {
+          "decision": 21,
+          "time_s": 32.79999999999412,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7875931750741417,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.054789123869385524
+          }
+        },
+        {
+          "decision": 22,
+          "time_s": 33.29999999999473,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7879535561304475,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.10983712339826915
+          }
+        },
+        {
+          "decision": 23,
+          "time_s": 33.79999999999534,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7783896026135266,
+          "hand_error_to_slewed_goal_m": {
+            "right": 0.15641796012780557
+          }
+        },
+        {
+          "decision": 24,
+          "time_s": 36.2999999999984,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7861493813420924,
+          "hand_error_to_slewed_goal_m": {}
+        }
+      ]
+    },
+    {
+      "task": "03_box_lift",
+      "samples": 2485,
+      "control_period_s": 0.02,
+      "target_delta_p99_rad": 0.5573207933791811,
+      "largest_target_changes": [
+        {
+          "target_array_index": 640,
+          "time_s": 12.82000000000095,
+          "joint_index": 22,
+          "target_before_rad": -2.6273950243968134,
+          "target_after_rad": 2.2032107149944915,
+          "target_delta_rad": 4.830605739391305,
+          "decision_before": 8,
+          "decision_after": 9,
+          "control_mode_before": "teleop",
+          "control_mode_after": "motion_reference",
+          "mode_changed": true
+        },
+        {
+          "target_array_index": 1340,
+          "time_s": 26.819999999996014,
+          "joint_index": 15,
+          "target_before_rad": -2.446821969544415,
+          "target_after_rad": 2.0296669363584052,
+          "target_delta_rad": 4.47648890590282,
+          "decision_before": 15,
+          "decision_after": 16,
+          "control_mode_before": "teleop",
+          "control_mode_after": "motion_reference",
+          "mode_changed": true
+        },
+        {
+          "target_array_index": 1575,
+          "time_s": 31.51999999999341,
+          "joint_index": 15,
+          "target_before_rad": -1.7740594624769246,
+          "target_after_rad": 2.3965848238298935,
+          "target_delta_rad": 4.170644286306818,
+          "decision_before": 17,
+          "decision_after": 18,
+          "control_mode_before": "teleop",
+          "control_mode_after": "motion_reference",
+          "mode_changed": true
+        }
+      ],
+      "decision_endpoints": [
+        {
+          "decision": 1,
+          "time_s": 2.4999999999999463,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.78136780947678,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 2,
+          "time_s": 4.499999999999726,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7794627260459214,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 3,
+          "time_s": 5.699999999999594,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7737875183889846,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.02703461099700138,
+            "right": 0.025437280594255048
+          }
+        },
+        {
+          "decision": 4,
+          "time_s": 7.699999999999374,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7844793391164733,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.20507072579829794,
+            "right": 0.20991117316424973
+          }
+        },
+        {
+          "decision": 5,
+          "time_s": 8.899999999999642,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7761958685633301,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.28707436849107987,
+            "right": 0.3032048687568026
+          }
+        },
+        {
+          "decision": 6,
+          "time_s": 10.400000000000142,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7704709497458037,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.34488405231552755,
+            "right": 0.3603492039375425
+          }
+        },
+        {
+          "decision": 7,
+          "time_s": 11.600000000000543,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7566555660387697,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.32485515266822723,
+            "right": 0.34870659846525404
+          }
+        },
+        {
+          "decision": 8,
+          "time_s": 12.800000000000944,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7743211259756446,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.32544988910698736,
+            "right": 0.35087402173388466
+          }
+        },
+        {
+          "decision": 9,
+          "time_s": 15.300000000001779,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.787043340933303,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 10,
+          "time_s": 17.800000000001013,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7856296330616708,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 11,
+          "time_s": 19.799999999999905,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.784361782173843,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.2032486650233718,
+            "right": 0.20574044298943792
+          }
+        },
+        {
+          "decision": 12,
+          "time_s": 21.299999999999073,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.770211818551059,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.3616048185766658,
+            "right": 0.38402485844036754
+          }
+        },
+        {
+          "decision": 13,
+          "time_s": 22.799999999998242,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7803113787766799,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.2427241362413811,
+            "right": 0.26552799487327894
+          }
+        },
+        {
+          "decision": 14,
+          "time_s": 25.299999999996857,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.769418751464719,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.34002072496398217,
+            "right": 0.3654518943951672
+          }
+        },
+        {
+          "decision": 15,
+          "time_s": 26.799999999996025,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7775521715052147,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.2673000587079138,
+            "right": 0.2840178299112079
+          }
+        },
+        {
+          "decision": 16,
+          "time_s": 29.99999999999425,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7863267965825681,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 17,
+          "time_s": 31.49999999999342,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7889055902307123,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.06204534393578241,
+            "right": 0.06072303432672334
+          }
+        },
+        {
+          "decision": 18,
+          "time_s": 34.4999999999962,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7872868885475824,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 19,
+          "time_s": 37.499999999999865,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7834820059205082,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 20,
+          "time_s": 40.50000000000353,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7792471809052833,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 21,
+          "time_s": 43.5000000000072,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7799138708082614,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 22,
+          "time_s": 46.00000000001025,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7756180313808395,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 23,
+          "time_s": 48.20000000001294,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7780009456519253,
+          "hand_error_to_slewed_goal_m": {}
+        },
+        {
+          "decision": 24,
+          "time_s": 49.700000000014775,
+          "requested_height_m": -1,
+          "measured_base_z_m": 0.7852983694549388,
+          "hand_error_to_slewed_goal_m": {
+            "left": 0.04671554749461129,
+            "right": 0.04395774404651793
+          }
+        }
+      ]
+    }
+  ]
+}
