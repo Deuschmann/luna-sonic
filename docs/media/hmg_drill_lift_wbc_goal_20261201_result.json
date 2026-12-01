@@ -1,0 +1,18 @@
+{
+  "benchmark": "HumanoidMimicGen G1 Loco-Manipulation",
+  "task": "LMDrillLift",
+  "source": "official human source-demo replay, demo_1",
+  "action_source": "wbc-goal (regenerated whole-body control actions)",
+  "source_repo_commit": "d82844dcec242c82d6b82628ccc45933c3ad5cbd",
+  "source_demo_revision": "0f6cdda551ef14062fb2a6eb692a801b9473bb08",
+  "allow_state_divergence": true,
+  "require_task_success": true,
+  "task_success": true,
+  "checked_steps": 591,
+  "success_steps": 51,
+  "first_success_step": 540,
+  "final_success": true,
+  "wall_seconds": 30.61,
+  "video_sha256": "1daf965a6a12bda24fb070743b08e274259227dd1d1082af1c2300bbbd6fca50",
+  "interpretation": "Official demonstration WBC-goal replay; not a GPT/SONIC policy evaluation or benchmark success rate."
+}
