@@ -1,0 +1,149 @@
+{
+  "outcome": "motion_finished",
+  "any_success": true,
+  "final_success": true,
+  "max_lift_m": 0.3756312306451681,
+  "first_success_s": 8.179999999999401,
+  "success_frames": 97,
+  "ticks": 510,
+  "api_calls": 1,
+  "shift_y_m": 0.0,
+  "selector": {
+    "skill": "pick_right",
+    "pixel_xy": [
+      472,
+      104
+    ],
+    "rationale": "桌面中央可见黄黑色电钻。"
+  },
+  "commands": [
+    {
+      "tick": 0,
+      "phase": 1,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.25,
+        -0.05,
+        1.15
+      ],
+      "speed_m_s": 0.5,
+      "hand_closure": 0
+    },
+    {
+      "tick": 100,
+      "phase": 2,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        0.93
+      ],
+      "speed_m_s": 0.5,
+      "hand_closure": 0
+    },
+    {
+      "tick": 200,
+      "phase": 3,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        1.05
+      ],
+      "speed_m_s": 0.4,
+      "hand_closure": 0
+    },
+    {
+      "tick": 260,
+      "phase": 4,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        0.96
+      ],
+      "speed_m_s": 0.28,
+      "hand_closure": 0
+    },
+    {
+      "tick": 300,
+      "phase": 5,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.03,
+        0.93
+      ],
+      "speed_m_s": 0.25,
+      "hand_closure": 0
+    },
+    {
+      "tick": 350,
+      "phase": 6,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.026999999999999996,
+        0.93
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1
+    },
+    {
+      "tick": 390,
+      "phase": 7,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.58,
+        -0.026999999999999996,
+        1.14
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1
+    },
+    {
+      "tick": 450,
+      "phase": 8,
+      "target_shift_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "wrist_target_m": [
+        1.537,
+        -0.020000000000000004,
+        1.196
+      ],
+      "speed_m_s": 0,
+      "hand_closure": 1
+    }
+  ]
+}

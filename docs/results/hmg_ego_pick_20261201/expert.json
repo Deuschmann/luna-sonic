@@ -1,0 +1,270 @@
+{
+  "anchor": [
+    1.68092573114394,
+    0.028197808492290324,
+    0.8526114447505808
+  ],
+  "phases": [
+    {
+      "action": {
+        "mode": "walk",
+        "speed": 0.5,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 2,
+        "right_grasp_position": [
+          1.25,
+          -0.05,
+          1.15
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 0,
+        "done": false,
+        "rationale": "\u671d\u94bb\u5934\u65b9\u5411\u524d\u8fdb\uff0c\u540c\u65f6\u62ac\u9ad8\u5e76\u4fdd\u6301\u5f20\u5f00\u53f3\u624b\uff0c\u907f\u514d\u63a5\u8fd1\u684c\u6cbf\u65f6\u624b\u6307\u78b0\u649e\u3002"
+      },
+      "visual_landmark": [
+        1.68092573114394,
+        0.028197808492290324,
+        0.8526114447505808
+      ],
+      "wrist_offset": [
+        -0.43092573114394006,
+        -0.07819780849229033,
+        0.2973885552494191
+      ]
+    },
+    {
+      "action": {
+        "mode": "walk",
+        "speed": 0.5,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 2,
+        "right_grasp_position": [
+          1.58,
+          -0.03,
+          0.93
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 0,
+        "done": false,
+        "rationale": "\u7ee7\u7eed\u5411\u684c\u8fb9\u524d\u8fdb\uff0c\u540c\u65f6\u4fdd\u6301\u53f3\u624b\u5f20\u5f00\u3001\u624b\u8155\u8fd1\u6c34\u5e73\u5e76\u62ac\u9ad8\uff1b\u9010\u6b65\u5c06\u8155\u90e8\u5f15\u5411\u94bb\u5934\u540e\u65b9\u7684\u6293\u53d6\u4f4d\u7f6e\u3002"
+      },
+      "visual_landmark": [
+        1.681633874940603,
+        0.026960495209320718,
+        0.8534495119296537
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05819780849229032,
+        0.07738855524941923
+      ]
+    },
+    {
+      "action": {
+        "mode": "walk",
+        "speed": 0.4,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 1.2,
+        "right_grasp_position": [
+          1.58,
+          -0.03,
+          1.05
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 0,
+        "done": false,
+        "rationale": "\u7ee7\u7eed\u5411\u684c\u8fb9\u8c28\u614e\u524d\u8fdb\uff0c\u5e76\u5c06\u5f20\u5f00\u7684\u53f3\u8155\u62ac\u9ad8\u3001\u4fdd\u6301\u8fd1\u6c34\u5e73\uff0c\u907f\u514d\u624b\u6307\u649e\u5230\u684c\u6cbf\u3002"
+      },
+      "visual_landmark": [
+        1.6836462640369367,
+        0.029153128880444176,
+        0.8538438549957268
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05819780849229032,
+        0.19738855524941923
+      ]
+    },
+    {
+      "action": {
+        "mode": "walk",
+        "speed": 0.28,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 0.8,
+        "right_grasp_position": [
+          1.58,
+          -0.03,
+          0.96
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 0,
+        "done": false,
+        "rationale": "\u8c28\u614e\u5411\u684c\u8fb9\u9760\u8fd1\uff0c\u5e76\u4fdd\u6301\u5f20\u5f00\u7684\u53f3\u8155\u8fd1\u6c34\u5e73\u3001\u62ac\u9ad8\u540e\u9010\u6b65\u79fb\u5411\u94bb\u5934\u540e\u65b9\uff1b\u7b49\u5f85\u8155\u90e8\u63a5\u8fd1\u76ee\u6807\u540e\u518d\u4e0b\u964d\u5305\u56f4\u94bb\u5934\u3002"
+      },
+      "visual_landmark": [
+        1.6869858855660238,
+        0.025205883031023613,
+        0.8540793881192958
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05819780849229032,
+        0.10738855524941915
+      ]
+    },
+    {
+      "action": {
+        "mode": "walk",
+        "speed": 0.25,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 1,
+        "right_grasp_position": [
+          1.58,
+          -0.03,
+          0.93
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 0,
+        "done": false,
+        "rationale": "\u5411\u684c\u8fb9\u7f13\u6162\u524d\u8fdb\uff0c\u5e76\u628a\u5f20\u5f00\u7684\u53f3\u8155\u5f15\u5411\u94bb\u5934\u540e\u65b9\u7684\u6293\u53d6\u4f4d\u7f6e\uff0c\u4fdd\u6301\u624b\u8155\u8fd1\u6c34\u5e73\u3002"
+      },
+      "visual_landmark": [
+        1.6845728407411296,
+        0.031930764118664454,
+        0.8548501474991774
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05819780849229032,
+        0.07738855524941923
+      ]
+    },
+    {
+      "action": {
+        "mode": "idle",
+        "speed": 0,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 0.8,
+        "right_grasp_position": [
+          1.58,
+          -0.027,
+          0.93
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 1,
+        "done": false,
+        "rationale": "\u8155\u90e8\u5df2\u5230\u94bb\u5934\u540e\u65b9\u7684\u6293\u53d6\u4f4d\u7f6e\uff0c\u6307\u5c16\u5df2\u56f4\u8fd1\u94bb\u5934\uff1b\u4fdd\u6301\u8155\u4f4d\u5e76\u95ed\u5408\u624b\u6307\u6293\u53d6\u3002"
+      },
+      "visual_landmark": [
+        1.6623754532055355,
+        0.032045434740066464,
+        0.8318842668335356
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05519780849229032,
+        0.07738855524941923
+      ]
+    },
+    {
+      "action": {
+        "mode": "idle",
+        "speed": 0,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 1.2,
+        "right_grasp_position": [
+          1.58,
+          -0.027,
+          1.14
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 1,
+        "done": false,
+        "rationale": "\u624b\u6307\u5df2\u63a5\u89e6\u7269\u4f53\u4e14\u4fdd\u6301\u95ed\u5408\uff1b\u539f\u4f4d\u5411\u4e0a\u62ac\u8155\uff0c\u68c0\u67e5\u94bb\u5934\u662f\u5426\u968f\u624b\u79bb\u5f00\u684c\u9762\u3002"
+      },
+      "visual_landmark": [
+        1.651531730929892,
+        0.0440584117442881,
+        0.8621493058394132
+      ],
+      "wrist_offset": [
+        -0.10092573114393999,
+        -0.05519780849229032,
+        0.2873885552494191
+      ]
+    },
+    {
+      "action": {
+        "mode": "idle",
+        "speed": 0,
+        "movement_yaw": 0,
+        "facing_yaw": 0,
+        "seconds": 1.2,
+        "right_grasp_position": [
+          1.537,
+          -0.02,
+          1.196
+        ],
+        "right_wrist_quaternion": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "right_hand_closure": 1,
+        "done": false,
+        "rationale": "\u94bb\u5934\u867d\u5df2\u79bb\u5f00\u684c\u9762\uff0c\u4f46\u5c1a\u65e0\u624b\u90e8\u63a5\u89e6\u4e14\u4efb\u52a1\u672a\u786e\u8ba4\u6210\u529f\uff1b\u5c06\u95ed\u5408\u624b\u8155\u5fae\u8c03\u5230\u94bb\u5934\u540e\u65b9\u3001\u4e0a\u65b9\u7684\u6293\u53d6\u4f4d\u5e76\u4fdd\u6301\u7247\u523b\uff0c\u68c0\u67e5\u662f\u5426\u5efa\u7acb\u7a33\u5b9a\u6293\u6301\u3002"
+      },
+      "visual_landmark": null,
+      "wrist_offset": [
+        -0.14392573114394014,
+        -0.04819780849229033,
+        0.34338855524941914
+      ]
+    }
+  ],
+  "demonstrations": 1
+}

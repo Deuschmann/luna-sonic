@@ -1,0 +1,111 @@
+{
+  "input": {
+    "task": "Pick up the drill on the table with the right hand and hold it.",
+    "proprioception": {
+      "body_joint_positions_rad": [
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.3,
+        -0.2,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.0,
+        0.1,
+        0.0,
+        0.0,
+        -0.1,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "body_joint_velocities_rad_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "finger_joint_positions_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_orientation_wxyz": [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "base_angular_velocity_rad_s": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "right_gripper_command": 0.0
+    },
+    "available_skills": [
+      "pick_right",
+      "stop"
+    ]
+  },
+  "image": "robot0_oak_egoview",
+  "output": {
+    "skill": "pick_right",
+    "pixel_xy": [
+      472,
+      104
+    ],
+    "rationale": "桌面中央可见黄黑色电钻。"
+  },
+  "model": "gpt-6-luna"
+}
