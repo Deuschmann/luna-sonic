@@ -10,6 +10,7 @@ import hashlib
 from importlib import metadata
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -23,7 +24,24 @@ class RequestBudgetExceeded(RuntimeError):
     pass
 
 
-def request_with_retry(call, result, max_requests, retries, on_progress, sleep=time.sleep):
+def safe_error_chain(exc, redactions=()):
+    chain = []
+    for _ in range(5):
+        message = str(exc)
+        for secret in redactions:
+            if secret:
+                message = message.replace(secret,'[redacted]')
+        message = re.sub(r'sk-[A-Za-z0-9_-]+','[redacted]',message)
+        message = re.sub(r'(https?://)[^/\s@]+@',r'\1[redacted]@',message)
+        chain.append({'type':type(exc).__name__, 'errno':getattr(exc,'errno',None),
+                      'message':message[:300]})
+        exc = exc.__cause__
+        if exc is None:
+            break
+    return chain
+
+
+def request_with_retry(call, result, max_requests, retries, on_progress, sleep=time.sleep, redactions=()):
     """Retry transport failures before executing any new robot action; count every request."""
     for attempt in range(retries+1):
         if result['api_calls_started'] >= max_requests:
@@ -39,7 +57,8 @@ def request_with_retry(call, result, max_requests, retries, on_progress, sleep=t
                 raise
             result.setdefault('network_errors', []).append({
                 'request_number': result['api_calls_started'], 'type': type(exc).__name__,
-                'http_status': getattr(exc, 'status_code', None)})
+                'http_status': getattr(exc, 'status_code', None),
+                'causes':safe_error_chain(exc,redactions)})
             on_progress()
             if attempt == retries:
                 raise
@@ -158,7 +177,8 @@ def run_episode(args):
                 decision = request_with_retry(
                     lambda: planner.decide(observation, [r['decision'] for r in decisions], png_bytes(rgb)),
                     result, args.max_requests or args.max_decisions, args.api_retries,
-                    lambda: write_json(folder/'result.json', {**result, 'outcome': 'running'}))
+                    lambda: write_json(folder/'result.json', {**result, 'outcome': 'running'}),
+                    redactions=(settings.api_key,))
                 record = planner.last_record.copy()
                 record['simulation_tick'] = sim.tick
                 decisions.append(record)
@@ -211,6 +231,8 @@ def run_episode(args):
     except Exception as exc:
         result['outcome'] = phase+'_error'
         result['error'] = {'type': type(exc).__name__, 'http_status': getattr(exc, 'status_code', None)}
+        if phase == 'api' and planner is not None:
+            result['error']['causes'] = safe_error_chain(exc,(getattr(planner.client,'api_key',''),))
         # Do not serialize remote error messages, which may include request data.
         if phase != 'api' and type(exc) in (ValueError, RuntimeError, KeyError, FileNotFoundError, ImportError):
             result['error']['message'] = str(exc)[:400]

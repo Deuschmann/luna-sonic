@@ -1,0 +1,137 @@
+{
+  "tasks": [
+    {
+      "task": "01_box_lift_floor",
+      "name": "地面抬箱",
+      "outcome": "decision_limit",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 28.799999999994917,
+      "api_calls_started": 24,
+      "api_calls_completed": 24,
+      "longest_success_s": 0.0,
+      "error": null,
+      "video": "episode.mp4"
+    },
+    {
+      "task": "02_push_button",
+      "name": "按按钮",
+      "outcome": "decision_limit",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 36.2999999999984,
+      "api_calls_started": 24,
+      "api_calls_completed": 24,
+      "longest_success_s": 0.0,
+      "error": null,
+      "video": "episode.mp4"
+    },
+    {
+      "task": "03_box_lift",
+      "name": "桌面抬箱",
+      "outcome": "decision_limit",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 49.700000000014775,
+      "api_calls_started": 24,
+      "api_calls_completed": 24,
+      "longest_success_s": 0.0,
+      "error": null,
+      "video": "episode.mp4"
+    },
+    {
+      "task": "04_push_shelf_forward",
+      "name": "推货架",
+      "outcome": "model_finished",
+      "success": true,
+      "final_success": true,
+      "simulation_seconds": 31.49999999999342,
+      "api_calls_started": 13,
+      "api_calls_completed": 13,
+      "longest_success_s": 0.36,
+      "error": null,
+      "video": "episode.mp4"
+    },
+    {
+      "task": "05_drill_lift",
+      "name": "抬起电钻",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 7.999999999999341,
+      "api_calls_started": 7,
+      "api_calls_completed": 6,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APITimeoutError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "06_drill_pnp",
+      "name": "电钻搬运放置",
+      "outcome": "decision_limit",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 28.39999999999514,
+      "api_calls_started": 24,
+      "api_calls_completed": 24,
+      "longest_success_s": 0.0,
+      "error": null,
+      "video": "episode.mp4"
+    },
+    {
+      "task": "07_box_table_to_shelf",
+      "name": "箱子上架",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 0.0,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APIConnectionError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "08_pick_drill_from_holder",
+      "name": "从支架取电钻",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 0.0,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APIConnectionError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "09_obstacle_aware_pick_drill",
+      "name": "绕障取电钻",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 0.0,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APIConnectionError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    }
+  ],
+  "completed": 9,
+  "successes": 1,
+  "total": 9,
+  "scope": "one first-pass episode per task; not a generalization success rate"
+}

@@ -1,0 +1,38 @@
+{
+  "created_utc": "2026-12-01T12:26:29.844895+00:00",
+  "tasks": [
+    "07_box_table_to_shelf",
+    "08_pick_drill_from_holder",
+    "09_obstacle_aware_pick_drill",
+    "05_drill_lift"
+  ],
+  "initialization": "source",
+  "seed": 0,
+  "smoke_test": false,
+  "max_decisions_per_task": 24,
+  "max_sim_seconds_per_task": 60.0,
+  "max_wall_seconds_per_task": 900.0,
+  "concurrency": 2,
+  "retry_policy": "none; retain first attempt",
+  "api_wait_behavior": "simulation_paused",
+  "gpu": "none; software EGL and CPU ONNX",
+  "repositories": {
+    "luna-sonic": "59157f2c2f4edd97b6f5c6ced22884e5c261e8c4",
+    "SONIC": "1e1ec4f5f27e6c3e03048f693bd7c60cce04afda",
+    "humanoidmimicgen": "d82844dcec242c82d6b82628ccc45933c3ad5cbd"
+  },
+  "entry_code_sha256": "22dc144364aa602e2390254a9849ea5e2ff66df4f6d67e0caa05f9f4452ed861",
+  "retry_of": "hmg_nine_firstpass_v2_20261201",
+  "retry_reason": "API timeout/connection outage; original attempts preserved",
+  "previous_api_calls_started": 119,
+  "total_api_call_budget_including_original": 216,
+  "orchestration_changes": [
+    {
+      "utc": "2026-12-01T12:42:20.708296+00:00",
+      "previous_concurrency": 2,
+      "concurrency": 2,
+      "adopted_tasks": {},
+      "note": "User requested parallel execution; episode policy, prompts and limits unchanged"
+    }
+  ]
+}

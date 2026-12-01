@@ -1,0 +1,401 @@
+{
+  "task": "08_pick_drill_from_holder",
+  "task_name": "LMPickDrillFromHolder",
+  "success": true,
+  "final_success": false,
+  "outcome": "request_limit",
+  "error": null,
+  "api_calls_started": 18,
+  "api_calls_completed": 16,
+  "simulation_seconds": 19.000000000000348,
+  "request_budget": 18,
+  "api_timeout_s": 90.0,
+  "api_retries_per_decision": 2,
+  "initialization": "source",
+  "requested_seed": 0,
+  "api_wait_behavior": "simulation_paused",
+  "observation": "RGB plus simulator ground truth",
+  "controller": "SONIC body policy; two independent finger position servos",
+  "success_definition": "official task predicate was true at least once after stepping",
+  "smoke_test": false,
+  "video": "episode.mp4",
+  "software_egl_device": 8,
+  "versions": {
+    "numpy": "1.26.4",
+    "mujoco": "3.2.6",
+    "onnxruntime": "1.22.1",
+    "openai": "3.60.0"
+  },
+  "code_sha256": {
+    "hmg_benchmark.py": "d51836b7a782ee3786dcc6c59f8e87b4b3b30870b6428e16ec7367d700e76be1",
+    "hmg_suite.py": "5e03f6b9df1fb7bce5641dcd6227dd8eb10c661b47e1eec31512128b06f928a2",
+    "hmg_tasks.py": "66d9c8f39448fd53ad95bee1c025fd60c1d853073b00d366460373820fad4440",
+    "software_render.py": "5149422d8e3b636a83088352c830c1cdfbf0b30874ea49450203323be3d7c978"
+  },
+  "source_sha256": "eda6e8449315984b48fe1eaadaa454c854f0bab328ae1487efaa4e9efa5f29a6",
+  "effective_seed": 1776355746,
+  "original_physics": {
+    "timestep": 0.005,
+    "integrator": 0,
+    "iterations": 100
+  },
+  "adapter_physics": {
+    "timestep": 0.002,
+    "integrator": "implicitfast",
+    "iterations": 80
+  },
+  "initial_observation": {
+    "task": "08_pick_drill_from_holder",
+    "instruction": "Pick up the drill from the holder at standing height.",
+    "time": 0.0,
+    "base": [
+      -0.5,
+      0.0,
+      0.793
+    ],
+    "base_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "objects": {
+      "drill": {
+        "position": [
+          0.46918171079164683,
+          -0.0668704594191691,
+          0.727427
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf": {
+        "position": [
+          1.3591817107916468,
+          -0.0025184038521509633,
+          -7.3e-05
+        ],
+        "quaternion_wxyz": [
+          0.7037063682454126,
+          0.0,
+          0.0,
+          0.7104909199214665
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "holder": {
+        "position": [
+          0.6091817107916468,
+          -0.011870459419169097,
+          0.967427
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          -0.3195712686937173,
+          0.1539106752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          0.0007179785215120434,
+          -0.001906658628284423,
+          0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            -0.2533988731540573,
+            0.09359609935195731,
+            0.8885211520336207
+          ],
+          "index_1": [
+            -0.15486788114898414,
+            0.16297443672768017,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            -0.1546516611111366,
+            0.16305924823412787,
+            0.8604988562475173
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          -0.3195712686937173,
+          -0.1539006752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          -0.0007179785215120434,
+          -0.001906658628284423,
+          -0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            -0.2533988731540573,
+            -0.0935860993519573,
+            0.8885211520336207
+          ],
+          "index_1": [
+            -0.15486788114898414,
+            -0.16296443672768016,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            -0.1546516611111366,
+            -0.16304924823412786,
+            0.8604988562475173
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": true,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": false,
+            "obj_a": "drill",
+            "obj_b": "holder"
+          }
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "drill",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "model": "gpt-6-luna",
+  "network_errors": [
+    {
+      "request_number": 1,
+      "type": "APIConnectionError",
+      "http_status": null
+    },
+    {
+      "request_number": 2,
+      "type": "APIConnectionError",
+      "http_status": null
+    }
+  ],
+  "final_observation": {
+    "task": "08_pick_drill_from_holder",
+    "instruction": "Pick up the drill from the holder at standing height.",
+    "time": 19.000000000000348,
+    "base": [
+      -0.1036906728693852,
+      0.004276336090469693,
+      0.7859605077888553
+    ],
+    "base_quaternion_wxyz": [
+      0.9998579634381172,
+      0.006067308569280388,
+      0.009040356089333986,
+      -0.012865173060760498
+    ],
+    "objects": {
+      "drill": {
+        "position": [
+          0.4738664344849141,
+          -0.02457006937001845,
+          0.7215178395314887
+        ],
+        "quaternion_wxyz": [
+          0.9971881208222788,
+          0.07388715748757396,
+          -0.008758551942191072,
+          -0.008934619030177133
+        ],
+        "displacement": [
+          0.004684723693267279,
+          0.04230039004915065,
+          -0.00590916046851131
+        ]
+      },
+      "shelf": {
+        "position": [
+          1.3591817107916468,
+          -0.0025184038521509633,
+          -7.3e-05
+        ],
+        "quaternion_wxyz": [
+          0.7037063682454126,
+          0.0,
+          0.0,
+          0.7104909199214665
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "holder": {
+        "position": [
+          0.6091817107916468,
+          -0.011870459419169097,
+          0.967427
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.06239640806842753,
+          0.15063848321325984,
+          0.8663349047613412
+        ],
+        "quaternion_wxyz": [
+          0.9994081708742281,
+          0.019730591313196735,
+          0.012212238522193476,
+          -0.025394349500197394
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.12360700611757794,
+            0.08542442851033083,
+            0.8622827595043862
+          ],
+          "index_1": [
+            0.22803666554012483,
+            0.14578094260673446,
+            0.8907893596234572
+          ],
+          "middle_1": [
+            0.22670241410472225,
+            0.1480642648084291,
+            0.8338507416842191
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.25307123909603724,
+          -0.08392981290572403,
+          0.8821338791350514
+        ],
+        "quaternion_wxyz": [
+          0.9851674166949641,
+          -0.005745707852102041,
+          0.1491345229783553,
+          -0.08468200505341555
+        ],
+        "target": [
+          0.314,
+          -0.075,
+          0.852
+        ],
+        "closure": 1.0,
+        "fingertips": {
+          "thumb_2": [
+            0.3499998647345522,
+            -0.04922106543836767,
+            0.8525426091043555
+          ],
+          "index_1": [
+            0.4026606284406792,
+            -0.07524115862746447,
+            0.8659315336147392
+          ],
+          "middle_1": [
+            0.3858547338815463,
+            -0.07444552478624797,
+            0.8114711913635388
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "drill",
+            "obj_b": "holder"
+          }
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "drill",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "planner_calls": 25,
+  "first_success_tick": 249,
+  "success_steps": 1,
+  "longest_success_s": 0.02,
+  "wall_seconds": 173.590660600923
+}

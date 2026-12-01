@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from luna_sonic.sim.hmg_tasks import TASKS, TaskDecision
-from luna_sonic.sim.hmg_benchmark import aggregate, request_with_retry, RequestBudgetExceeded
+from luna_sonic.sim.hmg_benchmark import aggregate, request_with_retry, RequestBudgetExceeded, safe_error_chain
 
 
 class HMGContractTests(unittest.TestCase):
@@ -44,6 +44,9 @@ class HMGContractTests(unittest.TestCase):
             self.assertEqual(summary['completed'], 1)
             self.assertEqual(summary['successes'], 0)
             self.assertEqual(summary['tasks'][1]['outcome'], 'pending')
+            (root/tasks[1]).mkdir()
+            (root/tasks[1]/'result.json').write_text(json.dumps({'outcome':'running'}))
+            self.assertEqual(aggregate(root,tasks)['completed'],1)
 
     def test_transport_retry_counts_requests_but_returns_one_decision(self):
         state = {'api_calls_started':0, 'api_calls_completed':0}
@@ -72,6 +75,15 @@ class HMGContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             request_with_retry(call,state,3,2,lambda:None,sleep=lambda _:None)
         self.assertEqual(state['api_calls_started'],1)
+
+    def test_network_diagnostics_redact_credentials_and_keep_cause(self):
+        error = RuntimeError('request failed: fake-private-key')
+        error.__cause__ = OSError(111,'connect https://user:password@localhost failed')
+        chain = safe_error_chain(error,('fake-private-key',))
+        text = json.dumps(chain)
+        self.assertNotIn('fake-private-key',text)
+        self.assertNotIn('user:password',text)
+        self.assertEqual(chain[1]['errno'],111)
 
 
 if __name__ == '__main__':

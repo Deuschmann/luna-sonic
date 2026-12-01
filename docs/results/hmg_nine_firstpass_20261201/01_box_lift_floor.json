@@ -1,0 +1,318 @@
+{
+  "task": "01_box_lift_floor",
+  "task_name": "LMBoxLiftFloor",
+  "success": false,
+  "final_success": false,
+  "outcome": "decision_limit",
+  "error": null,
+  "api_calls_started": 24,
+  "api_calls_completed": 24,
+  "simulation_seconds": 28.799999999994917,
+  "initialization": "source",
+  "requested_seed": 0,
+  "api_wait_behavior": "simulation_paused",
+  "observation": "RGB plus simulator ground truth",
+  "controller": "SONIC body policy; two independent finger position servos",
+  "success_definition": "official task predicate was true at least once after stepping",
+  "smoke_test": false,
+  "video": "episode.mp4",
+  "software_egl_device": 8,
+  "versions": {
+    "numpy": "1.26.4",
+    "mujoco": "3.2.6",
+    "onnxruntime": "1.22.1",
+    "openai": "3.60.0"
+  },
+  "code_sha256": {
+    "hmg_benchmark.py": "22dc144364aa602e2390254a9849ea5e2ff66df4f6d67e0caa05f9f4452ed861",
+    "hmg_suite.py": "5e03f6b9df1fb7bce5641dcd6227dd8eb10c661b47e1eec31512128b06f928a2",
+    "hmg_tasks.py": "66d9c8f39448fd53ad95bee1c025fd60c1d853073b00d366460373820fad4440",
+    "software_render.py": "5149422d8e3b636a83088352c830c1cdfbf0b30874ea49450203323be3d7c978"
+  },
+  "source_sha256": "dfab76d67076990c9a293184e631465e305ca5c97eeff8088613f37aad38db08",
+  "effective_seed": 1761775456,
+  "original_physics": {
+    "timestep": 0.005,
+    "integrator": 0,
+    "iterations": 100
+  },
+  "adapter_physics": {
+    "timestep": 0.002,
+    "integrator": "implicitfast",
+    "iterations": 80
+  },
+  "initial_observation": {
+    "task": "01_box_lift_floor",
+    "instruction": "Lift up the box.",
+    "time": 0.0,
+    "base": [
+      0.0,
+      0.0,
+      0.793
+    ],
+    "base_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "objects": {
+      "obj": {
+        "position": [
+          1.984873290930159,
+          -0.017632970903021974,
+          0.048367400000000005
+        ],
+        "quaternion_wxyz": [
+          0.013785365791564847,
+          0.0,
+          0.0,
+          0.9999049773303423
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.18042873130628267,
+          0.1539106752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          0.0007179785215120434,
+          -0.001906658628284423,
+          0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.2466011268459427,
+            0.09359609935195731,
+            0.8885211520336207
+          ],
+          "index_1": [
+            0.34513211885101586,
+            0.16297443672768017,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            0.3453483388888634,
+            0.16305924823412787,
+            0.8604988562475173
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.18042873130628267,
+          -0.1539006752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          -0.0007179785215120434,
+          -0.001906658628284423,
+          -0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.2466011268459427,
+            -0.0935860993519573,
+            0.8885211520336207
+          ],
+          "index_1": [
+            0.34513211885101586,
+            -0.16296443672768016,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            0.3453483388888634,
+            -0.16304924823412786,
+            0.8604988562475173
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsPositionInRange",
+            "satisfied": true,
+            "target": "obj",
+            "axis": 2,
+            "min": "-inf",
+            "max": 0.1
+          }
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "obj",
+          "threshold": 0.8,
+          "symmetric": false
+        }
+      ]
+    }
+  },
+  "model": "gpt-6-luna",
+  "final_observation": {
+    "task": "01_box_lift_floor",
+    "instruction": "Lift up the box.",
+    "time": 28.799999999994917,
+    "base": [
+      1.5322724761194602,
+      0.1335576661077314,
+      0.7473230274000626
+    ],
+    "base_quaternion_wxyz": [
+      0.9950467127101502,
+      0.005220052807615569,
+      0.09194922779104724,
+      0.037418312121712344
+    ],
+    "objects": {
+      "obj": {
+        "position": [
+          1.9460524554689376,
+          -0.00020889656364763277,
+          -0.0017761072257877657
+        ],
+        "quaternion_wxyz": [
+          0.055870697659337915,
+          3.4350690855865504e-05,
+          0.0005514330852352293,
+          0.9984378598013205
+        ],
+        "displacement": [
+          -0.03882083546122139,
+          0.017424074339374342,
+          -0.05014350722578777
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          1.6825333094383117,
+          0.2538377781317643,
+          0.6805673047725056
+        ],
+        "quaternion_wxyz": [
+          0.7009245849975818,
+          0.3072019647862071,
+          0.11304563041149494,
+          -0.6336815954581039
+        ],
+        "target": [
+          1.7671291486479896,
+          0.20117830226146924,
+          0.45289059231199286
+        ],
+        "closure": 1.0,
+        "fingertips": {
+          "thumb_2": [
+            1.6494931015671221,
+            0.17654877548934877,
+            0.6142023228845896
+          ],
+          "index_1": [
+            1.6682987534030205,
+            0.11913761149021886,
+            0.6142649428350558
+          ],
+          "middle_1": [
+            1.6814578095023023,
+            0.15185126039327212,
+            0.569480387259662
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          1.7707188322996705,
+          -0.05934246881822508,
+          0.690337796539389
+        ],
+        "quaternion_wxyz": [
+          0.7564456961868692,
+          -0.337427402166287,
+          0.09639742627972359,
+          0.5519422009543364
+        ],
+        "target": [
+          1.8018355360934577,
+          -0.12080262448993548,
+          0.459496771980556
+        ],
+        "closure": 1.0,
+        "fingertips": {
+          "thumb_2": [
+            1.7594868672461332,
+            0.02128781610367934,
+            0.6207674421134926
+          ],
+          "index_1": [
+            1.7874956046794508,
+            0.07475740991570246,
+            0.6234355700910452
+          ],
+          "middle_1": [
+            1.8001735942680874,
+            0.03942621759280973,
+            0.5805395833872793
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsPositionInRange",
+            "satisfied": true,
+            "target": "obj",
+            "axis": 2,
+            "min": "-inf",
+            "max": 0.1
+          }
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "obj",
+          "threshold": 0.8,
+          "symmetric": false
+        }
+      ]
+    }
+  },
+  "planner_calls": 35,
+  "first_success_tick": null,
+  "success_steps": 0,
+  "longest_success_s": 0.0,
+  "wall_seconds": 222.67894506407902
+}

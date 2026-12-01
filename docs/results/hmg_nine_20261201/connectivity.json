@@ -1,0 +1,38 @@
+[
+  {
+    "utc": "2026-12-01T12:57:46.629172+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 9.704
+  },
+  {
+    "utc": "2026-12-01T12:57:59.336836+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 2.066
+  },
+  {
+    "utc": "2026-12-01T12:58:04.406732+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 2.026
+  },
+  {
+    "utc": "2026-12-01T12:58:09.436777+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 1.869
+  },
+  {
+    "utc": "2026-12-01T12:58:14.309272+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 3.833
+  },
+  {
+    "utc": "2026-12-01T12:58:21.145745+00:00",
+    "proxy_tcp": "reachable",
+    "http_status": 200,
+    "elapsed_s": 3.239
+  }
+]

@@ -1,0 +1,52 @@
+{
+  "body_control_validation": [
+    {
+      "task": "01_box_lift_floor",
+      "physical_frames": 1440,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "02_push_button",
+      "physical_frames": 1815,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "03_box_lift",
+      "physical_frames": 2485,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "04_push_shelf_forward",
+      "physical_frames": 1575,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "05_drill_lift",
+      "physical_frames": 420,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "06_drill_pnp",
+      "physical_frames": 1420,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "07_box_table_to_shelf",
+      "physical_frames": 940,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "08_pick_drill_from_holder",
+      "physical_frames": 950,
+      "sonic_target_max_error": 0.0
+    },
+    {
+      "task": "09_obstacle_aware_pick_drill",
+      "physical_frames": 1395,
+      "sonic_target_max_error": 0.0
+    }
+  ],
+  "validated_h264_videos": 17,
+  "tests_passed": 35,
+  "secret_scan": "no configured API key in publication text"
+}

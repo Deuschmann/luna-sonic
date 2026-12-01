@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "task": "07_box_table_to_shelf",
+      "name": "箱子上架",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 10.000000000000009,
+      "api_calls_started": 8,
+      "api_calls_completed": 7,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APITimeoutError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "08_pick_drill_from_holder",
+      "name": "从支架取电钻",
+      "outcome": "api_error",
+      "success": true,
+      "final_success": false,
+      "simulation_seconds": 11.600000000000543,
+      "api_calls_started": 11,
+      "api_calls_completed": 10,
+      "longest_success_s": 0.06,
+      "error": {
+        "type": "APITimeoutError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "09_obstacle_aware_pick_drill",
+      "name": "绕障取电钻",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 0.0,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APIConnectionError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    },
+    {
+      "task": "05_drill_lift",
+      "name": "抬起电钻",
+      "outcome": "api_error",
+      "success": false,
+      "final_success": false,
+      "simulation_seconds": 0.0,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "longest_success_s": 0.0,
+      "error": {
+        "type": "APIConnectionError",
+        "http_status": null
+      },
+      "video": "episode.mp4"
+    }
+  ],
+  "completed": 4,
+  "successes": 1,
+  "total": 4,
+  "scope": "one first-pass episode per task; not a generalization success rate"
+}

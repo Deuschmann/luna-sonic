@@ -1,0 +1,412 @@
+{
+  "task": "04_push_shelf_forward",
+  "task_name": "LMPushShelfForward",
+  "success": true,
+  "final_success": true,
+  "outcome": "model_finished",
+  "error": null,
+  "api_calls_started": 13,
+  "api_calls_completed": 13,
+  "simulation_seconds": 31.49999999999342,
+  "initialization": "source",
+  "requested_seed": 0,
+  "api_wait_behavior": "simulation_paused",
+  "observation": "RGB plus simulator ground truth",
+  "controller": "SONIC body policy; two independent finger position servos",
+  "success_definition": "official task predicate was true at least once after stepping",
+  "smoke_test": false,
+  "video": "episode.mp4",
+  "software_egl_device": 8,
+  "versions": {
+    "numpy": "1.26.4",
+    "mujoco": "3.2.6",
+    "onnxruntime": "1.22.1",
+    "openai": "3.60.0"
+  },
+  "code_sha256": {
+    "hmg_benchmark.py": "22dc144364aa602e2390254a9849ea5e2ff66df4f6d67e0caa05f9f4452ed861",
+    "hmg_suite.py": "5e03f6b9df1fb7bce5641dcd6227dd8eb10c661b47e1eec31512128b06f928a2",
+    "hmg_tasks.py": "66d9c8f39448fd53ad95bee1c025fd60c1d853073b00d366460373820fad4440",
+    "software_render.py": "5149422d8e3b636a83088352c830c1cdfbf0b30874ea49450203323be3d7c978"
+  },
+  "source_sha256": "a78f453106ecb9469085f12a15a3c5e6fed55654588ffcbf02e9507620b38856",
+  "effective_seed": 1764193815,
+  "original_physics": {
+    "timestep": 0.005,
+    "integrator": 0,
+    "iterations": 100
+  },
+  "adapter_physics": {
+    "timestep": 0.002,
+    "integrator": "implicitfast",
+    "iterations": 80
+  },
+  "initial_observation": {
+    "task": "04_push_shelf_forward",
+    "instruction": "Push the shelf with the box to the marked area.",
+    "time": 0.0,
+    "base": [
+      0.0,
+      0.0,
+      0.793
+    ],
+    "base_quaternion_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "objects": {
+      "shelf": {
+        "position": [
+          1.4945125233612404,
+          0.040253417079057774,
+          -0.000365
+        ],
+        "quaternion_wxyz": [
+          -0.014234193837410569,
+          0.0,
+          0.0,
+          -0.9998986887309128
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "box": {
+        "position": [
+          1.5108332282861876,
+          0.0031560288271956782,
+          1.1692458
+        ],
+        "quaternion_wxyz": [
+          0.5455831410959835,
+          0.0,
+          0.0,
+          0.8380567022295329
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "target": {
+        "position": [
+          3.9834580047888335,
+          0.023519029866711436,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.045584211430355626,
+          0.0,
+          0.0,
+          0.9989604995535473
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.18042873130628267,
+          0.1539106752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          0.0007179785215120434,
+          -0.001906658628284423,
+          0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.2466011268459427,
+            0.09359609935195731,
+            0.8885211520336207
+          ],
+          "index_1": [
+            0.34513211885101586,
+            0.16297443672768017,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            0.3453483388888634,
+            0.16305924823412787,
+            0.8604988562475173
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.18042873130628267,
+          -0.1539006752012824,
+          0.8883598800311163
+        ],
+        "quaternion_wxyz": [
+          0.9999045820127558,
+          -0.0007179785215120434,
+          -0.001906658628284423,
+          -0.013662943665773216
+        ],
+        "target": null,
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.2466011268459427,
+            -0.0935860993519573,
+            0.8885211520336207
+          ],
+          "index_1": [
+            0.34513211885101586,
+            -0.16296443672768016,
+            0.9174983830517252
+          ],
+          "middle_1": [
+            0.3453483388888634,
+            -0.16304924823412786,
+            0.8604988562475173
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {
+      "shelf_wheel_fl_zrot": 0.0,
+      "shelf_wheel_fl_spin": 0.0,
+      "shelf_wheel_fr_zrot": 0.0,
+      "shelf_wheel_fr_spin": 0.0,
+      "shelf_wheel_rl_zrot": 0.0,
+      "shelf_wheel_rl_spin": 0.0,
+      "shelf_wheel_rr_zrot": 0.0,
+      "shelf_wheel_rr_spin": 0.0
+    },
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "shelf",
+          "threshold": 0.8,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsClose",
+          "satisfied": false,
+          "obj_a": "shelf",
+          "obj_b": "target",
+          "max_distance": 0.3,
+          "use_xy_only": true
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "shelf",
+          "obj_b": "box"
+        }
+      ]
+    }
+  },
+  "model": "gpt-6-luna",
+  "final_observation": {
+    "task": "04_push_shelf_forward",
+    "instruction": "Push the shelf with the box to the marked area.",
+    "time": 31.49999999999342,
+    "base": [
+      2.5870450343574505,
+      0.3982711874150377,
+      0.746094104102246
+    ],
+    "base_quaternion_wxyz": [
+      0.9985586768847016,
+      -0.043443840365795294,
+      0.02269788718466093,
+      0.02186338194100799
+    ],
+    "objects": {
+      "shelf": {
+        "position": [
+          3.694653451311964,
+          0.02583064332246254,
+          -0.0005052266061943397
+        ],
+        "quaternion_wxyz": [
+          -0.08595476102521574,
+          -1.8533479262812965e-05,
+          -1.6617835459894324e-05,
+          -0.9962990406687422
+        ],
+        "displacement": [
+          2.2001409279507236,
+          -0.014422773756595234,
+          -0.00014022660619433976
+        ]
+      },
+      "box": {
+        "position": [
+          3.705517986408532,
+          -0.013182702377202931,
+          1.1636470613401793
+        ],
+        "quaternion_wxyz": [
+          0.6043188859730879,
+          -0.00021934138513557525,
+          0.00035648608636053606,
+          0.7967424357113623
+        ],
+        "displacement": [
+          2.1946847581223445,
+          -0.01633873120439861,
+          -0.005598738659820635
+        ]
+      },
+      "target": {
+        "position": [
+          3.9834580047888335,
+          0.023519029866711436,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.045584211430355626,
+          0.0,
+          0.0,
+          0.9989604995535473
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          2.9615042527243616,
+          0.4235149949584587,
+          0.8488832322703747
+        ],
+        "quaternion_wxyz": [
+          0.9446097561624575,
+          0.2952869075179697,
+          -0.10842593311055575,
+          -0.09360484944853592
+        ],
+        "target": [
+          3.15,
+          0.22,
+          0.72
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            3.0162893647781046,
+            0.3578138357902727,
+            0.8226140668658278
+          ],
+          "index_1": [
+            3.112834919408805,
+            0.3721400780739262,
+            0.8990603395338284
+          ],
+          "middle_1": [
+            3.1275873748018763,
+            0.40228108069880897,
+            0.8529813879494531
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          2.9156018620474877,
+          -0.0354570087146955,
+          0.8560478457584946
+        ],
+        "quaternion_wxyz": [
+          0.8272329077268248,
+          -0.24484634684648554,
+          0.5009509217692131,
+          0.06916759926677937
+        ],
+        "target": [
+          3.15,
+          -0.22,
+          0.72
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            2.9249260903060983,
+            0.010118428520662685,
+            0.7792786683088548
+          ],
+          "index_1": [
+            3.0204369696227777,
+            -0.047336936446749966,
+            0.7259531166762611
+          ],
+          "middle_1": [
+            2.9751215096903025,
+            -0.07436713812640285,
+            0.7043921004814706
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {
+      "shelf_wheel_fl_zrot": 0.19970210239510558,
+      "shelf_wheel_fl_spin": -48.577994060340345,
+      "shelf_wheel_fr_zrot": 0.19344804345361158,
+      "shelf_wheel_fr_spin": -49.95484168535218,
+      "shelf_wheel_rl_zrot": 0.1267062813782381,
+      "shelf_wheel_rl_spin": -48.38264636527439,
+      "shelf_wheel_rr_zrot": 0.12274266319724993,
+      "shelf_wheel_rr_spin": -49.72231613279158
+    },
+    "official_task_success": true,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": true,
+      "criteria": [
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "shelf",
+          "threshold": 0.8,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsClose",
+          "satisfied": true,
+          "obj_a": "shelf",
+          "obj_b": "target",
+          "max_distance": 0.3,
+          "use_xy_only": true
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": true,
+          "obj_a": "shelf",
+          "obj_b": "box"
+        }
+      ]
+    }
+  },
+  "planner_calls": 34,
+  "first_success_tick": 1558,
+  "success_steps": 18,
+  "longest_success_s": 0.36,
+  "wall_seconds": 145.03058059094474
+}
