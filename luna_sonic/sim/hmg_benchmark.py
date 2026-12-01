@@ -59,6 +59,8 @@ def aggregate(folder, tasks):
 
 
 def run_episode(args):
+    from .software_render import select_software_egl
+    software_device = select_software_egl()
     import cv2
     import numpy as np
     from ..api_config import APISettings
@@ -78,10 +80,12 @@ def run_episode(args):
               'controller': 'SONIC body policy; two independent finger position servos',
               'success_definition': 'official task predicate was true at least once after stepping',
               'smoke_test': args.smoke, 'video': 'episode.mp4',
+              'software_egl_device': software_device,
               'versions': {p: metadata.version(p) for p in ('numpy','mujoco','onnxruntime','openai')},
               'code_sha256': {p.name: file_hash(p) for p in (Path(__file__),
                                Path(__file__).with_name('hmg_suite.py'),
-                               Path(__file__).with_name('hmg_tasks.py'))}}
+                               Path(__file__).with_name('hmg_tasks.py'),
+                               Path(__file__).with_name('software_render.py'))}}
     decisions, observations, qpos, qvel, targets, actions = [], [], [], [], [], []
     current_success = longest_success = success_steps = 0
     first_success = None
@@ -172,7 +176,7 @@ def run_episode(args):
         result['outcome'] = phase+'_error'
         result['error'] = {'type': type(exc).__name__, 'http_status': getattr(exc, 'status_code', None)}
         # Do not serialize remote error messages, which may include request data.
-        if phase != 'api' and type(exc) in (ValueError, RuntimeError, KeyError, FileNotFoundError):
+        if phase != 'api' and type(exc) in (ValueError, RuntimeError, KeyError, FileNotFoundError, ImportError):
             result['error']['message'] = str(exc)[:400]
         if planner and planner.last_record:
             write_json(folder/'failed_request.json', planner.last_record)
@@ -212,6 +216,10 @@ def run_batch(args):
                 'max_wall_seconds_per_task': args.task_timeout,
                 'concurrency': 1, 'retry_policy': 'none; retain first attempt',
                 'api_wait_behavior': 'simulation_paused', 'gpu': 'none; software EGL and CPU ONNX',
+                'repositories': {name: subprocess.check_output(['git', 'rev-parse', 'HEAD'],
+                                   cwd=path, text=True).strip() for name, path in
+                                   [('luna-sonic', ROOT), ('SONIC', args.sonic_root),
+                                    ('humanoidmimicgen', args.source_root.parents[1])]},
                 'entry_code_sha256': file_hash(Path(__file__))}
     write_json(folder/'manifest.json', manifest)
     aggregate(folder, tasks)

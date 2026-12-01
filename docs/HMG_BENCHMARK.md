@@ -22,6 +22,8 @@ bash scripts/run_hmg_benchmark.sh --initialization reset --seed 1 --output runs/
 
 复用相邻 `humanoidmimicgen/.venv` 与 `SONIC` 权重，读取本仓库 `.env` 的已有 API 设置。CPU ONNX 推理与 Mesa/EGL 软件渲染，串行执行，不占 GPU。线程、代理和渲染变量只影响本次进程；缓存和临时文件在 VLA 目录。每个任务单独子进程，异常后保留记录并继续下一个。
 
+渲染入口根据 `EGL_MESA_device_software` 标识查找软件设备，而不是假定设备 0。这样即使服务器暴露多张 GPU，RoboSuite 也不会误选硬件设备；找不到软件设备时显式报错。
+
 ## 首轮固定协议
 
 - 九任务：地面抬箱、按按钮、桌面抬箱、推货架、抬起电钻、电钻搬运放置、箱子上架、从支架取电钻、绕障取电钻。
