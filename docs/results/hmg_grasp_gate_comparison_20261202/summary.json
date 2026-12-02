@@ -1,0 +1,284 @@
+{
+  "date_asia_shanghai": "2026-12-02",
+  "baseline_commit": "f741cfe",
+  "gate_commit": "83ab804",
+  "scenes_per_task": 1,
+  "api_calls": 0,
+  "terminal_success": {
+    "total": 9,
+    "baseline": 6,
+    "grasp_gate": 5
+  },
+  "ever_reached_success": {
+    "total": 9,
+    "baseline": 6,
+    "grasp_gate": 6
+  },
+  "main_strokes_in_known_failing_pick_attempts": {
+    "attempts_per_variant": 6,
+    "baseline": 6,
+    "grasp_gate": 0
+  },
+  "mean_successful_pick_sim_s": {
+    "tasks": [
+      "03_box_lift",
+      "05_drill_lift",
+      "09_obstacle_aware_pick_drill"
+    ],
+    "baseline": 16.58,
+    "grasp_gate": 17.1533,
+    "difference": 0.5733
+  },
+  "identical_plan_pairs": [
+    {
+      "case": "floor",
+      "task": "01_box_lift_floor",
+      "plan_sha256": "0d8136a591fc564ed7b21f9ebb9c0800f322ec25c003f6e7f44dd9344e228d33",
+      "baseline": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 19.44,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 0,
+        "main_strokes": 2
+      },
+      "grasp_gate": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 20.28,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 0,
+        "main_strokes": 0
+      }
+    },
+    {
+      "case": "button",
+      "task": "02_push_button",
+      "plan_sha256": "1422d582836ee6517775d112f3721940439bd12c801a565e59a50af7977115b3",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 7.2,
+        "sim_duration_s": 9.26,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 7.2,
+        "sim_duration_s": 9.26,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      }
+    },
+    {
+      "case": "table_box",
+      "task": "03_box_lift",
+      "plan_sha256": "e3fc7bf125ea773c6d4423e594fd9bba3aa4e9e492214776b8b10a6c9ce58954",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 12.04,
+        "sim_duration_s": 12.78,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 12.62,
+        "sim_duration_s": 13.36,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 1,
+        "main_strokes": 1
+      }
+    },
+    {
+      "case": "push_shelf",
+      "task": "04_push_shelf_forward",
+      "plan_sha256": "463758cedbd76bf53d0d404b420cca116b9952bde6591ec3da60f4e86d22f14e",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 22.12,
+        "sim_duration_s": 23.94,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 22.12,
+        "sim_duration_s": 23.94,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      }
+    },
+    {
+      "case": "drill",
+      "task": "05_drill_lift",
+      "plan_sha256": "5f9719a1669be99edebce6ff0240fc5560916eb82e5add51568c9da86178a96b",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 11.86,
+        "sim_duration_s": 13.42,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 12.38,
+        "sim_duration_s": 13.96,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 1,
+        "main_strokes": 1
+      }
+    },
+    {
+      "case": "pnp",
+      "task": "06_drill_pnp",
+      "plan_sha256": "77f550f57b35c2b4e43907914df1159243d4f86e062d2d3d6c23d3fcdfa75522",
+      "baseline": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 16.62,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 0,
+        "main_strokes": 2
+      },
+      "grasp_gate": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 16.48,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 1,
+        "main_strokes": 0
+      }
+    },
+    {
+      "case": "shelf_box",
+      "task": "07_box_table_to_shelf",
+      "plan_sha256": "42c567d92718874c7d24ba3503ea8387742b8810d9c991dcddb4847440251333",
+      "baseline": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 12.74,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 0,
+        "main_strokes": 2
+      },
+      "grasp_gate": {
+        "terminal_success": false,
+        "any_success": false,
+        "first_success_s": null,
+        "sim_duration_s": 12.38,
+        "action_calls": 2,
+        "grip_attempts": 2,
+        "probe_stages": 1,
+        "main_strokes": 0
+      }
+    },
+    {
+      "case": "holder",
+      "task": "08_pick_drill_from_holder",
+      "plan_sha256": "ccd863d284ac185bdbb885637ace819acc6777e752a5dbd28e3f9f4c80e48bcc",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 8.6,
+        "sim_duration_s": 10.5,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": false,
+        "any_success": true,
+        "first_success_s": 8.6,
+        "sim_duration_s": 11.04,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 1,
+        "main_strokes": 1
+      }
+    },
+    {
+      "case": "obstacle",
+      "task": "09_obstacle_aware_pick_drill",
+      "plan_sha256": "518c93b9a702cdefbc15ac735fd5c8658074770e993922fe91d22bc93830675a",
+      "baseline": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 22.16,
+        "sim_duration_s": 23.54,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 0,
+        "main_strokes": 1
+      },
+      "grasp_gate": {
+        "terminal_success": true,
+        "any_success": true,
+        "first_success_s": 22.64,
+        "sim_duration_s": 24.14,
+        "action_calls": 1,
+        "grip_attempts": 1,
+        "probe_stages": 1,
+        "main_strokes": 1
+      }
+    }
+  ],
+  "shorter_holder_pull_pair": {
+    "case": "holder_short_level",
+    "task": "08_pick_drill_from_holder",
+    "plan_sha256": "0678702725eb132d3f78a40a9540c0a6315add6dc84024f72eb75c5dd5d02875",
+    "baseline": {
+      "terminal_success": true,
+      "any_success": true,
+      "first_success_s": 8.6,
+      "sim_duration_s": 10.14,
+      "action_calls": 1,
+      "grip_attempts": 1,
+      "probe_stages": 0,
+      "main_strokes": 1
+    },
+    "grasp_gate": {
+      "terminal_success": true,
+      "any_success": true,
+      "first_success_s": 8.6,
+      "sim_duration_s": 10.68,
+      "action_calls": 1,
+      "grip_attempts": 1,
+      "probe_stages": 1,
+      "main_strokes": 1
+    }
+  }
+}
