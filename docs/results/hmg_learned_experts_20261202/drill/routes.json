@@ -1,0 +1,31 @@
+[
+  {
+    "time_s": 0.0,
+    "route": {
+      "expert": "move",
+      "seconds": 5.0,
+      "reason": "电钻和桌子都在前方，距离双手明显较远，先走近桌沿。"
+    },
+    "image": "route_00.png",
+    "observation": "route_00.json"
+  },
+  {
+    "time_s": 5.0,
+    "route": {
+      "expert": "both",
+      "seconds": 4.4,
+      "reason": "机器人已前进一段，但电钻仍在桌子的远侧，右手挡住部分画面，同时保持移动和手部控制。"
+    },
+    "image": "route_01.png",
+    "observation": "route_01.json"
+  },
+  {
+    "time_s": 9.4,
+    "route": {
+      "expert": "stop",
+      "reason": "电钻已经离开头部相机视野，机器人朝向偏离桌面，不再执行盲抓。"
+    },
+    "image": "route_02.png",
+    "observation": "route_02.json"
+  }
+]

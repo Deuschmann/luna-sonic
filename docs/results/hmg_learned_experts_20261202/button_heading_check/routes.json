@@ -1,0 +1,46 @@
+[
+  {
+    "time_s": 0.0,
+    "route": {
+      "expert": "move",
+      "seconds": 2.6
+    },
+    "image": "route_00.png",
+    "observation": "route_00.json"
+  },
+  {
+    "time_s": 2.6,
+    "route": {
+      "expert": "action",
+      "seconds": 3.2
+    },
+    "image": "route_01.png",
+    "observation": "route_01.json"
+  },
+  {
+    "time_s": 5.8,
+    "route": {
+      "expert": "both",
+      "seconds": 3.0
+    },
+    "image": "route_02.png",
+    "observation": "route_02.json"
+  },
+  {
+    "time_s": 8.8,
+    "route": {
+      "expert": "action",
+      "seconds": 2.8
+    },
+    "image": "route_03.png",
+    "observation": "route_03.json"
+  },
+  {
+    "time_s": 11.6,
+    "route": {
+      "expert": "stop"
+    },
+    "image": "route_04.png",
+    "observation": "route_04.json"
+  }
+]

@@ -34,3 +34,9 @@
 - **完成内容。** 同一组移动、动作专家扩展至双手目标、持物行走、边走边推、放置释放、低姿态及绕行指令。GPT 使用机器人头部画面和自身状态，动作和移动共享 RGB-D 定位。完成 7 项首次自主运行、6 项修正复测、2 次通信补跑及 2 组固定指令诊断。 [总表与 13 段视频](results/hmg_two_expert_suite_20261202/README.md)
 - **自主闭环结果。** 新增七项终态均未通过。推货架和支架取钻在首轮短暂触发成功，桌面抬箱在复测中累计 197 帧触发成功。推货架复测未跌倒，货架只前进约 33 cm；两项搬运的修正版复测因 API 连接中断，修正版放置阶段未得到有效结果。 [逐次判定与错误](results/hmg_two_expert_suite_20261202/summary.json)
 - **控制诊断。** 统一为原图像素并加入工作空间检查后，桌面抬箱进入实际抓取。重用真实 GPT 的前两条指令并在首次抬起后结束，箱子抬高 19.9 cm，终态成功；完整自主运行后来掉落。支架取钻只修正像素后短暂满足抓取，终态仍未保持。 [抬箱诊断](results/hmg_two_expert_suite_20261202/diagnostics/table_box_stop_after_first_lift.json) · [取钻诊断](results/hmg_two_expert_suite_20261202/diagnostics/holder_corrected_pixel.json)
+
+## 2026-12-02 · 用 HMG 训练两个专家并手动路由
+
+- **训练。** 从九个任务下载并核对 90 对头部视频和动作表，按整条轨迹划分 54 / 18 / 18。修正 Parquet 列参数的类型后，分别训练移动专家和共享双手动作专家，各自预测 4 步。两份权重均生成。 [训练数据、架构与复现](results/hmg_learned_experts_20261202/README.md) · [权重](results/hmg_learned_experts_20261202/expert_checkpoints.zip)
+- **留出结果。** 移动帧平面速度误差 0.0332 m/s，零速度基线 0.1346 m/s；动作帧双腕位置误差 1.49 cm，保持当前腕位基线 5.33 cm。同时测量了腕部旋转与手指角度误差。 [指标](results/hmg_learned_experts_20261202/offline.json)
+- **闭环结果。** 手动看相机和本体状态给出专家名、时长，API 调用为零。按按钮没按中，取钻因转向偏离、目标出画而停止。按钮用相同调用固定朝向的对照把最终偏差降至 0.53°，仍未按下。本轮说明两份权重能接 SONIC 输出运动，训练后的完整任务执行尚未通过。 [视频与实际输入](results/hmg_learned_experts_20261202/README.md)

@@ -1,0 +1,120 @@
+{
+  "task": "05_drill_lift",
+  "routing": "manual_camera_and_proprioception",
+  "api_calls": 0,
+  "error": null,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "first_success_s": null,
+  "simulation_seconds": 9.4,
+  "routes": [
+    {
+      "time_s": 0.0,
+      "route": {
+        "expert": "move",
+        "seconds": 5.0,
+        "reason": "电钻和桌子都在前方，距离双手明显较远，先走近桌沿。"
+      },
+      "image": "route_00.png",
+      "observation": "route_00.json"
+    },
+    {
+      "time_s": 5.0,
+      "route": {
+        "expert": "both",
+        "seconds": 4.4,
+        "reason": "机器人已前进一段，但电钻仍在桌子的远侧，右手挡住部分画面，同时保持移动和手部控制。"
+      },
+      "image": "route_01.png",
+      "observation": "route_01.json"
+    },
+    {
+      "time_s": 9.4,
+      "route": {
+        "expert": "stop",
+        "reason": "电钻已经离开头部相机视野，机器人朝向偏离桌面，不再执行盲抓。"
+      },
+      "image": "route_02.png",
+      "observation": "route_02.json"
+    }
+  ],
+  "evaluation_only": {
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.741171367014008,
+          0.02329612583455393,
+          0.79949984322206
+        ],
+        "quaternion_wxyz": [
+          0.9985616372498989,
+          1.7150034231749127e-09,
+          3.19408802712552e-08,
+          -0.053615824276054914
+        ],
+        "displacement": [
+          1.766811030812221e-08,
+          -1.902795282449077e-09,
+          -0.0005211567779400683
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [
+      "gripper0_right_right_hand_index_1_link / robot0_torso_link",
+      "gripper0_right_right_hand_thumb_2_link / robot0_torso_link"
+    ],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": false,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -212,7 +212,7 @@ class HMGTaskSonic:
         self.advance(decision)
         return self.observe()
 
-    def advance(self, decision):
+    def advance(self, decision, finger_targets=None):
         p, m, d = self.policy, self.model, self.data
         reference = self.planner.reference(self.tick, decision.planner_command(), p.parameters['mujoco_to_isaaclab'])
         root = rotation(d.qpos[3:7])
@@ -241,8 +241,8 @@ class HMGTaskSonic:
         self.last_targets = targets.copy()
         for _ in range(10):
             d.ctrl[self.act] = p.parameters['kps']*(targets-d.qpos[self.qa]) - p.parameters['kds']*d.qvel[self.va]
-            for h in self.hands.values():
-                d.ctrl[h['act']] = h['closure']*h['closed']
+            for side, h in self.hands.items():
+                d.ctrl[h['act']] = (h['closure']*h['closed'] if finger_targets is None else finger_targets[side])
             mujoco.mj_step(m, d)
         self.tick += 1
         if not np.isfinite(d.qpos).all() or d.qpos[2] < .3:

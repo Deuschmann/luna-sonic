@@ -1,0 +1,258 @@
+{
+  "dataset": "linkenv/humanoidmimicgen-g1-benchmark",
+  "revision": "acf6b53853dd0199bf852286ca68067cc37472ff",
+  "shard": "shard_000",
+  "split_ids_per_task": {
+    "train": [
+      0,
+      12,
+      24,
+      48,
+      72,
+      96
+    ],
+    "val": [
+      36,
+      84
+    ],
+    "test": [
+      60,
+      108
+    ]
+  },
+  "tasks": [
+    "01_box_lift_floor",
+    "02_push_button",
+    "03_box_lift",
+    "04_push_shelf_forward",
+    "05_drill_lift",
+    "06_drill_pnp",
+    "07_box_table_to_shelf",
+    "08_pick_drill_from_holder",
+    "09_obstacle_aware_pick_drill"
+  ],
+  "horizon_steps": 4,
+  "hz": 10.0,
+  "frames": {
+    "train": 8673,
+    "val": 2835,
+    "test": 2977
+  },
+  "epochs": 14,
+  "experts": {
+    "move": {
+      "parameters": 88280,
+      "best_epoch": 12,
+      "validation_losses": [
+        0.3010203671702422,
+        0.18796711890141904,
+        0.17876138124956603,
+        0.184337975822941,
+        0.17963748463204482,
+        0.1656540089978375,
+        0.16573957834882264,
+        0.15520266662220383,
+        0.1455530616071246,
+        0.14897823299386423,
+        0.14428238232096088,
+        0.13902306030159473,
+        0.15204107003940215,
+        0.14323702745642217
+      ],
+      "test": {
+        "frames": 2977,
+        "active_frames": 1930,
+        "active_xy_velocity_mae_m_s": 0.03321507200598717,
+        "zero_velocity_baseline_m_s": 0.1345852166414261,
+        "yaw_rate_mae_rad_s": 0.02268649823963642,
+        "height_mae_cm": 0.16110146045684814
+      },
+      "tasks": {
+        "01_box_lift_floor": {
+          "frames": 240,
+          "active_frames": 81,
+          "active_xy_velocity_mae_m_s": 0.022797461599111557,
+          "zero_velocity_baseline_m_s": 0.14432299137115479,
+          "yaw_rate_mae_rad_s": 0.014807699248194695,
+          "height_mae_cm": 0.4224638342857361
+        },
+        "02_push_button": {
+          "frames": 171,
+          "active_frames": 136,
+          "active_xy_velocity_mae_m_s": 0.023574301972985268,
+          "zero_velocity_baseline_m_s": 0.11421176046133041,
+          "yaw_rate_mae_rad_s": 0.01709945872426033,
+          "height_mae_cm": 0.11138417571783066
+        },
+        "03_box_lift": {
+          "frames": 295,
+          "active_frames": 211,
+          "active_xy_velocity_mae_m_s": 0.019878026098012924,
+          "zero_velocity_baseline_m_s": 0.11467238515615463,
+          "yaw_rate_mae_rad_s": 0.01517399586737156,
+          "height_mae_cm": 0.07092512398958206
+        },
+        "04_push_shelf_forward": {
+          "frames": 536,
+          "active_frames": 482,
+          "active_xy_velocity_mae_m_s": 0.04672614112496376,
+          "zero_velocity_baseline_m_s": 0.12632876634597778,
+          "yaw_rate_mae_rad_s": 0.04706887528300285,
+          "height_mae_cm": 0.11784815043210983
+        },
+        "05_drill_lift": {
+          "frames": 296,
+          "active_frames": 205,
+          "active_xy_velocity_mae_m_s": 0.016980450600385666,
+          "zero_velocity_baseline_m_s": 0.11317594349384308,
+          "yaw_rate_mae_rad_s": 0.011927954852581024,
+          "height_mae_cm": 0.08318495005369186
+        },
+        "06_drill_pnp": {
+          "frames": 496,
+          "active_frames": 221,
+          "active_xy_velocity_mae_m_s": 0.05908370390534401,
+          "zero_velocity_baseline_m_s": 0.1998310536146164,
+          "yaw_rate_mae_rad_s": 0.02329806238412857,
+          "height_mae_cm": 0.23957665264606476
+        },
+        "07_box_table_to_shelf": {
+          "frames": 411,
+          "active_frames": 227,
+          "active_xy_velocity_mae_m_s": 0.026252035051584244,
+          "zero_velocity_baseline_m_s": 0.08180750906467438,
+          "yaw_rate_mae_rad_s": 0.013397706672549248,
+          "height_mae_cm": 0.174519345164299
+        },
+        "08_pick_drill_from_holder": {
+          "frames": 196,
+          "active_frames": 107,
+          "active_xy_velocity_mae_m_s": 0.02069113217294216,
+          "zero_velocity_baseline_m_s": 0.12653112411499023,
+          "yaw_rate_mae_rad_s": 0.012110085226595402,
+          "height_mae_cm": 0.13041149079799652
+        },
+        "09_obstacle_aware_pick_drill": {
+          "frames": 336,
+          "active_frames": 260,
+          "active_xy_velocity_mae_m_s": 0.02932490035891533,
+          "zero_velocity_baseline_m_s": 0.18448971211910248,
+          "yaw_rate_mae_rad_s": 0.02496444806456566,
+          "height_mae_cm": 0.10217465460300446
+        }
+      }
+    },
+    "action": {
+      "parameters": 96816,
+      "best_epoch": 13,
+      "validation_losses": [
+        0.2014591289891137,
+        0.15427548725558757,
+        0.13796455179993228,
+        0.12640815370402428,
+        0.1255072248938643,
+        0.11611133503745683,
+        0.11539866006037966,
+        0.1141455751063542,
+        0.11001562966556146,
+        0.10519212147703877,
+        0.10451416892822457,
+        0.10172005695220235,
+        0.09704708006804583,
+        0.09888526271943272
+      ],
+      "test": {
+        "frames": 2977,
+        "active_frames": 1627,
+        "active_wrist_mae_cm": 1.4881587028503418,
+        "hold_wrist_baseline_cm": 5.3280744552612305,
+        "active_rotation_mae_deg": 4.104771820104148,
+        "active_finger_mae_rad": 0.03699367120862007,
+        "hold_fingers_baseline_rad": 0.08543448150157928
+      },
+      "tasks": {
+        "01_box_lift_floor": {
+          "frames": 240,
+          "active_frames": 129,
+          "active_wrist_mae_cm": 1.0764191150665283,
+          "hold_wrist_baseline_cm": 7.900594234466553,
+          "active_rotation_mae_deg": 3.2361598999641243,
+          "active_finger_mae_rad": 0.042890097945928574,
+          "hold_fingers_baseline_rad": 0.30062538385391235
+        },
+        "02_push_button": {
+          "frames": 171,
+          "active_frames": 5,
+          "active_wrist_mae_cm": 1.0526496171951294,
+          "hold_wrist_baseline_cm": 3.505580186843872,
+          "active_rotation_mae_deg": 2.735072220211734,
+          "active_finger_mae_rad": 0.01563633419573307,
+          "hold_fingers_baseline_rad": 0.023464160040020943
+        },
+        "03_box_lift": {
+          "frames": 295,
+          "active_frames": 62,
+          "active_wrist_mae_cm": 1.0834766626358032,
+          "hold_wrist_baseline_cm": 3.091012954711914,
+          "active_rotation_mae_deg": 3.1104776553292894,
+          "active_finger_mae_rad": 0.0638149157166481,
+          "hold_fingers_baseline_rad": 0.3252792954444885
+        },
+        "04_push_shelf_forward": {
+          "frames": 536,
+          "active_frames": 426,
+          "active_wrist_mae_cm": 1.3327199220657349,
+          "hold_wrist_baseline_cm": 4.712341785430908,
+          "active_rotation_mae_deg": 3.640731470896781,
+          "active_finger_mae_rad": 0.01683664508163929,
+          "hold_fingers_baseline_rad": 0.01664508879184723
+        },
+        "05_drill_lift": {
+          "frames": 296,
+          "active_frames": 76,
+          "active_wrist_mae_cm": 1.1627622842788696,
+          "hold_wrist_baseline_cm": 3.2971739768981934,
+          "active_rotation_mae_deg": 2.5371625418668926,
+          "active_finger_mae_rad": 0.03119715303182602,
+          "hold_fingers_baseline_rad": 0.05695265904068947
+        },
+        "06_drill_pnp": {
+          "frames": 496,
+          "active_frames": 380,
+          "active_wrist_mae_cm": 2.479583501815796,
+          "hold_wrist_baseline_cm": 5.63966703414917,
+          "active_rotation_mae_deg": 6.143490031163602,
+          "active_finger_mae_rad": 0.055582962930202484,
+          "hold_fingers_baseline_rad": 0.06773677468299866
+        },
+        "07_box_table_to_shelf": {
+          "frames": 411,
+          "active_frames": 400,
+          "active_wrist_mae_cm": 1.133882999420166,
+          "hold_wrist_baseline_cm": 6.528285026550293,
+          "active_rotation_mae_deg": 3.9434199466306485,
+          "active_finger_mae_rad": 0.03357741981744766,
+          "hold_fingers_baseline_rad": 0.08091895282268524
+        },
+        "08_pick_drill_from_holder": {
+          "frames": 196,
+          "active_frames": 81,
+          "active_wrist_mae_cm": 1.0870122909545898,
+          "hold_wrist_baseline_cm": 2.3944857120513916,
+          "active_rotation_mae_deg": 2.689799194320653,
+          "active_finger_mae_rad": 0.03875419870018959,
+          "hold_fingers_baseline_rad": 0.053101666271686554
+        },
+        "09_obstacle_aware_pick_drill": {
+          "frames": 336,
+          "active_frames": 68,
+          "active_wrist_mae_cm": 1.0292056798934937,
+          "hold_wrist_baseline_cm": 3.4418554306030273,
+          "active_rotation_mae_deg": 2.660739168592476,
+          "active_finger_mae_rad": 0.049796950072050095,
+          "hold_fingers_baseline_rad": 0.08983217924833298
+        }
+      }
+    }
+  }
+}

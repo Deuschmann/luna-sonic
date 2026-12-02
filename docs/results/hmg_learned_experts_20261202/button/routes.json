@@ -1,0 +1,51 @@
+[
+  {
+    "time_s": 0.0,
+    "route": {
+      "expert": "move",
+      "seconds": 2.6,
+      "reason": "红按钮可见，右手与面板还有一段距离，先让移动专家靠近。"
+    },
+    "image": "route_00.png",
+    "observation": "route_00.json"
+  },
+  {
+    "time_s": 2.6,
+    "route": {
+      "expert": "action",
+      "seconds": 3.2,
+      "reason": "面板已经在手能接近的位置，先停步，让双手动作专家完成按压。"
+    },
+    "image": "route_01.png",
+    "observation": "route_01.json"
+  },
+  {
+    "time_s": 5.8,
+    "route": {
+      "expert": "both",
+      "seconds": 3.0,
+      "reason": "右手仍在按钮右下方，面板还在正前方，同时调用移动和动作专家尝试小幅对准。"
+    },
+    "image": "route_02.png",
+    "observation": "route_02.json"
+  },
+  {
+    "time_s": 8.8,
+    "route": {
+      "expert": "action",
+      "seconds": 2.8,
+      "reason": "按钮仍可见，底座太贴近面板，不再前进，给动作专家一次短窗口尝试接触。"
+    },
+    "image": "route_03.png",
+    "observation": "route_03.json"
+  },
+  {
+    "time_s": 11.6,
+    "route": {
+      "expert": "stop",
+      "reason": "再次调用动作专家后按钮仍偏在画面右下，手没有进入可见的接触位置；结束本轮以检查动作预测和实际跟踪。"
+    },
+    "image": "route_04.png",
+    "observation": "route_04.json"
+  }
+]
