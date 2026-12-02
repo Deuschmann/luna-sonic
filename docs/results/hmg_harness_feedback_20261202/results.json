@@ -1,0 +1,4697 @@
+{
+  "box_feedback": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 13.92,
+    "first_success_s": 12.04,
+    "success_frames": 95,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "e5e64e14ee906debe9a37964efb0803dfa25b1fe8c335eac8be98422cdf205b0",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            314,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.1921643189885096,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.08376848314242928,
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.18429464766722603,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.07901042097671644
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.17791904730123553
+  },
+  "box_fixed_checkpoint": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 12.78,
+    "first_success_s": 12.04,
+    "success_frames": 38,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "4bb8f7d4076203bbbba8c3b8d1e40da6e70db53d58f7e5c0a73e7685c3c2ac77",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            314,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.1364964651440077,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.09846075882564939,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.1364964651440077,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.09846075882564939,
+            "time_s": 12.18
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.15093022185306637,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.08497966826352013
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.13796919696546261
+  },
+  "box_fixed_final": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 12.78,
+    "first_success_s": 12.04,
+    "success_frames": 38,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            314,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.1364964651440077,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.09846075882564939,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.1364964651440077,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.09846075882564939,
+            "time_s": 12.18,
+            "wrist_lift_m": 0.09355904761261757
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.15093022185306637,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.08497966826352013
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.13796919696546261
+  },
+  "box_gpt": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 24.48,
+    "first_success_s": 12.18,
+    "success_frames": 10,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 4,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.054899765548345955,
+          "remaining_heading_deg": -1.8682955818274014,
+          "base_motion_m": 1.1760492485032454
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                270,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                350,
+                183
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                263,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                365,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      }
+    ],
+    "final_lift_m": -0.00011087848000057576
+  },
+  "box_gpt_checkpoint": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 24.42,
+    "first_success_s": 12.18,
+    "success_frames": 10,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "4bb8f7d4076203bbbba8c3b8d1e40da6e70db53d58f7e5c0a73e7685c3c2ac77",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.054899765548345955,
+          "remaining_heading_deg": -1.8682955818274014,
+          "base_motion_m": 1.1760492485032454
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                270,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                350,
+                183
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                263,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                365,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      }
+    ],
+    "final_lift_m": -0.00011085233211038936
+  },
+  "box_gpt_final": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 20.18,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 3,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.054899765548345955,
+          "remaining_heading_deg": -1.8682955818274014,
+          "base_motion_m": 1.1760492485032454
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                240
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                371,
+                240
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": 0.53,
+          "end_height_m": 0.75,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                280,
+                180
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                360,
+                180
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      }
+    ],
+    "final_lift_m": -0.00011087848000057576
+  },
+  "box_gpt_grounded": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 12.78,
+    "first_success_s": 12.04,
+    "success_frames": 38,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 2,
+    "replayed_prefix": null,
+    "code_sha256": "f8c7e32f7c95a2941876d9e1d7e2fac40ed3d9a056c002d0a6d172516b8ebb4b",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                267,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                370,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.1364964651440077,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.09846075882564939,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.1364964651440077,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.09846075882564939,
+            "time_s": 12.18,
+            "wrist_lift_m": 0.09355904761261757
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.15093022185306637,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.08497966826352013
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.13796919696546261
+  },
+  "box_gpt_replay_final": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 24.42,
+    "first_success_s": 12.18,
+    "success_frames": 10,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.054899765548345955,
+          "remaining_heading_deg": -1.8682955818274014,
+          "base_motion_m": 1.1760492485032454
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                270,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                350,
+                183
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                263,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                365,
+                190
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      }
+    ],
+    "final_lift_m": -0.00011085233211038936
+  },
+  "box_gpt_standoff": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 13.3,
+    "first_success_s": 12.2,
+    "success_frames": 56,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.19810686001144173,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.07755974335739878,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.19810686001144173,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.07755974335739878,
+            "time_s": 12.7,
+            "wrist_lift_m": 0.17239382660152747
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.25888879517675534,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.13580094582415153
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.19696212348365572
+  },
+  "box_gpt_stroke": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 13.4,
+    "first_success_s": 12.18,
+    "success_frames": 10,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.054899765548345955,
+          "remaining_heading_deg": -1.8682955818274014,
+          "base_motion_m": 1.1760492485032454
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      }
+    ],
+    "final_lift_m": -0.00011087848000057576
+  },
+  "box_gpt_tabletop_defaults": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 12.58,
+    "first_success_s": 11.96,
+    "success_frames": 32,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                240
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                371,
+                240
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.14363926371445412,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.17580097553898258,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.14363926371445412,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.17580097553898258,
+            "time_s": 11.98,
+            "wrist_lift_m": 0.06761792232253816
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 1,
+              "right": 1
+            },
+            "visual_lift_m": 0.17580818276518806,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.17787386026036228
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.16271774888759016
+  },
+  "box_gpt_tool_owned": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 20.26,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 4,
+    "replayed_prefix": null,
+    "code_sha256": "cd718d983f1401e1e34949b52d1b240c30fdecc9e23adcd539a87b782c19889c",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            58
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.4,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            58
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                270,
+                244
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                368,
+                244
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                218
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                370,
+                218
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": null,
+          "lift_verified": false
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            294,
+            184
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.25,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            294,
+            184
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.046467637299199,
+          "remaining_heading_deg": -1.013295277600133,
+          "base_motion_m": 0.08072549259561429
+        }
+      }
+    ],
+    "final_lift_m": -0.00011087848000057576
+  },
+  "box_grounded_replay": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 12.78,
+    "first_success_s": 12.04,
+    "success_frames": 38,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "f8c7e32f7c95a2941876d9e1d7e2fac40ed3d9a056c002d0a6d172516b8ebb4b",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            58
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.4,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            58
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                270,
+                244
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                368,
+                244
+              ],
+              "color": "brown",
+              "hand_point": "fingers",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0.0,
+            0.0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.1364964651440077,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.09846075882564939,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.1364964651440077,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.09846075882564939,
+            "time_s": 12.18,
+            "wrist_lift_m": 0.09355904761261757
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.15093022185306637,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.08497966826352013
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.13796919696546261
+  },
+  "box_legacy": {
+    "task": "03_box_lift",
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "duration_s": 50.0,
+    "first_success_s": 12.04,
+    "success_frames": 197,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "e5e64e14ee906debe9a37964efb0803dfa25b1fe8c335eac8be98422cdf205b0",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            314,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                273,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                363,
+                232
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": null,
+              "color": "none",
+              "hand_point": "wrist",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": null,
+              "color": "none",
+              "hand_point": "wrist",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                185,
+                247
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                327,
+                247
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            251,
+            464
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.48,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_limit",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                250,
+                444
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                292,
+                444
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.2
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                250,
+                347
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                286,
+                347
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.25
+          ],
+          "drive_m": 0,
+          "height_m": 0.53,
+          "end_height_m": 0.75,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": null,
+        "feedback": null
+      }
+    ],
+    "final_lift_m": -0.6827143977386338
+  },
+  "box_standoff_video": {
+    "task": "03_box_lift",
+    "error": null,
+    "duration_s": 13.3,
+    "first_success_s": 12.2,
+    "success_frames": 56,
+    "any_success": true,
+    "final_success": true,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            313,
+            57
+          ],
+          "color": "brown",
+          "hand": "both",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04480498764967609,
+          "remaining_heading_deg": -1.0806210045917335,
+          "base_motion_m": 1.1764319967109782
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                286,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                373,
+                235
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 1
+          },
+          "commanded_closed_hands": [
+            "left",
+            "right"
+          ],
+          "visual_lift_m": 0.19810686001144173,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.07755974335739878,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.19810686001144173,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.07755974335739878,
+            "time_s": 12.7,
+            "wrist_lift_m": 0.17239382660152747
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "visual_lift_m": 0.25888879517675534,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.13580094582415153
+          }
+        }
+      }
+    ],
+    "final_lift_m": 0.19696212348365572
+  },
+  "holder_checkpoint": {
+    "task": "08_pick_drill_from_holder",
+    "error": null,
+    "duration_s": 9.66,
+    "first_success_s": 8.6,
+    "success_frames": 18,
+    "any_success": true,
+    "final_success": false,
+    "completion": "lift_verified_and_held",
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "4bb8f7d4076203bbbba8c3b8d1e40da6e70db53d58f7e5c0a73e7685c3c2ac77",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            332,
+            106
+          ],
+          "color": "yellow",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04822689995838419,
+          "remaining_heading_deg": 3.5750906390434642,
+          "base_motion_m": 0.4918056234689675
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                333,
+                285
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 2
+          },
+          "commanded_closed_hands": [
+            "right"
+          ],
+          "visual_lift_m": 0.23868863489350978,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.2003196836391662,
+          "stroke_checkpoint": {
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 2
+            },
+            "visual_lift_m": 0.23868863489350978,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.2003196836391662,
+            "time_s": 9.06
+          },
+          "hold_check": {
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 2
+            },
+            "visual_lift_m": 0.23749859463743173,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.19578163079602093
+          }
+        }
+      }
+    ]
+  },
+  "holder_final": {
+    "task": "08_pick_drill_from_holder",
+    "error": null,
+    "duration_s": 10.88,
+    "first_success_s": 8.6,
+    "success_frames": 19,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "971608709d417eb386f5cb3f9e4b2dd16e771a8ada340d700bafa1ded70aee55",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            332,
+            106
+          ],
+          "color": "yellow",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04822689995838419,
+          "remaining_heading_deg": 3.5750906390434642,
+          "base_motion_m": 0.4918056234689675
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                333,
+                285
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [],
+          "visual_lift_m": 0.22028851566451202,
+          "lift_verified": false,
+          "target_wrist_distance_m": 0.12180315716021435
+        }
+      }
+    ]
+  },
+  "holder_short": {
+    "task": "08_pick_drill_from_holder",
+    "error": null,
+    "duration_s": 10.88,
+    "first_success_s": 8.6,
+    "success_frames": 19,
+    "any_success": true,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            332,
+            106
+          ],
+          "color": "yellow",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.04822689995838419,
+          "remaining_heading_deg": 3.5750906390434642,
+          "base_motion_m": 0.4918056234689675
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                333,
+                285
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": [
+            "right"
+          ],
+          "visual_lift_m": 0.22028851566451202,
+          "lift_verified": false,
+          "target_wrist_distance_m": 0.12180315716021435
+        }
+      }
+    ]
+  },
+  "obstacle_facing": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 3.98,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": -90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.07368142319898524,
+          "remaining_heading_deg": -0.7535023749942636,
+          "base_motion_m": 0.7219949471778262
+        }
+      }
+    ],
+    "final_lift_m": -0.0005211567779400683
+  },
+  "obstacle_feedback": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 36.5,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 0.6547396523549799,
+          "remaining_heading_deg": -2.5862998100724974,
+          "base_motion_m": 0.015038344960411083
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "waypoint",
+          "pixel_xy": [
+            554,
+            244
+          ],
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 1.2402207050766214,
+          "remaining_heading_deg": -4.626974752139813,
+          "base_motion_m": 0.5689887524183375
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.55
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 0.30239684206067263,
+          "remaining_heading_deg": -3.627637351915104,
+          "base_motion_m": 0.2695214118500673
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.6
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 0.2850887965460216,
+          "remaining_heading_deg": -1.860785856791091,
+          "base_motion_m": 0.3458723938835203
+        }
+      }
+    ],
+    "final_lift_m": -0.0005211681715933114
+  },
+  "obstacle_gpt_continuation": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 36.54,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 4,
+    "replayed_prefix": "runs/hmg_harness_feedback_20261202/plans/obstacle_walk_around.json",
+    "code_sha256": "260174a2bee05424537b3f7cee7a6752e425497402009e0bee666407feeb720e",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": -90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.07368142319898524,
+          "remaining_heading_deg": -0.7535023749942636,
+          "base_motion_m": 0.7219949471778262
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0.95
+          ],
+          "face_deg": 90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.05595409824764744,
+          "remaining_heading_deg": 2.399506428096124,
+          "base_motion_m": 0.9370024857996804
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0.8,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 0.20731318280121863,
+          "remaining_heading_deg": -2.444408741825935,
+          "base_motion_m": 0.5957993659490459
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "waypoint",
+          "pixel_xy": [
+            478,
+            287
+          ],
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.025921815835944047,
+          "remaining_heading_deg": 1.9401535509101966,
+          "base_motion_m": 1.4236460621938047
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "waypoint",
+          "pixel_xy": [
+            420,
+            320
+          ],
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.03075904670500047,
+          "remaining_heading_deg": 2.223966731691628,
+          "base_motion_m": 0.9788492362449573
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "waypoint",
+          "pixel_xy": [
+            112,
+            337
+          ],
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "remaining_distance_m": 0.3343542965233537,
+          "remaining_heading_deg": 2.9611216583690907,
+          "base_motion_m": 0.8607601741994367
+        }
+      }
+    ],
+    "final_lift_m": -0.0005211567779400683
+  },
+  "obstacle_gpt_pick": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 23.54,
+    "first_success_s": 22.16,
+    "success_frames": 70,
+    "any_success": true,
+    "final_success": true,
+    "completion": null,
+    "api_calls_completed": 2,
+    "replayed_prefix": "runs/hmg_harness_feedback_20261202/plans/obstacle_pick_prefix.json",
+    "code_sha256": "fd6a11c5e19fa233c7430205ff2550ab41833cd15a166e2c1402443bb7513c13",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": -90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.07368142319898524,
+          "remaining_heading_deg": -0.7535023749942636,
+          "base_motion_m": 0.7219949471778262
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0.95
+          ],
+          "face_deg": 90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.05595409824764744,
+          "remaining_heading_deg": 2.399506428096124,
+          "base_motion_m": 0.9370024857996804
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 65
+        },
+        "execution_goal": null,
+        "execution": "already_in_range",
+        "feedback": {
+          "remaining_distance_m": 0.03398322137206195,
+          "remaining_heading_deg": 12.413958633358254,
+          "base_motion_m": 0.03398322137206195
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            295,
+            78
+          ],
+          "color": "yellow",
+          "hand": "right",
+          "stand_off_m": 0.43,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.06721786882224681,
+          "remaining_heading_deg": 0.19614290021226963,
+          "base_motion_m": 1.0121523097211644
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                352,
+                244
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 3
+          },
+          "commanded_closed_hands": [
+            "right"
+          ],
+          "visual_lift_m": 0.2620185042185552,
+          "lift_verified": true,
+          "target_wrist_distance_m": 0.12766370095745264
+        }
+      },
+      {
+        "expert": "stop",
+        "goal": {
+          "expert": "stop"
+        },
+        "execution_goal": null,
+        "execution": null,
+        "feedback": null
+      }
+    ],
+    "final_lift_m": 0.2700488104203691
+  },
+  "obstacle_legacy": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "duration_s": 50.0,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_limit",
+        "feedback": null
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "waypoint",
+          "pixel_xy": [
+            554,
+            244
+          ],
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_limit",
+        "feedback": null
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.55
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "movement_limit",
+        "feedback": null
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.6
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": null,
+        "feedback": null
+      }
+    ],
+    "final_lift_m": -0.0005211567779400683
+  },
+  "obstacle_lookup": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 10.46,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "f32a563f936cef01094132b0644d1219b59211966ed9b50c5bae46e37be76d25",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": -90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.07368142319898524,
+          "remaining_heading_deg": -0.7535023749942636,
+          "base_motion_m": 0.7219949471778262
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0.95
+          ],
+          "face_deg": 90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.05595409824764744,
+          "remaining_heading_deg": 2.399506428096124,
+          "base_motion_m": 0.9370024857996804
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 65
+        },
+        "execution_goal": null,
+        "execution": "already_in_range",
+        "feedback": {
+          "remaining_distance_m": 0.03398322137206195,
+          "remaining_heading_deg": 12.413958633358254,
+          "base_motion_m": 0.03398322137206195
+        }
+      },
+      {
+        "expert": "stop",
+        "goal": {
+          "expert": "stop"
+        },
+        "execution_goal": null,
+        "execution": null,
+        "feedback": null
+      }
+    ],
+    "final_lift_m": -0.0005211567779400683
+  },
+  "obstacle_walk_around": {
+    "task": "09_obstacle_aware_pick_drill",
+    "error": null,
+    "duration_s": 8.96,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "cd718d983f1401e1e34949b52d1b240c30fdecc9e23adcd539a87b782c19889c",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            -0.65
+          ],
+          "face_deg": -90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.07368142319898524,
+          "remaining_heading_deg": -0.7535023749942636,
+          "base_motion_m": 0.7219949471778262
+        }
+      },
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "relative",
+          "pixel_xy": null,
+          "color": "none",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0.95
+          ],
+          "face_deg": 90
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.05595409824764744,
+          "remaining_heading_deg": 2.399506428096124,
+          "base_motion_m": 0.9370024857996804
+        }
+      }
+    ],
+    "final_lift_m": -0.0005211567779400683
+  },
+  "shelf_feedback": {
+    "task": "04_push_shelf_forward",
+    "error": null,
+    "duration_s": 43.52,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.049335039308969035,
+          "remaining_heading_deg": -1.4377048869795763,
+          "base_motion_m": 0.6270737874777897
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                237,
+                408
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                367,
+                408
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.08
+          ],
+          "drive_m": 0.45,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 0.3558690025092626,
+            "remaining_heading_deg": 1.2342585512399833,
+            "base_motion_m": 0.12250322127894771,
+            "forward_base_progress_m": 0.10096032475197916,
+            "forward_base_remaining_m": 0.34903967524802076
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": []
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                283,
+                215
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                382,
+                220
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.05
+          ],
+          "drive_m": 0.5,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 0.3471992660694262,
+            "remaining_heading_deg": -3.2156511364112648,
+            "base_motion_m": 0.1569519692236771,
+            "forward_base_progress_m": 0.1540865902840419,
+            "forward_base_remaining_m": 0.3459134097159581
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ],
+    "shelf_displacement_m": [
+      0.2007398705131498,
+      -0.00555908560685435,
+      -0.0001401167515288521
+    ],
+    "shelf_goal_error_m": 2.2882329001188477
+  },
+  "shelf_full": {
+    "task": "04_push_shelf_forward",
+    "error": null,
+    "duration_s": 23.94,
+    "first_success_s": 22.12,
+    "success_frames": 92,
+    "any_success": true,
+    "final_success": true,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "f32a563f936cef01094132b0644d1219b59211966ed9b50c5bae46e37be76d25",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.049335039308969035,
+          "remaining_heading_deg": -1.4377048869795763,
+          "base_motion_m": 0.6270737874777897
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                104,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                474,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0.06,
+            0,
+            0
+          ],
+          "drive_m": 2.4,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 0.03758698443656713,
+            "remaining_heading_deg": 1.7640772635521127,
+            "base_motion_m": 2.387769985238483,
+            "forward_base_progress_m": 2.387506816876406,
+            "forward_base_remaining_m": 0.012493183123593668
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ],
+    "shelf_displacement_m": [
+      2.4644896127458216,
+      -0.003446208547363737,
+      -0.00014019946383801078
+    ],
+    "shelf_goal_error_m": 0.027832808072714328
+  },
+  "shelf_legacy": {
+    "task": "04_push_shelf_forward",
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "duration_s": 50.0,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "efc74042892c9884920d97c656108f2584a2060da886cb508401116a0804df3f",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                237,
+                408
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                367,
+                408
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.08
+          ],
+          "drive_m": 0.45,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": null
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                283,
+                215
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                382,
+                220
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.05
+          ],
+          "drive_m": 0.5,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": null,
+        "feedback": null
+      }
+    ],
+    "shelf_displacement_m": [
+      0.3313383435417807,
+      -0.012328738584405814,
+      -0.0001401210301158047
+    ],
+    "shelf_goal_error_m": 2.1576116358593453
+  },
+  "shelf_mid": {
+    "task": "04_push_shelf_forward",
+    "error": null,
+    "duration_s": 28.18,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "cd718d983f1401e1e34949b52d1b240c30fdecc9e23adcd539a87b782c19889c",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.049335039308969035,
+          "remaining_heading_deg": -1.4377048869795763,
+          "base_motion_m": 0.6270737874777897
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                104,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                474,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0.06,
+            0,
+            0
+          ],
+          "drive_m": 1.15,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "movement_limit",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 0.7671086716101733,
+            "remaining_heading_deg": 2.819332976603796,
+            "base_motion_m": 0.4125237274143491,
+            "forward_base_progress_m": 0.39313917896534917,
+            "forward_base_remaining_m": 0.7568608210346505
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ],
+    "shelf_displacement_m": [
+      0.41727736730468856,
+      -0.005191445871169792,
+      -0.00014011969269892195
+    ],
+    "shelf_goal_error_m": 2.071700271411953
+  },
+  "shelf_upper": {
+    "task": "04_push_shelf_forward",
+    "error": null,
+    "duration_s": 19.12,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "cd718d983f1401e1e34949b52d1b240c30fdecc9e23adcd539a87b782c19889c",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.049335039308969035,
+          "remaining_heading_deg": -1.4377048869795763,
+          "base_motion_m": 0.6270737874777897
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                63,
+                165
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                505,
+                165
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0.06,
+            0,
+            0
+          ],
+          "drive_m": 1.15,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "movement_stalled",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 1.0995309347083844,
+            "remaining_heading_deg": -0.4839555062483438,
+            "base_motion_m": 0.061661413283875324,
+            "forward_base_progress_m": 0.05101471891629175,
+            "forward_base_remaining_m": 1.098985281083708
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 1
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ],
+    "shelf_displacement_m": [
+      0.21623829301531883,
+      -0.0038213000138739087,
+      -0.00013938077703896197
+    ],
+    "shelf_goal_error_m": 2.2727438729610117
+  },
+  "shelf_walk_push": {
+    "task": "04_push_shelf_forward",
+    "error": null,
+    "duration_s": 17.72,
+    "first_success_s": null,
+    "success_frames": 0,
+    "any_success": false,
+    "final_success": false,
+    "completion": null,
+    "api_calls_completed": 0,
+    "replayed_prefix": null,
+    "code_sha256": "260174a2bee05424537b3f7cee7a6752e425497402009e0bee666407feeb720e",
+    "executed_calls": [
+      {
+        "expert": "move",
+        "goal": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            308,
+            278
+          ],
+          "color": "blue",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "remaining_distance_m": 0.049335039308969035,
+          "remaining_heading_deg": -1.4377048869795763,
+          "base_motion_m": 0.6270737874777897
+        }
+      },
+      {
+        "expert": "action",
+        "goal": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                104,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                474,
+                225
+              ],
+              "color": "blue",
+              "hand_point": "palm",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 0
+            }
+          ],
+          "stroke_m": [
+            0.06,
+            0,
+            0
+          ],
+          "drive_m": 1.15,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "execution_goal": null,
+        "execution": "executed",
+        "feedback": {
+          "push_base_motion": {
+            "remaining_distance_m": 0.06150038769461057,
+            "remaining_heading_deg": 1.374701194300458,
+            "base_motion_m": 1.1019918880248656,
+            "forward_base_progress_m": 1.101349488515661,
+            "forward_base_remaining_m": 0.04865051148433879
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 0
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ],
+    "shelf_displacement_m": [
+      1.1931881797152148,
+      -0.011735271360594095,
+      -0.00013955954640020474
+    ],
+    "shelf_goal_error_m": 1.2957669451333609
+  }
+}

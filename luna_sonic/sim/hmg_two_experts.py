@@ -34,6 +34,11 @@ SUITE = {
     '08_pick_drill_from_holder': 'Grasp the black handle of the yellow drill and lift it clear of its holder. The lower yellow battery is a visual landmark just below the grip.',
     '09_obstacle_aware_pick_drill': 'Walk around the blocking shelf, then grasp and lift the drill on the table.',
 }
+LIFT_TASKS = {'01_box_lift_floor', '03_box_lift', '08_pick_drill_from_holder',
+              '09_obstacle_aware_pick_drill'}
+# The table lift is a terminal upward motion. The holder also needs visual
+# evidence of clearance from its support before automatic completion.
+AUTO_HOLD_TASKS = {'03_box_lift'}
 
 # Tool geometry in the wrist frame. The stroke, grip and target are supplied
 # by the caller. Both fixtures use the same Cartesian controller below.
@@ -76,6 +81,21 @@ class EgoSensors(PickSensors):
         heading = rotation(d.qpos[3:7])[:, 0]
         return BodyState(d.qpos[:3].copy(), math.atan2(heading[1], heading[0]),
                          {name: d.site_xpos[h['site']].copy() for name, h in s.hands.items()})
+
+    def fingertip_contacts(self):
+        """Simulate binary tactile feedback without revealing what was touched."""
+        robot = self.robot
+        tip_sides = {body: side for side, hand in robot.hands.items() for body in hand['fingertips'].values()}
+        touched = {side: set() for side in robot.hands}
+        for contact in robot.data.contact[:robot.data.ncon]:
+            if contact.dist > 0.:
+                continue
+            first, second = robot.model.geom_bodyid[[contact.geom1, contact.geom2]]
+            for tip, other in ((first, second), (second, first)):
+                side = tip_sides.get(tip)
+                if side is not None and not robot.model.body(other).name.startswith(('robot0_', 'gripper0_')):
+                    touched[side].add(int(tip))
+        return {side: len(tips) for side, tips in touched.items()}
 
 
 def locate(frame, pixel_xy, color, radius=55):
@@ -189,8 +209,7 @@ class Router(G1APIPlanner):
                       'stroke_m': vector(3), 'drive_m': number, 'height_m': number, 'end_height_m': number,
                       'grip_timing': choice('before_stroke','after_stroke')})
         stop = obj({'expert': choice('stop')})
-        payload = {'task': task, 'proprioception': state}
-        prior = json.dumps(history[-4:], ensure_ascii=False)
+        payload = {'task': task, 'proprioception': state, 'recent_tools': history[-4:]}
         self.last_record = {'input': payload, 'image': CAMERA, 'recent_calls': history[-4:]}
         instructions = (
             'Choose a local expert from the latest robot-head image and its own joint state. '
@@ -201,8 +220,8 @@ class Router(G1APIPlanner):
             'move approach: pixel is the object or contact surface, stop stand_off_m meters short, right/left '
             'selects the stance; both centers it. Usually .40-.45 m, .48 for floor pickup. '
             'move waypoint: choose visible clear FLOOR. move relative: pixel null and relative_xy_m '
-            '[forward,left] in meters; for detours first side-step 0.5-0.8 m toward the open side, '
-            'then look again. face_deg rotates the robot from its current heading, left positive. '
+            '[forward,left] in meters. On a large sideways detour with empty hands, face the open route '
+            'and walk, then look again. face_deg rotates the robot from its current heading, left positive. '
             'Use a new movement call if a placement surface is out of reach. A previously closed hand '
             'keeps its grasp during movement. Avoid walking through shelves or tables. '
             'action is the same controller for one or both hands. For each hand, pick a visible contact '
@@ -214,16 +233,21 @@ class Router(G1APIPlanner):
             'and adjust wrist offset for its orientation. For boxes select two different side edges, '
             'one per hand; target above the bottom of the box, close on its sides and lift together. '
             'Use a low pelvis height around .53 m for a floor reach and rise to .75 while lifting. '
+            'For an object on a table, use the upright posture (both heights -1). '
             'For wheeled shelf pushing use both palms or fingers against two separated reachable solid '
-            'points on the rear frame at hand height, optionally snap to blue metal. Move into reach first. '
+            'points on the rear frame at chest height, optionally snap to blue metal. Move into reach first. '
             'Use open hands, a short forward stroke then drive_m '
-            'forward while keeping the contact pose. Use drive_m=0 for all other actions. '
+            'forward while keeping the contact pose. Set the drive distance for the visible destination '
+            'up to 3 m. Use drive_m=0 for all other actions. '
             'For placing, choose the visible destination, keep the current grip while moving/lowering, '
             'then set closure=0 with grip_timing=after_stroke. A null hand pixel refers to that hand\'s '
             'current wrist, for a small relative adjustment only. Default height_m/end_height_m=-1. '
-            'If the action expert reports out_of_reach, move into reach first or choose a more precise pixel. '
-            'Do not repeat an approach that already reached its goal. Continue a multi-stage task '
-            'until visually complete, then stop. Previous outputs: '+prior
+            'Tool feedback separates motion execution from target progress. No contact and no observed '
+            'lift means a closed hand alone is not a grasp. If a contact goal is outside reach, move '
+            'into reach first or choose a more precise pixel. If movement stalled, choose a different '
+            'waypoint instead of repeating it. If the requested object is already lifted and held, '
+            'preserve that grip. For lift-only tasks, stop when the lift is complete. For transport, '
+            'continue to the destination while preserving contact.'
         )
         response = self.client.responses.create(
             model=self.model, store=False, max_output_tokens=1400, reasoning={'effort':'low'},
@@ -256,7 +280,7 @@ def validate(request, expert):
         raise ValueError('Invalid Cartesian action goal')
 
 
-def validate_suite(goal):
+def validate_suite(goal, max_drive_m=1.6):
     def vector(values, size, limit, low=None):
         return (isinstance(values, list) and len(values) == size and
                 all(type(v) in (int, float) and math.isfinite(v) and
@@ -279,7 +303,7 @@ def validate_suite(goal):
                 or not all(h['side'] in ('left', 'right') and image(h, True) and h['hand_point'] in HAND_POINTS
                            and vector(h['offset_m'], 3, .25) and vector(h['rpy_deg'], 3, 180.)
                            and 0 <= h['closure'] <= 1 for h in hands)
-                or not vector(goal['stroke_m'], 3, .44) or not 0 <= goal['drive_m'] <= 1.6
+                or not vector(goal['stroke_m'], 3, .44) or not 0 <= goal['drive_m'] <= max_drive_m
                 or not all(v == -1 or .4 <= v <= .85 for v in (goal['height_m'], goal['end_height_m']))
                 or goal['grip_timing'] not in ('before_stroke','after_stroke')):
             raise ValueError('Action target outside supported range')
@@ -342,18 +366,31 @@ class MovementExpert:
         return self.travel(point, heading, episode)
 
     def travel(self, goal, heading, episode, pushing=False, tolerance=.065):
+        start = episode.sensors.body()
+        push_direction = axes(heading)[:2, 0] if pushing and episode.feedback_enabled else None
         moved = False
+        recent_distances = []
+        stalled = False
         for _ in range(14):
             body = episode.sensors.body()
             delta = goal[:2]-body.base[:2]
-            dist = float(np.linalg.norm(delta))
+            dist = float(np.linalg.norm(delta) if push_direction is None else delta @ push_direction)
             if dist < tolerance:
                 break
+            if episode.feedback_enabled:
+                recent_distances.append(dist)
+                if len(recent_distances) >= 5 and min(recent_distances[-4:]) > recent_distances[-5]-.025:
+                    stalled = True
+                    break
             loaded = bool(episode.held)
-            speed = min(.24 if loaded else .5, max(.18 if loaded else .24, dist*.95))
-            yaw = math.atan2(delta[1], delta[0])
+            if push_direction is not None:
+                speed = min(.42, max(.28, dist*.95))
+            else:
+                speed = min(.24 if loaded else .5, max(.18 if loaded else .24, dist*.95))
+            yaw = math.atan2(delta[1], delta[0]) if push_direction is None else heading
             duration = min(1.2, max(.32, .75*dist/speed))
-            episode.run(replace(TaskDecision.idle(), mode='slow_walk' if loaded else 'walk', speed=speed, movement_yaw=yaw,
+            gait = 'slow_walk' if loaded and push_direction is None else 'walk'
+            episode.run(replace(TaskDecision.idle(), mode=gait, speed=speed, movement_yaw=yaw,
                                 facing_yaw=heading, seconds=duration),
                         'move', 'push' if pushing else 'carry' if loaded else 'navigate',
                         follow=loaded)
@@ -363,6 +400,23 @@ class MovementExpert:
         if moved or heading_error > .16:
             episode.run(replace(TaskDecision.idle(), facing_yaw=heading, seconds=.8 if moved else 1.5),
                         'move', 'settle', follow=bool(episode.held))
+        settled = episode.sensors.body()
+        delta = goal[:2]-settled.base[:2]
+        self.feedback = {
+            'remaining_distance_m': float(np.linalg.norm(delta)),
+            'remaining_heading_deg': math.degrees(math.remainder(heading-settled.heading, 2*math.pi)),
+            'base_motion_m': float(np.linalg.norm(settled.base[:2]-start.base[:2])),
+        }
+        if episode.feedback_enabled:
+            error = self.feedback['remaining_distance_m']
+            if push_direction is not None:
+                self.feedback['forward_base_progress_m'] = float((settled.base[:2]-start.base[:2]) @ push_direction)
+                self.feedback['forward_base_remaining_m'] = max(0., float(delta @ push_direction))
+                error = self.feedback['forward_base_remaining_m']
+            if abs(self.feedback['remaining_heading_deg']) > 14:
+                return 'movement_heading_limit'
+        if stalled and error >= tolerance:
+            return 'movement_stalled'
         return 'movement_limit' if error >= .10 else 'executed' if moved else 'already_in_range'
 
 
@@ -398,7 +452,8 @@ class ActionExpert:
         reach('set_grip', contact, closure, .65)
         reach('stroke', contact+stroke, closure, .9)
 
-    def multi_hand(self, request, targets, episode):
+    def multi_hand(self, request, targets, episode, lift_checkpoint=None):
+        self.feedback = {}
         body = episode.sensors.body()
         heading = body.heading
         basis = axes(heading)
@@ -430,14 +485,15 @@ class ActionExpert:
             if abs(separation[0]) > .19 or abs(separation[2]) > .18:
                 return 'unbalanced_contacts'
 
-        def run_stage(stage, points, grips, height, hold):
+        def run_stage(stage, points, grips, height, hold, checkpoint=None):
             wrists = episode.sensors.body().wrists
             distance = max(float(np.linalg.norm(p-wrists[side])) for side, p in points.items())
             duration = float(np.clip(distance/.22 + hold, .65, 3.8))
             goals = episode.world_hold()
             goals.update({side: (position, contact_goals[side][1], grips[side]) for side, position in points.items()})
             command = replace(PostureDecision.idle(), facing_yaw=heading, seconds=duration, height=height)
-            episode.run(hand_command(command, goals), 'action', stage)
+            check = None if checkpoint is None else lambda: checkpoint(wrists)
+            episode.run(hand_command(command, goals), 'action', stage, checkpoint=check)
 
         sides = list(contact_goals)
         start = {side: initial_grip.get(side, 0.) for side in sides}
@@ -455,23 +511,31 @@ class ActionExpert:
             run_stage('contact', contact, start, request['height_m'], .42)
         if before:
             run_stage('set_grip', contact, final, request['height_m'], .70)
-        run_stage('stroke', end, final if before else start, request['end_height_m'], .85)
+        run_stage('stroke', end, final if before else start, request['end_height_m'], .85,
+                  checkpoint=lift_checkpoint)
         if not before:
             run_stage('release', end, final, request['end_height_m'], .65)
             retreat = {side: end[side]+basis @ [-.15, 0., .05] for side in sides}
             run_stage('retreat', retreat, final, request['end_height_m'], .55)
 
+        status = 'executed'
         if request['drive_m'] > 0:
             episode.save_hold({side: (end[side], contact_goals[side][1], final[side]) for side in sides})
             point = episode.sensors.body().base + basis @ [request['drive_m'], 0., 0.]
-            MovementExpert().travel(point, heading, episode, pushing=True)
+            movement = MovementExpert()
+            drive_status = movement.travel(point, heading, episode, pushing=True)
+            if episode.feedback_enabled:
+                self.feedback['push_base_motion'] = movement.feedback
+                if drive_status not in ('executed', 'already_in_range'):
+                    status = drive_status
+        contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
         for side in sides:
-            if final[side] > .2:
+            if final[side] > .2 and (contacts is None or contacts[side]):
                 measured = episode.sensors.body().wrists[side]
                 episode.save_hold({side: (measured, contact_goals[side][1], final[side])})
             else:
                 episode.held.pop(side, None)
-        return 'executed'
+        return status
 
 
 class Episode:
@@ -487,6 +551,8 @@ class Episode:
         self.traces, self.scores = [], []
         self.on_tick = on_tick
         self.held = {}
+        self.feedback_enabled = False
+        self.last_command = None
 
     def save_hold(self, hands):
         body = self.sensors.body()
@@ -503,7 +569,7 @@ class Episode:
                        (yaw*Rotation.from_quat(orientation, scalar_first=True)).as_quat(scalar_first=True), closure)
                 for side, (position, orientation, closure) in self.held.items()}
 
-    def run(self, command, expert, stage, follow=False):
+    def run(self, command, expert, stage, follow=False, checkpoint=None):
         from humanoidmimicgen.dataset_playback import get_task_success
 
         trace = {'expert': expert, 'stage': stage, 'start_s': self.robot.tick/50,
@@ -511,11 +577,12 @@ class Episode:
                  'speed_m_s': command.speed, 'left_wrist_target': command.left_grasp_position,
                  'right_wrist_target': command.right_grasp_position}
         self.traces.append(trace)
-        for _ in range(round(command.seconds*50)):
+        for tick in range(round(command.seconds*50)):
             if self.robot.tick >= self.max_ticks:
                 raise TimeoutError('Simulation step budget reached')
             execution = hand_command(command, self.world_hold()) if follow else command
             self.robot.advance(execution)
+            self.last_command = execution
             self.scores.append(get_task_success(self.robot.env))
             if self.on_tick is not None:
                 self.on_tick()
@@ -524,6 +591,9 @@ class Episode:
                 cv2.putText(image, f'{expert} / {stage}', (18, 28), cv2.FONT_HERSHEY_SIMPLEX,
                             .68, (255,255,255), 2)
                 self.video.write(cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+            if checkpoint is not None and (tick + 1) % 4 == 0 and checkpoint():
+                trace['stopped_at_checkpoint'] = True
+                break
         body = self.sensors.body()
         trace.update(end_s=self.robot.tick/50, end_base_m=body.base.tolist(),
                      end_wrist_m={k:v.tolist() for k,v in body.wrists.items()})
@@ -533,17 +603,92 @@ class Episode:
             self.video.release()
         self.robot.close()
 
+    def hold_at_setpoint(self):
+        hands = {side: (hand['goal'], hand['orientation'], hand['closure'])
+                 for side, hand in self.robot.hands.items() if hand['goal'] is not None}
+        self.run(replace(hand_command(self.last_command, hands), seconds=.60), 'harness', 'confirm_hold')
+
+
+def lift_reference(frame, request, targets):
+    hands = request['hands']
+    colors = {hand['color'] for hand in hands}
+    if (len(colors) != 1 or not colors <= COLORS.keys() or request['stroke_m'][2] < .08
+            or request['grip_timing'] != 'before_stroke'
+            or any(hand['closure'] < .5 for hand in hands) or any(target is None for target in targets)):
+        return None
+    color = next(iter(colors))
+    pixel = np.mean([hand['pixel_xy'] for hand in hands], axis=0)*1000/[WIDTH-1, HEIGHT-1]
+    center = locate(frame, pixel, color, radius=110)
+    if center is None:
+        return None
+    return color, center, request['stroke_m'][2], tuple(hand['side'] for hand in hands)
+
+
+def inspect_lift(episode, frame, reference):
+    color, start, rise, sides = reference
+    old_xy = start[:2]
+    expected = start + [0., 0., rise]
+    try:
+        pixel = np.clip(project(frame, expected), 0, 1000)
+    except ValueError:
+        pixel = None
+    center = None if pixel is None else locate(frame, pixel, color, radius=120)
+    contacts = episode.sensors.fingertip_contacts()
+    wrists = episode.sensors.body().wrists
+    wrist_center = np.mean([wrists[side] for side in sides], axis=0)
+    feedback = {'external_tip_contacts': contacts, 'visual_lift_m': None, 'lift_verified': False}
+    if center is not None:
+        rise = float(center[2] - start[2])
+        feedback.update(visual_lift_m=rise, target_wrist_distance_m=float(np.linalg.norm(center-wrist_center)))
+        feedback['lift_verified'] = bool(rise >= .08 and np.linalg.norm(center[:2]-old_xy) <= .24
+                                         and feedback['target_wrist_distance_m'] <= .32
+                                         and all(contacts[side] for side in sides))
+    return feedback
+
+
+def tabletop_setpoints(request, frame):
+    """Ground a tabletop box grasp from its visible silhouette and depth."""
+    if request['expert'] == 'move' and request['navigation'] == 'approach' and request['hand'] == 'both':
+        return dict(request, stand_off_m=.43)
+    if request['expert'] != 'action':
+        return request
+    request = dict(request, height_m=-1, end_height_m=-1)
+    hands = request['hands']
+    if (len(hands) != 2 or request['stroke_m'][2] < .08 or
+            any(hand['pixel_xy'] is None or hand['closure'] < .5 for hand in hands)):
+        return request
+    center = np.mean([hand['pixel_xy'] for hand in hands], axis=0)
+    hsv = cv2.cvtColor(frame.rgb, cv2.COLOR_RGB2HSV)
+    mask = cv2.inRange(hsv, *COLORS['brown'][0])
+    count, _, stats, centers = cv2.connectedComponentsWithStats(mask)
+    candidates = [i for i in range(1, count) if min(stats[i, 2:4]) >= 24
+                  and np.linalg.norm(centers[i]-center) < 100]
+    if not candidates:
+        return request
+    box = min(candidates, key=lambda i: np.linalg.norm(centers[i]-center))
+    _, top, width, height, _ = stats[box]
+    y = round(top + .75 * (height - 1))
+    grounded = []
+    for hand in hands:
+        side = -1 if hand['side'] == 'left' else 1
+        x = round(centers[box, 0] + side * .42 * (width - 1))
+        grounded.append(dict(hand, pixel_xy=[x, y], color='brown', hand_point='grasp_center'))
+    return dict(request, hands=grounded, stroke_m=[0., 0., .20])
+
 
 def main():
     root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--task', choices=tuple(TRIALS)+tuple(SUITE), required=True)
     parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--local-plan', type=Path, help='Use recorded image-space requests instead of the GPT API')
+    replay = parser.add_mutually_exclusive_group()
+    replay.add_argument('--local-plan', type=Path, help='Use recorded image-space requests instead of the GPT API')
+    replay.add_argument('--prefix-plan', type=Path, help='Replay initial requests, then continue with the GPT API')
     parser.add_argument('--no-video', action='store_true')
     parser.add_argument('--max-decisions', type=int)
     parser.add_argument('--max-seconds', type=float, default=50.)
     parser.add_argument('--api-retries', type=int, choices=(0, 1, 2), default=1)
+    parser.add_argument('--legacy-feedback', action='store_true', help='Replay the prior tool dispatch without feedback checks')
     args = parser.parse_args()
     extended = args.task in SUITE
     decision_budget = args.max_decisions if args.max_decisions is not None else (7 if extended else 3)
@@ -557,35 +702,40 @@ def main():
     source = root.parent/f'humanoidmimicgen/external/source_demo/datasets/{args.task}/demo.hdf5'
     episode = Episode(HMGTaskSonic(args.task, root.parent/'SONIC', source), args.output, not args.no_video,
                       frame_stride=10 if extended else 5, max_seconds=args.max_seconds)
+    episode.feedback_enabled = extended and not args.legacy_feedback
     router = None
     requests = []
     api_progress = {'api_calls_started': 0, 'api_calls_completed': 0, 'network_errors': []}
     redactions = ()
     moves = 0
     error = None
+    completion = None
     try:
-        local = json.loads(args.local_plan.read_text()) if args.local_plan else None
+        plan_path = args.local_plan or args.prefix_plan
+        local = json.loads(plan_path.read_text()) if plan_path else []
         if isinstance(local, dict):
             local = [dict(local[name], expert=name) for name in ('move', 'action')]
-        if local is not None and (not isinstance(local, list) or not 1 <= len(local) <= decision_budget):
+        if plan_path and (not isinstance(local, list) or not 1 <= len(local) <= decision_budget):
             raise ValueError('Local plan exceeds the episode decision budget')
-        if local is None:
+        if not args.local_plan:
             settings = APISettings.load(root/'.env')
             redactions = (settings.api_key,)
             router = Router(settings)
         heading = episode.sensors.body().heading
         target = None
-        for index in range(decision_budget if local is None else len(local)):
+        for index in range(len(local) if args.local_plan else decision_budget):
             frame = episode.sensors.capture()
             capture_path = args.output/f'input_{index:02}.png'
             capture_path.write_bytes(png_bytes(frame.rgb))
-            if local is not None:
+            recorded = index < len(local)
+            if recorded:
                 request = local[index]
             else:
                 state = episode.sensors.proprioception()
                 if extended:
                     select = lambda: router.select_suite(SUITE[args.task], frame.rgb, state,
-                                                          [dict(r['goal'], execution=r.get('execution')) for r in requests])
+                                                          [dict(r.get('execution_goal', r['goal']), execution=r.get('execution'),
+                                                                feedback=r.get('feedback')) for r in requests])
                 else:
                     select = lambda: router.select(TRIALS[args.task], frame.rgb, state, moves)
                 request = request_with_retry(
@@ -597,28 +747,37 @@ def main():
             if expert not in ('move', 'action', 'stop') or (not extended and expert == 'move' and moves >= 2):
                 raise ValueError('Unavailable local expert call')
             if expert == 'stop':
-                requests.append({'expert': expert, 'goal': request, 'api': None if local else router.last_record,
+                requests.append({'expert': expert, 'goal': request, 'api': None if recorded else router.last_record,
                                  'image_file': capture_path.name})
                 break
             if extended:
-                record = {'expert': expert, 'goal': request, 'api': None if local else router.last_record,
+                record = {'expert': expert, 'goal': request, 'api': None if recorded else router.last_record,
                           'image_file': capture_path.name}
                 requests.append(record)
                 print(json.dumps(request), flush=True)
                 try:
-                    validate_suite(request)
+                    max_drive = 3. if episode.feedback_enabled and args.task == '04_push_shelf_forward' else 1.6
+                    validate_suite(request, max_drive_m=max_drive)
                 except ValueError as exc:
                     record['execution'] = 'invalid_goal'
                     record['message'] = str(exc)
                     write_json(args.output/'expert_progress.json', requests)
                     continue
+                if episode.feedback_enabled and args.task == '03_box_lift':
+                    effective = tabletop_setpoints(request, frame)
+                    if effective != request:
+                        record['execution_goal'] = effective
+                        request = effective
                 if expert == 'move':
                     target = None if request['navigation'] == 'relative' else locate_pixels(frame, request['pixel_xy'], request['color'])
                     if target is None and request['navigation'] != 'relative':
                         record['execution'] = 'target_not_visible'
                     else:
                         record['visual_target_m'] = target.tolist() if target is not None else None
-                        record['execution'] = MovementExpert().goal(request, target, episode)
+                        movement = MovementExpert()
+                        record['execution'] = movement.goal(request, target, episode)
+                        if episode.feedback_enabled:
+                            record['feedback'] = movement.feedback
                 else:
                     targets = [None if h['pixel_xy'] is None else locate_pixels(frame, h['pixel_xy'], h['color'])
                                for h in request['hands']]
@@ -626,14 +785,52 @@ def main():
                     if any(h['pixel_xy'] is not None and t is None for h,t in zip(request['hands'], targets)):
                         record['execution'] = 'target_not_visible'
                     else:
-                        record['execution'] = ActionExpert().multi_hand(request, targets, episode)
+                        reference = (lift_reference(frame, request, targets)
+                                     if episode.feedback_enabled and args.task in LIFT_TASKS else None)
+                        during_lift = None
+
+                        def check_stroke(start_wrists):
+                            nonlocal during_lift
+                            sides = reference[-1]
+                            wrists = episode.sensors.body().wrists
+                            wrist_rise = min(float(wrists[side][2] - start_wrists[side][2]) for side in sides)
+                            contacts = episode.sensors.fingertip_contacts()
+                            if wrist_rise < .065 or not all(contacts[side] for side in sides):
+                                return False
+                            observed = inspect_lift(episode, episode.sensors.capture(), reference)
+                            if observed['lift_verified'] and observed['visual_lift_m'] >= .105:
+                                during_lift = dict(observed, time_s=episode.robot.tick/50, wrist_lift_m=wrist_rise)
+                            return during_lift is not None
+
+                        action = ActionExpert()
+                        auto_hold = reference is not None and args.task in AUTO_HOLD_TASKS and not request['drive_m']
+                        monitor = check_stroke if auto_hold else None
+                        record['execution'] = action.multi_hand(request, targets, episode, lift_checkpoint=monitor)
+                        if episode.feedback_enabled:
+                            record['feedback'] = {
+                                **action.feedback, 'external_tip_contacts': episode.sensors.fingertip_contacts(),
+                                'commanded_closed_hands': list(episode.held),
+                            }
+                        if reference is not None and record['execution'] == 'executed':
+                            observed = inspect_lift(episode, episode.sensors.capture(), reference)
+                            record['feedback'].update(observed)
+                            if during_lift is not None:
+                                record['feedback']['stroke_checkpoint'] = during_lift
+                            if auto_hold and observed['lift_verified'] and episode.robot.tick + 30 <= episode.max_ticks:
+                                episode.hold_at_setpoint()
+                                confirmed = inspect_lift(episode, episode.sensors.capture(), reference)
+                                record['feedback']['hold_check'] = confirmed
+                                if confirmed['lift_verified']:
+                                    completion = 'lift_verified_and_held'
                 write_json(args.output/'expert_progress.json', requests)
+                if completion is not None:
+                    break
                 continue
-            if local and expert == 'action' and request['pixel_xy'] is None:
+            if recorded and expert == 'action' and request['pixel_xy'] is None:
                 request = dict(request, pixel_xy=project(frame, target))
             validate(request, expert)
             target = locate(frame, request['pixel_xy'], request['color'])
-            record = {'expert': expert, 'goal': request, 'api': None if local else router.last_record,
+            record = {'expert': expert, 'goal': request, 'api': None if recorded else router.last_record,
                       'visual_target_m': None if target is None else target.tolist(),
                       'image_file': capture_path.name}
             requests.append(record)
@@ -658,6 +855,8 @@ def main():
                   'decision_budget': decision_budget, 'simulation_limit_s': args.max_seconds,
                   'api_retries_per_decision': args.api_retries,
                   'code_sha256': code_hash,
+                  'feedback_enabled': episode.feedback_enabled, 'completion': completion,
+                  'replayed_prefix': str(args.prefix_plan) if args.prefix_plan else None,
                   'pixel_coordinates': 'raw_640x480' if extended else 'normalized_0_to_1000',
                   'any_success': bool(success), 'final_success': bool(final['official_task_success']),
                   'first_success_s': success[0]/50 if success else None, 'success_frames': len(success),
@@ -665,7 +864,8 @@ def main():
                   'evaluation_only': {k: final[k] for k in ('objects','object_joints','hand_contacts','success_criteria')}}
         (args.output/'result.json').write_text(json.dumps(result, indent=2, ensure_ascii=False))
         print(json.dumps({k:v for k,v in result.items() if k not in ('requests','trace','evaluation_only')}), flush=True)
-    return 0 if not error and result['any_success'] else 2
+    success_key = 'final_success' if episode.feedback_enabled else 'any_success'
+    return 0 if not error and result[success_key] else 2
 
 
 if __name__ == '__main__':
