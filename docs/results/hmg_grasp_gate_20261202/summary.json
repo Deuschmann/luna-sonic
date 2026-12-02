@@ -1,0 +1,808 @@
+{
+  "asia_shanghai_date": "2026-12-02",
+  "scenes_per_task": 1,
+  "identical_historical_command_replays": [
+    {
+      "case": "floor",
+      "task": "01_box_lift_floor",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 20.28,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 2,
+        "grasp_probe": 0,
+        "grasp_return": 0,
+        "grasp_open": 2,
+        "stroke": 0,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_no_contact",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "left": 0,
+                "right": 0
+              }
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 1
+            },
+            "commanded_closed_hands": []
+          }
+        },
+        {
+          "execution": "grasp_no_contact",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "left": 0,
+                "right": 0
+              }
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "button",
+      "task": "02_push_button",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 9.26,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 0,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "executed"
+        }
+      ]
+    },
+    {
+      "case": "table_box",
+      "task": "03_box_lift",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 13.36,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "left": 1,
+                "right": 1
+              },
+              "contact_after_probe": {
+                "left": 2,
+                "right": 1
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.008137881503281319,
+                0.005319229652369563,
+                0.039611776694372325
+              ],
+              "tracked_points": 3,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -0.07743860454382911,
+                0.00140145281624314,
+                0.029883581167015394
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 2,
+              "right": 1
+            },
+            "commanded_closed_hands": [
+              "left",
+              "right"
+            ],
+            "visual_lift_m": 0.14598821194125167,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.08303630167900687,
+            "stroke_checkpoint": {
+              "external_tip_contacts": {
+                "left": 2,
+                "right": 1
+              },
+              "visual_lift_m": 0.14598821194125167,
+              "lift_verified": true,
+              "target_wrist_distance_m": 0.08303630167900687,
+              "time_s": 12.76,
+              "wrist_lift_m": 0.07019093995578096
+            },
+            "hold_check": {
+              "external_tip_contacts": {
+                "left": 2,
+                "right": 1
+              },
+              "visual_lift_m": null,
+              "lift_verified": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "push_shelf",
+      "task": "04_push_shelf_forward",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 23.94,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 0,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 13,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "executed",
+          "feedback": {
+            "push_base_motion": {
+              "remaining_distance_m": 0.03758698443656713,
+              "remaining_heading_deg": 1.7640772635521127,
+              "base_motion_m": 2.387769985238483,
+              "forward_base_progress_m": 2.387506816876406,
+              "forward_base_remaining_m": 0.012493183123593668
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "drill",
+      "task": "05_drill_lift",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 13.96,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 1
+              },
+              "contact_after_probe": {
+                "right": 3
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.0006846875468493607,
+                -0.002358258294657037,
+                0.042555999554715895
+              ],
+              "tracked_points": 11,
+              "following_points": 3,
+              "object_motion_m": [
+                -0.011981214653840278,
+                0.007837998186708092,
+                0.06451185221203959
+              ],
+              "visual_evidence": "tracked_points"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "pnp",
+      "task": "06_drill_pnp",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 16.48,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 2,
+        "grasp_probe": 1,
+        "grasp_return": 1,
+        "grasp_open": 2,
+        "stroke": 0,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 1
+              },
+              "contact_after_probe": {
+                "right": 0
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.004785072395159906,
+                -0.011054160882009403,
+                0.03793879606872608
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        },
+        {
+          "execution": "grasp_no_contact",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 0
+              }
+            },
+            "external_tip_contacts": {
+              "left": 1,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "shelf_box",
+      "task": "07_box_table_to_shelf",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 12.38,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 2,
+        "grasp_probe": 1,
+        "grasp_return": 1,
+        "grasp_open": 2,
+        "stroke": 0,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "left": 2,
+                "right": 1
+              },
+              "contact_after_probe": {
+                "left": 3,
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.0011283723832004044,
+                -0.004256383726383026,
+                0.027531525395032452
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "external_tip_contacts": {
+              "left": 1,
+              "right": 1
+            },
+            "commanded_closed_hands": []
+          }
+        },
+        {
+          "execution": "grasp_no_contact",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "left": 1,
+                "right": 0
+              }
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "holder",
+      "task": "08_pick_drill_from_holder",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": false,
+      "any_success": true,
+      "duration_s": 11.04,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_lost",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 2
+              },
+              "contact_after_probe": {
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                -0.039677982786043106,
+                0.002479009259465539,
+                0.004417261042993862
+              ],
+              "wrist_motion_m": [
+                -0.04660953980190499,
+                -0.0032282640221226733,
+                0.000128841508094224
+              ],
+              "tracked_points": 0,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -0.010515285418236153,
+                -0.055150175044135,
+                0.0639636355726182
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "obstacle",
+      "task": "09_obstacle_aware_pick_drill",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 24.14,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 3
+              },
+              "contact_after_probe": {
+                "right": 3
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.00716483014996494,
+                -0.013431966419536034,
+                0.03625760737586792
+              ],
+              "tracked_points": 20,
+              "following_points": 16,
+              "object_motion_m": [
+                -0.021767122468354327,
+                -0.018588967892096936,
+                0.05563491908361928
+              ],
+              "visual_evidence": "tracked_points"
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 3
+            },
+            "commanded_closed_hands": [
+              "right"
+            ],
+            "visual_lift_m": 0.2602807735016148,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.1256775992676392
+          }
+        }
+      ]
+    }
+  ],
+  "live_gpt_after_failed_grasp_prefix": {
+    "case": "floor_live_feedback",
+    "task": "01_box_lift_floor",
+    "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+    "final_success": false,
+    "any_success": false,
+    "duration_s": 23.68,
+    "api_calls_completed": 2,
+    "action_stages": {
+      "set_grip": 3,
+      "grasp_probe": 0,
+      "grasp_return": 0,
+      "grasp_open": 3,
+      "stroke": 0,
+      "push": 0,
+      "carry": 0,
+      "release": 0
+    },
+    "actions": [
+      {
+        "execution": "grasp_no_contact",
+        "feedback": {
+          "grasp_check": {
+            "contact_after_closure": {
+              "left": 0,
+              "right": 0
+            }
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 1
+          },
+          "commanded_closed_hands": []
+        }
+      },
+      {
+        "execution": "grasp_no_contact",
+        "feedback": {
+          "grasp_check": {
+            "contact_after_closure": {
+              "left": 0,
+              "right": 0
+            }
+          },
+          "external_tip_contacts": {
+            "left": 0,
+            "right": 1
+          },
+          "commanded_closed_hands": []
+        }
+      },
+      {
+        "execution": "grasp_no_contact",
+        "feedback": {
+          "grasp_check": {
+            "contact_after_closure": {
+              "left": 0,
+              "right": 0
+            }
+          },
+          "external_tip_contacts": {
+            "left": 2,
+            "right": 2
+          },
+          "commanded_closed_hands": []
+        }
+      }
+    ]
+  },
+  "holder_controlled_trajectory_changes": [
+    {
+      "case": "holder_short_level",
+      "task": "08_pick_drill_from_holder",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 10.68,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 2
+              },
+              "contact_after_probe": {
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                -0.039677982834430886,
+                0.0024790092624887203,
+                0.004417260606654661
+              ],
+              "wrist_motion_m": [
+                -0.04660953980190499,
+                -0.0032282640221226733,
+                0.000128841508094224
+              ],
+              "tracked_points": 0,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -0.010515285418236153,
+                -0.055150175044135,
+                0.0639636355726182
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 1,
+              "right": 2
+            },
+            "commanded_closed_hands": [
+              "right"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "holder_mid_level",
+      "task": "08_pick_drill_from_holder",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 10.86,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 2
+              },
+              "contact_after_probe": {
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                -0.03967798264779228,
+                0.0024790092508278744,
+                0.004417262289677285
+              ],
+              "wrist_motion_m": [
+                -0.04660953980190499,
+                -0.0032282640221226733,
+                0.000128841508094224
+              ],
+              "tracked_points": 0,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -0.010515285418236153,
+                -0.055150175044135,
+                0.0639636355726182
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 2
+            },
+            "commanded_closed_hands": [
+              "right"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case": "holder_down",
+      "task": "08_pick_drill_from_holder",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": false,
+      "any_success": true,
+      "duration_s": 11.44,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 1,
+        "grasp_open": 1,
+        "stroke": 0,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 2
+              },
+              "contact_after_probe": {
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                -0.039694966440104736,
+                0.0024800703677357186,
+                -0.0042613249453706085
+              ],
+              "wrist_motion_m": [
+                -0.04640323254769757,
+                -0.0006980615616184183,
+                -0.0076907871762232904
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "external_tip_contacts": {
+              "left": 0,
+              "right": 0
+            },
+            "commanded_closed_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "holder_short_video",
+      "task": "08_pick_drill_from_holder",
+      "code_sha256": "cc7dcde113542b2d6550c65af4371b483602a79650200f946c80fc21190c7e50",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 10.68,
+      "api_calls_completed": 0,
+      "action_stages": {
+        "set_grip": 1,
+        "grasp_probe": 1,
+        "grasp_return": 0,
+        "grasp_open": 0,
+        "stroke": 1,
+        "push": 0,
+        "carry": 0,
+        "release": 0
+      },
+      "actions": [
+        {
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "contact_after_closure": {
+                "right": 2
+              },
+              "contact_after_probe": {
+                "right": 2
+              },
+              "probe_setpoint_m": [
+                -0.039677982834430886,
+                0.0024790092624887203,
+                0.004417260606654661
+              ],
+              "wrist_motion_m": [
+                -0.04660953980190499,
+                -0.0032282640221226733,
+                0.000128841508094224
+              ],
+              "tracked_points": 0,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -0.010515285418236153,
+                -0.055150175044135,
+                0.0639636355726182
+              ]
+            },
+            "external_tip_contacts": {
+              "left": 1,
+              "right": 2
+            },
+            "commanded_closed_hands": [
+              "right"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

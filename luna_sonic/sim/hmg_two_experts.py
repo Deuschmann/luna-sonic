@@ -167,7 +167,8 @@ class Router(G1APIPlanner):
                   'point, sets closure (0 open, 1 closed), then executes the stroke in meters '
                   '[forward,left,up] relative to the robot. For a button use fingers, closure 0, '
                   'and stroke [0.05,0,0]. For lifting a handled object use grasp_center, closure 1, '
-                   'and stroke [0,0,0.24]. If the previous point could not be localized, '
+                  'and stroke [0,0,0.24]. A grasp failure stops the stroke. Change the grasp point, '
+                  'hand, or approach before retrying. If the previous point could not be localized, '
                    'select a visible point on the target in the current frame. Stop if the target is occluded. ')
         context = ('This is the initial observation, before approaching.' if moves == 0 else
                    'The movement expert already approached the target. Choose action if now in reach.')
@@ -243,8 +244,9 @@ class Router(G1APIPlanner):
             'For placing, choose the visible destination, keep the current grip while moving/lowering, '
             'then set closure=0 with grip_timing=after_stroke. A null hand pixel refers to that hand\'s '
             'current wrist, for a small relative adjustment only. Default height_m/end_height_m=-1. '
-            'Tool feedback separates motion execution from target progress. No contact and no observed '
-            'lift means a closed hand alone is not a grasp. If a contact goal is outside reach, move '
+            'Tool feedback separates motion execution from target progress. After grasp_no_contact or '
+            'grasp_unconfirmed, change grasp pixel, wrist orientation, or stance before trying again. '
+            'After grasp_lost, reacquire the object before transport or release. If a contact goal is outside reach, move '
             'into reach first or choose a more precise pixel. If movement stalled, choose a different '
             'waypoint instead of repeating it. If the requested object is already lifted and held, '
             'preserve that grip. For lift-only tasks, stop when the lift is complete. For transport, '
@@ -421,8 +423,146 @@ class MovementExpert:
         return 'movement_limit' if error >= .10 else 'executed' if moved else 'already_in_range'
 
 
+def depth_points(frame, pixels):
+    u, v = np.rint(pixels).astype(int).T
+    depth = frame.depth[v.clip(0, HEIGHT-1), u.clip(0, WIDTH-1)]
+    k = frame.intrinsics
+    rays = np.column_stack(((u-k[0, 2])/k[0, 0], (v-k[1, 2])/k[1, 1], np.ones(len(u))))
+    return (rays*depth[:, None]) @ frame.camera_pose[:3, :3].T + frame.camera_pose[:3, 3]
+
+
+def grasp_scene_motion(scene, closed, probed, targets, wrist_motion):
+    """Track scene points across closure and probe, using RGB-D and camera odometry."""
+    def gray(frame):
+        return cv2.cvtColor(frame.rgb, cv2.COLOR_RGB2GRAY)
+
+    initial = gray(scene)
+    mask = np.zeros_like(initial)
+    for target in targets:
+        center = np.rint(np.asarray(project(scene, target))*[WIDTH-1, HEIGHT-1]/1000).astype(int)
+        cv2.circle(mask, tuple(center), 95, 255, -1)
+    points = cv2.goodFeaturesToTrack(initial, maxCorners=120, qualityLevel=.004, minDistance=5, mask=mask)
+    if points is None:
+        return {'tracked_points': 0, 'following_points': 0}
+    points = points.reshape(-1, 2)
+    first_xyz = depth_points(scene, points)
+    near = np.min([np.linalg.norm(first_xyz-target, axis=1) for target in targets], axis=0) <= .14
+    points, first_xyz = points[near], first_xyz[near]
+    if len(points) < 3:
+        return {'tracked_points': 0, 'following_points': 0}
+
+    def track(before, after, positions):
+        estimate, good, _ = cv2.calcOpticalFlowPyrLK(before, after, positions, None)
+        back, valid, _ = cv2.calcOpticalFlowPyrLK(after, before, estimate, None)
+        estimate = estimate.reshape(-1, 2)
+        inside = np.all((estimate >= 1) & (estimate <= [WIDTH-2, HEIGHT-2]), axis=1)
+        return estimate, (inside & good.ravel().astype(bool) & valid.ravel().astype(bool)
+                          & (np.linalg.norm(back.reshape(-1, 2)-positions, axis=1) <= 1.2))
+
+    middle = gray(closed)
+    pre_pixels, pre_ok = track(initial, middle, points)
+    post_pixels, post_ok = track(middle, gray(probed), pre_pixels)
+    valid = pre_ok & post_ok
+    pre_xyz = depth_points(closed, pre_pixels[valid])
+    post_xyz = depth_points(probed, post_pixels[valid])
+    same_surface = np.linalg.norm(pre_xyz-first_xyz[valid], axis=1) <= .08
+    displacement = (post_xyz-pre_xyz)[same_surface]
+    wrist_distance = np.linalg.norm(wrist_motion)
+    direction = wrist_motion/max(wrist_distance, 1e-6)
+    along = displacement @ direction
+    across = np.linalg.norm(displacement-along[:, None]*direction, axis=1)
+    follows = (along >= max(.012, wrist_distance*.50)) & (along <= wrist_distance+.025) & (across <= .022)
+    evidence = {'tracked_points': len(displacement), 'following_points': int(follows.sum())}
+    if follows.any():
+        evidence['object_motion_m'] = np.median(displacement[follows], axis=0).tolist()
+    return evidence
+
+
+def grasp_landmark(frame, color, estimate, radius, area_range):
+    try:
+        pixel = np.asarray(project(frame, estimate))*[WIDTH-1, HEIGHT-1]/1000
+    except ValueError:
+        return None
+    hsv = cv2.cvtColor(frame.rgb, cv2.COLOR_RGB2HSV)
+    mask = np.zeros(frame.depth.shape, np.uint8)
+    for lower, upper in COLORS[color]:
+        mask |= cv2.inRange(hsv, lower, upper)
+    count, labels, stats, centers = cv2.connectedComponentsWithStats(mask)
+    candidates = []
+    for i in range(1, count):
+        area = int(stats[i, cv2.CC_STAT_AREA])
+        if not area_range[0] <= area <= area_range[1] or np.linalg.norm(centers[i]-pixel) > 130:
+            continue
+        y, x = np.nonzero(labels == i)
+        depth = frame.depth[y, x]
+        valid = np.isfinite(depth) & (depth > .10) & (depth < 3.)
+        if valid.sum() < 60:
+            continue
+        point = np.median(depth_points(frame, np.column_stack((x[valid], y[valid]))), axis=0)
+        distance = np.linalg.norm(point-estimate)
+        if distance < radius:
+            candidates.append((distance, point, area))
+    return min(candidates, key=lambda match: match[0]) if candidates else None
+
+
+def grasp_landmark_motion(scene, closed, probed, targets, color, wrist_motion):
+    """Match a colored region when the grasp occludes too many image features."""
+    origin = np.mean(targets, axis=0)
+    initial = grasp_landmark(scene, color, origin, .14, (60, float('inf')))
+    if initial is None:
+        return None
+    _, point, area = initial
+    pre = grasp_landmark(closed, color, point, .10, (.20*area, 3*area))
+    if pre is None:
+        return None
+    _, point, area = pre
+    post = grasp_landmark(probed, color, point+wrist_motion, .095, (.35*area, 3*area))
+    if post is None:
+        return None
+    motion = post[1]-point
+    along = motion @ (wrist_motion/np.linalg.norm(wrist_motion))
+    return motion.tolist() if along >= max(.012, .30*np.linalg.norm(wrist_motion)) else None
+
+
 class ActionExpert:
-    def execute(self, request, target, heading, episode, before_contact=None):
+    def __init__(self):
+        self.feedback = {}
+
+    def check_grasp(self, episode, sides, targets, stroke, scene, probe, color):
+        contacts = episode.sensors.fingertip_contacts()
+        check = {'contact_after_closure': {side: contacts[side] for side in sides}}
+        self.feedback['grasp_check'] = check
+        if not all(contacts[side] for side in sides):
+            return 'grasp_no_contact'
+        if not targets:
+            return 'grasp_unconfirmed'
+        closed = episode.sensors.capture()
+        before = episode.sensors.body().wrists
+        distance = np.linalg.norm(stroke)
+        step = stroke * min(1., .04/max(distance, 1e-6)) if distance > 0 else np.array([0., 0., .04])
+        probe({side: before[side]+step for side in sides})
+        contacts = episode.sensors.fingertip_contacts()
+        after = episode.sensors.body().wrists
+        motion = np.mean([after[side]-before[side] for side in sides], axis=0)
+        check.update(contact_after_probe={side: contacts[side] for side in sides},
+                     probe_setpoint_m=step.tolist(), wrist_motion_m=motion.tolist())
+        if np.linalg.norm(motion) < .014 or not all(contacts[side] for side in sides):
+            return 'grasp_unconfirmed'
+        probed = episode.sensors.capture()
+        evidence = grasp_scene_motion(scene, closed, probed, targets, motion)
+        check.update(evidence)
+        if evidence['following_points'] >= max(3, math.ceil(.20*evidence['tracked_points'])):
+            check['visual_evidence'] = 'tracked_points'
+            return 'grasp_verified'
+        if color in COLORS:
+            landmark_motion = grasp_landmark_motion(scene, closed, probed, targets, color, motion)
+            if landmark_motion is not None:
+                check.update(visual_evidence='colored_region', object_motion_m=landmark_motion)
+                return 'grasp_verified'
+        return 'grasp_unconfirmed'
+
+    def execute(self, request, target, heading, episode, before_contact=None, grasp_frame=None):
+        self.feedback = {}
         hand = request['hand']
         basis = axes(heading)
         shape = np.asarray(HAND_POINTS[request['hand_point']]).copy()
@@ -447,13 +587,27 @@ class ActionExpert:
         if before_contact is not None:
             refreshed = before_contact(target)
             if refreshed is None:
-                return
+                return 'target_not_visible'
             contact = refreshed - basis @ shape
         reach('contact', contact, 0., .42)
         reach('set_grip', contact, closure, .65)
+        if grasp_frame is not None and closure >= .5:
+            status = self.check_grasp(episode, [hand], [target], stroke, grasp_frame,
+                                     lambda goals: reach('grasp_probe', goals[hand], closure, .55),
+                                     request['color'])
+            if status != 'grasp_verified':
+                if status == 'grasp_unconfirmed':
+                    reach('grasp_return', contact, closure, .50)
+                reach('grasp_open', contact, 0., .65)
+                return status
         reach('stroke', contact+stroke, closure, .9)
+        if grasp_frame is not None and closure >= .5:
+            if not episode.sensors.fingertip_contacts()[hand]:
+                return 'grasp_lost'
+            return 'grasp_verified'
+        return 'executed'
 
-    def multi_hand(self, request, targets, episode, lift_checkpoint=None):
+    def multi_hand(self, request, targets, episode, lift_checkpoint=None, grasp_frame=None):
         self.feedback = {}
         body = episode.sensors.body()
         heading = body.heading
@@ -499,6 +653,9 @@ class ActionExpert:
         sides = list(contact_goals)
         start = {side: initial_grip.get(side, 0.) for side in sides}
         final = {side: contact_goals[side][2] for side in sides}
+        new_grips = [side for side in sides if final[side] >= .5 and side not in initial_grip]
+        if grasp_frame is not None and not before and any(side not in initial_grip for side in sides):
+            return 'no_verified_grasp'
         contact = {side: contact_goals[side][0] for side in sides}
         end = {side: contact[side]+stroke for side in sides}
         clearance = {side: body.wrists[side].copy() for side in sides}
@@ -512,6 +669,20 @@ class ActionExpert:
             run_stage('contact', contact, start, request['height_m'], .42)
         if before:
             run_stage('set_grip', contact, final, request['height_m'], .70)
+        if grasp_frame is not None and new_grips:
+            grip_targets = [target for side, target in zip(sides, targets) if side in new_grips and target is not None]
+            colors = {hand['color'] for hand in request['hands'] if hand['side'] in new_grips}
+            status = self.check_grasp(
+                episode, new_grips, grip_targets, stroke, grasp_frame,
+                lambda goals: run_stage('grasp_probe', goals, final, request['height_m'], .55),
+                next(iter(colors)) if len(colors) == 1 else None,
+            )
+            if status != 'grasp_verified':
+                recover = {side: contact[side] for side in new_grips}
+                if 'wrist_motion_m' in self.feedback['grasp_check']:
+                    run_stage('grasp_return', recover, final, request['height_m'], .50)
+                run_stage('grasp_open', recover, start, request['height_m'], .70)
+                return status
         run_stage('stroke', end, final if before else start, request['end_height_m'], .85,
                   checkpoint=lift_checkpoint)
         if not before:
@@ -519,7 +690,14 @@ class ActionExpert:
             retreat = {side: end[side]+basis @ [-.15, 0., .05] for side in sides}
             run_stage('retreat', retreat, final, request['end_height_m'], .55)
 
-        status = 'executed'
+        status = 'grasp_verified' if grasp_frame is not None and new_grips else 'executed'
+        contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
+        if grasp_frame is not None:
+            loaded = [side for side in sides if final[side] >= .5]
+            if loaded and not all(contacts[side] for side in loaded):
+                for side in loaded:
+                    episode.held.pop(side, None)
+                return 'grasp_lost'
         if request['drive_m'] > 0:
             episode.save_hold({side: (end[side], contact_goals[side][1], final[side]) for side in sides})
             point = episode.sensors.body().base + basis @ [request['drive_m'], 0., 0.]
@@ -529,9 +707,10 @@ class ActionExpert:
                 self.feedback['push_base_motion'] = movement.feedback
                 if drive_status not in ('executed', 'already_in_range'):
                     status = drive_status
-        contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
+            contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
         for side in sides:
-            if final[side] > .2 and (contacts is None or contacts[side]):
+            closed = final[side] >= .5 if grasp_frame is not None else final[side] > .2
+            if closed and (contacts is None or contacts[side]):
                 measured = episode.sensors.body().wrists[side]
                 episode.save_hold({side: (measured, contact_goals[side][1], final[side])})
             else:
@@ -739,7 +918,8 @@ def main():
                                                                 feedback=r.get('feedback')) for r in requests])
                 else:
                     select = lambda: router.select(TRIALS[args.task], frame.rgb, state, moves,
-                                                   [dict(r['goal'], execution=r.get('execution')) for r in requests])
+                                                   [dict(r['goal'], execution=r.get('execution'),
+                                                         feedback=r.get('feedback')) for r in requests])
                 request = request_with_retry(
                     select, api_progress, max_requests=decision_budget+3, retries=args.api_retries, redactions=redactions,
                     on_progress=lambda: write_json(args.output/'api_progress.json', api_progress),
@@ -807,13 +987,16 @@ def main():
                         action = ActionExpert()
                         auto_hold = reference is not None and args.task in AUTO_HOLD_TASKS and not request['drive_m']
                         monitor = check_stroke if auto_hold else None
-                        record['execution'] = action.multi_hand(request, targets, episode, lift_checkpoint=monitor)
+                        record['execution'] = action.multi_hand(
+                            request, targets, episode, lift_checkpoint=monitor,
+                            grasp_frame=frame if episode.feedback_enabled else None,
+                        )
                         if episode.feedback_enabled:
                             record['feedback'] = {
                                 **action.feedback, 'external_tip_contacts': episode.sensors.fingertip_contacts(),
                                 'commanded_closed_hands': list(episode.held),
                             }
-                        if reference is not None and record['execution'] == 'executed':
+                        if reference is not None and record['execution'] in ('executed', 'grasp_verified'):
                             observed = inspect_lift(episode, episode.sensors.capture(), reference)
                             record['feedback'].update(observed)
                             if during_lift is not None:
@@ -858,9 +1041,13 @@ def main():
                 record['execution'] = MovementExpert().execute(request, target, heading, episode)
                 moves += 1
             else:
-                ActionExpert().execute(request, target, heading, episode)
-                record['execution'] = 'executed'
-                break
+                action = ActionExpert()
+                record['execution'] = action.execute(request, target, heading, episode,
+                                                     grasp_frame=None if args.legacy_feedback else frame)
+                if action.feedback:
+                    record['feedback'] = action.feedback
+                if record['execution'] in ('executed', 'grasp_verified'):
+                    break
             write_json(args.output/'expert_progress.json', requests)
     except Exception as exc:
         error = safe_error_chain(exc, redactions)[0]
