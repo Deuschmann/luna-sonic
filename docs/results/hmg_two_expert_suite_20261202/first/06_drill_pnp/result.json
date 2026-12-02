@@ -1,0 +1,1791 @@
+{
+  "task": "06_drill_pnp",
+  "error": null,
+  "api_calls": 7,
+  "api_calls_started": 7,
+  "api_calls_completed": 7,
+  "network_errors": [],
+  "decision_budget": 7,
+  "simulation_limit_s": 50.0,
+  "code_sha256": "66dd9575aeb0a3a0be1be1b6f4a35f14f1b4df3809aeff1753d72efd05e2f0fe",
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 3.46,
+  "requests": [
+    {
+      "expert": "move",
+      "goal": {
+        "expert": "move",
+        "navigation": "approach",
+        "pixel_xy": [
+          321,
+          119
+        ],
+        "color": "none",
+        "hand": "right",
+        "stand_off_m": 0.42,
+        "relative_xy_m": [
+          0,
+          0
+        ],
+        "face_deg": 0
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [],
+        "output": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            321,
+            119
+          ],
+          "color": "none",
+          "hand": "right",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_00.png",
+      "execution": "target_not_visible"
+    },
+    {
+      "expert": "move",
+      "goal": {
+        "expert": "move",
+        "navigation": "approach",
+        "pixel_xy": [
+          320,
+          116
+        ],
+        "color": "none",
+        "hand": "right",
+        "stand_off_m": 0.42,
+        "relative_xy_m": [
+          0,
+          0
+        ],
+        "face_deg": 0
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              321,
+              119
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          }
+        ],
+        "output": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            320,
+            116
+          ],
+          "color": "none",
+          "hand": "right",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_01.png",
+      "execution": "target_not_visible"
+    },
+    {
+      "expert": "action",
+      "goal": {
+        "expert": "action",
+        "hands": [
+          {
+            "side": "right",
+            "pixel_xy": [
+              320,
+              145
+            ],
+            "color": "yellow",
+            "hand_point": "grasp_center",
+            "offset_m": [
+              0,
+              0,
+              0
+            ],
+            "rpy_deg": [
+              0,
+              0,
+              0
+            ],
+            "closure": 1
+          }
+        ],
+        "stroke_m": [
+          0,
+          0,
+          0.24
+        ],
+        "drive_m": 0,
+        "height_m": -1,
+        "end_height_m": -1,
+        "grip_timing": "before_stroke"
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              321,
+              119
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              116
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          }
+        ],
+        "output": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                320,
+                145
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_02.png",
+      "visual_targets_m": [
+        null
+      ],
+      "execution": "target_not_visible"
+    },
+    {
+      "expert": "move",
+      "goal": {
+        "expert": "move",
+        "navigation": "approach",
+        "pixel_xy": [
+          320,
+          145
+        ],
+        "color": "yellow",
+        "hand": "right",
+        "stand_off_m": 0.42,
+        "relative_xy_m": [
+          0,
+          0
+        ],
+        "face_deg": 0
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              321,
+              119
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              116
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  320,
+                  145
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke",
+            "execution": "target_not_visible"
+          }
+        ],
+        "output": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            320,
+            145
+          ],
+          "color": "yellow",
+          "hand": "right",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_03.png",
+      "execution": "target_not_visible"
+    },
+    {
+      "expert": "move",
+      "goal": {
+        "expert": "move",
+        "navigation": "approach",
+        "pixel_xy": [
+          500,
+          245
+        ],
+        "color": "none",
+        "hand": "right",
+        "stand_off_m": 0.42,
+        "relative_xy_m": [
+          0,
+          0
+        ],
+        "face_deg": 0
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              321,
+              119
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              116
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  320,
+                  145
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke",
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              145
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          }
+        ],
+        "output": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            500,
+            245
+          ],
+          "color": "none",
+          "hand": "right",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_04.png",
+      "visual_target_m": [
+        0.9022938823837837,
+        -0.032831404505312134,
+        0.9308424418785728
+      ],
+      "execution": "executed"
+    },
+    {
+      "expert": "action",
+      "goal": {
+        "expert": "action",
+        "hands": [
+          {
+            "side": "right",
+            "pixel_xy": [
+              360,
+              268
+            ],
+            "color": "yellow",
+            "hand_point": "grasp_center",
+            "offset_m": [
+              0,
+              0,
+              0
+            ],
+            "rpy_deg": [
+              0,
+              0,
+              0
+            ],
+            "closure": 1
+          }
+        ],
+        "stroke_m": [
+          0,
+          0,
+          0.24
+        ],
+        "drive_m": 0,
+        "height_m": -1,
+        "end_height_m": -1,
+        "grip_timing": "before_stroke"
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              0.14278555320014552,
+              0.13619489373508256,
+              0.0965296888303832,
+              0.16615468310905354,
+              -0.27703814317987124,
+              -0.08062126167995023,
+              -0.0917999396033579,
+              -0.03667152124846602,
+              -0.16206311473283738,
+              0.1698407133876351,
+              -0.040498482666338244,
+              0.04308416918027326,
+              0.02972979669304691,
+              0.009505582573563983,
+              0.010775798926173565,
+              0.0602041095028831,
+              0.30072560832812034,
+              -0.538431840881507,
+              1.135433324197632,
+              0.2923649573335751,
+              0.13614219706511485,
+              0.04484109137943936,
+              -0.0012649351577140434,
+              -0.2951593329545671,
+              0.6034627029506296,
+              1.1830582764721924,
+              -0.29084770780331054,
+              0.09415110186715167,
+              -0.09362364273307387
+            ],
+            "body_joint_velocities_rad_s": [
+              0.00873645666859286,
+              -0.08804144470478047,
+              0.09503843285148274,
+              0.03315978823087983,
+              0.010937196636290485,
+              0.07101770138175618,
+              -0.027143760865321147,
+              -0.06040322261763799,
+              0.10671454831105935,
+              -0.0011396342480701441,
+              0.09021439078940342,
+              0.0324279530084301,
+              -0.01180566096511589,
+              6.706909690613945e-05,
+              -0.005257252721802034,
+              -0.05069924511872453,
+              0.0037568205684653053,
+              -0.191690329566969,
+              -0.0027965877584766904,
+              -0.08436500930856741,
+              0.10865841193049115,
+              -0.0013790115142978464,
+              -0.019378186026681787,
+              0.03636297688465431,
+              0.24870393976811592,
+              0.055319568037424875,
+              0.010272645466042655,
+              0.18877334936646842,
+              0.0915290205269608
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.014241527444843154,
+                0.0421495460618528,
+                0.009256351939514778,
+                -0.001955337813164359,
+                -0.0003361272429718588,
+                -0.0019553246357327156,
+                -0.0003359999616670809
+              ],
+              "right": [
+                0.022325006228711666,
+                -0.010125712566084941,
+                -0.002435234162385612,
+                0.002579753411584246,
+                0.0004288129642671903,
+                0.0025739673068174867,
+                0.0004277837670714391
+              ]
+            },
+            "base_orientation_wxyz": [
+              0.9995598985354904,
+              -0.026557937008110932,
+              -0.011939556296067884,
+              0.005668528649129586
+            ],
+            "base_angular_velocity_rad_s": [
+              0.03717945033184834,
+              -0.054761677710663544,
+              -0.09579699397352323
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              116
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  320,
+                  145
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke",
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              145
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              500,
+              245
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "executed"
+          }
+        ],
+        "output": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                360,
+                268
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_05.png",
+      "visual_targets_m": [
+        null
+      ],
+      "execution": "target_not_visible"
+    },
+    {
+      "expert": "action",
+      "goal": {
+        "expert": "action",
+        "hands": [
+          {
+            "side": "right",
+            "pixel_xy": [
+              362,
+              271
+            ],
+            "color": "yellow",
+            "hand_point": "grasp_center",
+            "offset_m": [
+              0,
+              0,
+              0
+            ],
+            "rpy_deg": [
+              0,
+              0,
+              0
+            ],
+            "closure": 1
+          }
+        ],
+        "stroke_m": [
+          0,
+          0,
+          0.24
+        ],
+        "drive_m": 0,
+        "height_m": -1,
+        "end_height_m": -1,
+        "grip_timing": "before_stroke"
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              0.14278555320014552,
+              0.13619489373508256,
+              0.0965296888303832,
+              0.16615468310905354,
+              -0.27703814317987124,
+              -0.08062126167995023,
+              -0.0917999396033579,
+              -0.03667152124846602,
+              -0.16206311473283738,
+              0.1698407133876351,
+              -0.040498482666338244,
+              0.04308416918027326,
+              0.02972979669304691,
+              0.009505582573563983,
+              0.010775798926173565,
+              0.0602041095028831,
+              0.30072560832812034,
+              -0.538431840881507,
+              1.135433324197632,
+              0.2923649573335751,
+              0.13614219706511485,
+              0.04484109137943936,
+              -0.0012649351577140434,
+              -0.2951593329545671,
+              0.6034627029506296,
+              1.1830582764721924,
+              -0.29084770780331054,
+              0.09415110186715167,
+              -0.09362364273307387
+            ],
+            "body_joint_velocities_rad_s": [
+              0.00873645666859286,
+              -0.08804144470478047,
+              0.09503843285148274,
+              0.03315978823087983,
+              0.010937196636290485,
+              0.07101770138175618,
+              -0.027143760865321147,
+              -0.06040322261763799,
+              0.10671454831105935,
+              -0.0011396342480701441,
+              0.09021439078940342,
+              0.0324279530084301,
+              -0.01180566096511589,
+              6.706909690613945e-05,
+              -0.005257252721802034,
+              -0.05069924511872453,
+              0.0037568205684653053,
+              -0.191690329566969,
+              -0.0027965877584766904,
+              -0.08436500930856741,
+              0.10865841193049115,
+              -0.0013790115142978464,
+              -0.019378186026681787,
+              0.03636297688465431,
+              0.24870393976811592,
+              0.055319568037424875,
+              0.010272645466042655,
+              0.18877334936646842,
+              0.0915290205269608
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.014241527444843154,
+                0.0421495460618528,
+                0.009256351939514778,
+                -0.001955337813164359,
+                -0.0003361272429718588,
+                -0.0019553246357327156,
+                -0.0003359999616670809
+              ],
+              "right": [
+                0.022325006228711666,
+                -0.010125712566084941,
+                -0.002435234162385612,
+                0.002579753411584246,
+                0.0004288129642671903,
+                0.0025739673068174867,
+                0.0004277837670714391
+              ]
+            },
+            "base_orientation_wxyz": [
+              0.9995598985354904,
+              -0.026557937008110932,
+              -0.011939556296067884,
+              0.005668528649129586
+            ],
+            "base_angular_velocity_rad_s": [
+              0.03717945033184834,
+              -0.054761677710663544,
+              -0.09579699397352323
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [
+          {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  320,
+                  145
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke",
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              145
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "target_not_visible"
+          },
+          {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              500,
+              245
+            ],
+            "color": "none",
+            "hand": "right",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0,
+            "execution": "executed"
+          },
+          {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  360,
+                  268
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke",
+            "execution": "target_not_visible"
+          }
+        ],
+        "output": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "right",
+              "pixel_xy": [
+                362,
+                271
+              ],
+              "color": "yellow",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_06.png",
+      "visual_targets_m": [
+        null
+      ],
+      "execution": "target_not_visible"
+    }
+  ],
+  "trace": [
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 0.0,
+      "start_base_m": [
+        0.0,
+        0.0,
+        0.793
+      ],
+      "speed_m_s": 0.46196999007908635,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 0.78,
+      "end_base_m": [
+        0.0006717719905989037,
+        0.022656558034326743,
+        0.7813284333815959
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.10620616249236219,
+          0.20249479729606484,
+          0.7720042239110381
+        ],
+        "right": [
+          0.17245427172130579,
+          -0.11151029509638977,
+          0.8279134507953849
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 0.78,
+      "start_base_m": [
+        0.0006717719905989037,
+        0.022656558034326743,
+        0.7813284333815959
+      ],
+      "speed_m_s": 0.4590781579832331,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 1.56,
+      "end_base_m": [
+        0.21146280177041385,
+        -0.0044579556700503585,
+        0.7767899965408538
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.3037339271373067,
+          0.1820311067813908,
+          0.7374358319250072
+        ],
+        "right": [
+          0.3008361260608888,
+          -0.1856521515171915,
+          0.7243301866040206
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 1.56,
+      "start_base_m": [
+        0.21146280177041385,
+        -0.0044579556700503585,
+        0.7767899965408538
+      ],
+      "speed_m_s": 0.26496072505287954,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 2.34,
+      "end_base_m": [
+        0.4089153524598854,
+        0.12590088319965922,
+        0.7797444654221616
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.49266611678376204,
+          0.349080456409798,
+          0.7196269188054608
+        ],
+        "right": [
+          0.47019618303491906,
+          -0.10386272168963073,
+          0.743726378316677
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 2.34,
+      "start_base_m": [
+        0.4089153524598854,
+        0.12590088319965922,
+        0.7797444654221616
+      ],
+      "speed_m_s": 0.24,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 2.66,
+      "end_base_m": [
+        0.4699014413933922,
+        0.08128984616021394,
+        0.7762116118336918
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.48903905541110904,
+          0.33223714770268603,
+          0.7080531912999758
+        ],
+        "right": [
+          0.4980685329395122,
+          -0.16308944027013245,
+          0.7311364518630395
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "settle",
+      "start_s": 2.66,
+      "start_base_m": [
+        0.4699014413933922,
+        0.08128984616021394,
+        0.7762116118336918
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 3.46,
+      "end_base_m": [
+        0.48401342074462633,
+        0.0422028388786672,
+        0.7818236936767193
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.522488015500696,
+          0.25895796928063763,
+          0.7081861546553163
+        ],
+        "right": [
+          0.5548416019181386,
+          -0.17163361659496407,
+          0.7280512607170574
+        ]
+      }
+    }
+  ],
+  "evaluation_only": {
+    "objects": {
+      "table_origin": {
+        "position": [
+          1.2019749064271452,
+          -0.005224472567426117,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          -4.371139000186241e-08,
+          0.0,
+          0.0,
+          -0.999999999999999
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "table_target": {
+        "position": [
+          0.006567304641195308,
+          1.1891371342030126,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          -0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obj": {
+        "position": [
+          0.9549146821721496,
+          -0.028307549824616272,
+          0.7994998432220599
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025274,
+          -2.0975515704612047e-09,
+          3.191804108414712e-08,
+          0.06557535402665979
+        ],
+        "displacement": [
+          1.761744850004021e-08,
+          2.325568161654079e-09,
+          -0.0005211567779401793
+        ]
+      },
+      "bottle": {
+        "position": [
+          0.9549146821721496,
+          -0.028307549824616272,
+          0.7994998432220599
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025274,
+          -2.0975515704612047e-09,
+          3.191804108414712e-08,
+          0.06557535402665979
+        ],
+        "displacement": [
+          1.761744850004021e-08,
+          2.325568161654079e-09,
+          -0.0005211567779401793
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [
+      "gripper0_left_left_hand_thumb_2_link / robot0_left_hip_pitch_link"
+    ],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsStatic",
+          "satisfied": true,
+          "target": "obj",
+          "lin_vel_thresh": 0.002,
+          "ang_vel_thresh": 0.005
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "obj",
+          "threshold": 0.95,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsGripperFar",
+          "satisfied": true,
+          "threshold": 0.1,
+          "obj": "obj"
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "obj",
+          "obj_b": "table_target"
+        }
+      ]
+    }
+  }
+}

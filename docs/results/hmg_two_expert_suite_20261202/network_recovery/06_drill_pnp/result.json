@@ -1,0 +1,201 @@
+{
+  "task": "06_drill_pnp",
+  "error": {
+    "type": "APIConnectionError",
+    "errno": null,
+    "message": "Connection error."
+  },
+  "api_calls": 3,
+  "api_calls_started": 3,
+  "api_calls_completed": 0,
+  "network_errors": [
+    {
+      "request_number": 1,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 2,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 3,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    }
+  ],
+  "decision_budget": 6,
+  "simulation_limit_s": 50.0,
+  "api_retries_per_decision": 2,
+  "code_sha256": "c63e6780d698b30316bd3ef82bae2e49f8763edaf9dee303474aecd5e4a72ade",
+  "pixel_coordinates": "raw_640x480",
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 0.0,
+  "requests": [],
+  "trace": [],
+  "evaluation_only": {
+    "objects": {
+      "table_origin": {
+        "position": [
+          1.2019749064271452,
+          -0.005224472567426117,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          -4.371139000186241e-08,
+          0.0,
+          0.0,
+          -0.999999999999999
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "table_target": {
+        "position": [
+          0.006567304641195308,
+          1.1891371342030126,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          -0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obj": {
+        "position": [
+          0.9549146645547011,
+          -0.028307552150184434,
+          0.8000210000000001
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025276,
+          0.0,
+          0.0,
+          0.06557535402665986
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          0.9549146645547011,
+          -0.028307552150184434,
+          0.8000210000000001
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025276,
+          0.0,
+          0.0,
+          0.06557535402665986
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsStatic",
+          "satisfied": true,
+          "target": "obj",
+          "lin_vel_thresh": 0.002,
+          "ang_vel_thresh": 0.005
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "obj",
+          "threshold": 0.95,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsGripperFar",
+          "satisfied": true,
+          "threshold": 0.1,
+          "obj": "obj"
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "obj",
+          "obj_b": "table_target"
+        }
+      ]
+    }
+  }
+}

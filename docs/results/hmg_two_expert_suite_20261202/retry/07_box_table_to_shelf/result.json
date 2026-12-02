@@ -1,0 +1,661 @@
+{
+  "task": "07_box_table_to_shelf",
+  "error": {
+    "type": "APIConnectionError",
+    "errno": null,
+    "message": "Connection error."
+  },
+  "api_calls": 3,
+  "api_calls_started": 3,
+  "api_calls_completed": 1,
+  "network_errors": [
+    {
+      "request_number": 2,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 3,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    }
+  ],
+  "decision_budget": 7,
+  "simulation_limit_s": 50.0,
+  "code_sha256": "d7d4c2652b141a6a175fd612bdb59ef931ca9368ba5ce4c889c92283f04efb25",
+  "pixel_coordinates": "raw_640x480",
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 5.6,
+  "requests": [
+    {
+      "expert": "action",
+      "goal": {
+        "expert": "action",
+        "hands": [
+          {
+            "side": "left",
+            "pixel_xy": [
+              232,
+              350
+            ],
+            "color": "brown",
+            "hand_point": "grasp_center",
+            "offset_m": [
+              0,
+              0,
+              0
+            ],
+            "rpy_deg": [
+              0,
+              0,
+              0
+            ],
+            "closure": 1
+          },
+          {
+            "side": "right",
+            "pixel_xy": [
+              399,
+              350
+            ],
+            "color": "brown",
+            "hand_point": "grasp_center",
+            "offset_m": [
+              0,
+              0,
+              0
+            ],
+            "rpy_deg": [
+              0,
+              0,
+              0
+            ],
+            "closure": 1
+          }
+        ],
+        "stroke_m": [
+          0,
+          0,
+          0.24
+        ],
+        "drive_m": 0,
+        "height_m": -1,
+        "end_height_m": -1,
+        "grip_timing": "before_stroke"
+      },
+      "api": {
+        "input": {
+          "task": "Lift the box from the table with both hands and place it upright on the shelf.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.15,
+              0.0,
+              -0.35,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              -0.15,
+              0.0,
+              -0.35,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [],
+        "output": {
+          "expert": "action",
+          "hands": [
+            {
+              "side": "left",
+              "pixel_xy": [
+                232,
+                350
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            },
+            {
+              "side": "right",
+              "pixel_xy": [
+                399,
+                350
+              ],
+              "color": "brown",
+              "hand_point": "grasp_center",
+              "offset_m": [
+                0,
+                0,
+                0
+              ],
+              "rpy_deg": [
+                0,
+                0,
+                0
+              ],
+              "closure": 1
+            }
+          ],
+          "stroke_m": [
+            0,
+            0,
+            0.24
+          ],
+          "drive_m": 0,
+          "height_m": -1,
+          "end_height_m": -1,
+          "grip_timing": "before_stroke"
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_00.png",
+      "visual_targets_m": [
+        [
+          1.132265144234934,
+          0.22239654553802435,
+          0.6878803644817963
+        ],
+        [
+          1.1287591074918493,
+          -0.17312049321747083,
+          0.6877906691802502
+        ]
+      ],
+      "execution": "executed"
+    }
+  ],
+  "trace": [
+    {
+      "expert": "action",
+      "stage": "clearance",
+      "start_s": 0.0,
+      "start_base_m": [
+        0.73,
+        0.023144621690760953,
+        0.793
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": [
+        0.906738404975798,
+        0.19623297015986307,
+        0.9368692490917795
+      ],
+      "right_wrist_target": [
+        0.906738404975798,
+        -0.14993372677834116,
+        0.9368692490917795
+      ],
+      "end_s": 0.64,
+      "end_base_m": [
+        0.718708310082092,
+        -0.002421293343572443,
+        0.7874095536215932
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.8875044337272222,
+          0.1904792108573139,
+          0.9227128443883106
+        ],
+        "right": [
+          0.8991750509910574,
+          -0.15607741132685507,
+          0.9421587373358746
+        ]
+      }
+    },
+    {
+      "expert": "action",
+      "stage": "pre_contact",
+      "start_s": 0.64,
+      "start_base_m": [
+        0.718708310082092,
+        -0.002421293343572443,
+        0.7874095536215932
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": [
+        0.930265144234934,
+        0.27739654553802434,
+        0.9048803644817963
+      ],
+      "right_wrist_target": [
+        0.9267591074918492,
+        -0.22812049321747083,
+        0.9047906691802502
+      ],
+      "end_s": 1.54,
+      "end_base_m": [
+        0.7436680802700543,
+        0.007435996653543536,
+        0.7871718911619874
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.9365914821490748,
+          0.27461711185583937,
+          0.886306153580923
+        ],
+        "right": [
+          0.9276406538397955,
+          -0.23363157868175485,
+          0.8928298315019012
+        ]
+      }
+    },
+    {
+      "expert": "action",
+      "stage": "contact",
+      "start_s": 1.54,
+      "start_base_m": [
+        0.7436680802700543,
+        0.007435996653543536,
+        0.7871718911619874
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": [
+        1.030265144234934,
+        0.27739654553802434,
+        0.7648803644817963
+      ],
+      "right_wrist_target": [
+        1.0267591074918492,
+        -0.22812049321747083,
+        0.7647906691802502
+      ],
+      "end_s": 2.7,
+      "end_base_m": [
+        0.6755323537776039,
+        -0.005167412665166296,
+        0.7854833686105349
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.9508983740532453,
+          0.2635069355569705,
+          0.8403354125527127
+        ],
+        "right": [
+          0.9515350781310647,
+          -0.22660190075743014,
+          0.8285964228290348
+        ]
+      }
+    },
+    {
+      "expert": "action",
+      "stage": "set_grip",
+      "start_s": 2.7,
+      "start_base_m": [
+        0.6755323537776039,
+        -0.005167412665166296,
+        0.7854833686105349
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": [
+        1.030265144234934,
+        0.27739654553802434,
+        0.7648803644817963
+      ],
+      "right_wrist_target": [
+        1.0267591074918492,
+        -0.22812049321747083,
+        0.7647906691802502
+      ],
+      "end_s": 3.9,
+      "end_base_m": [
+        0.6811775665347161,
+        0.0036761427250953794,
+        0.7867533200927948
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.9608481017548298,
+          0.26745790850096973,
+          0.8338619145001139
+        ],
+        "right": [
+          0.9751340617296004,
+          -0.2188211197757023,
+          0.8290565969070365
+        ]
+      }
+    },
+    {
+      "expert": "action",
+      "stage": "stroke",
+      "start_s": 3.9,
+      "start_base_m": [
+        0.6811775665347161,
+        0.0036761427250953794,
+        0.7867533200927948
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": [
+        1.030265144234934,
+        0.27739654553802434,
+        1.0048803644817963
+      ],
+      "right_wrist_target": [
+        1.0267591074918492,
+        -0.22812049321747083,
+        1.0047906691802502
+      ],
+      "end_s": 5.6,
+      "end_base_m": [
+        0.727706305871134,
+        -0.006193317459479898,
+        0.7875831860930028
+      ],
+      "end_wrist_m": {
+        "left": [
+          1.03838924816982,
+          0.27337454160691815,
+          0.9880022980467245
+        ],
+        "right": [
+          1.045254387283826,
+          -0.22267039657830773,
+          0.9996310311936604
+        ]
+      }
+    }
+  ],
+  "evaluation_only": {
+    "objects": {
+      "shelf_board_0": {
+        "position": [
+          0.55,
+          -0.83,
+          0.34094159999999996
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_1": {
+        "position": [
+          0.55,
+          -0.83,
+          0.7169416
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_2": {
+        "position": [
+          0.55,
+          -0.83,
+          1.2129416000000004
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_3": {
+        "position": [
+          0.55,
+          -0.83,
+          1.2129416000000004
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_cabinet": {
+        "position": [
+          0.55,
+          -0.83,
+          -5.84e-05
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "table": {
+        "position": [
+          1.22,
+          0.0,
+          0.00108
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "box": {
+        "position": [
+          1.13327387341236,
+          0.014225844024925103,
+          0.8804030234425914
+        ],
+        "quaternion_wxyz": [
+          -0.0020306295359297107,
+          0.05444630700301669,
+          0.06135177006420561,
+          0.9966280331735656
+        ],
+        "displacement": [
+          0.05456987341236008,
+          -0.007408155975074828,
+          0.1954330234425914
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [
+      "box_handle_1 / gripper0_right_right_hand_index_0_link",
+      "box_handle_1 / gripper0_right_right_hand_index_1_link",
+      "box_handle_1 / gripper0_right_right_hand_middle_1_link",
+      "box_handle_1 / gripper0_right_right_hand_thumb_1_link",
+      "box_handle_1 / gripper0_right_right_hand_thumb_2_link",
+      "box_handle_2 / gripper0_left_left_hand_index_1_link",
+      "box_handle_2 / gripper0_left_left_hand_middle_1_link",
+      "box_handle_2 / gripper0_left_left_hand_thumb_1_link",
+      "box_handle_2 / gripper0_left_left_hand_thumb_2_link"
+    ],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsStatic",
+          "satisfied": false,
+          "target": "box",
+          "lin_vel_thresh": 0.002,
+          "ang_vel_thresh": 0.005
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "box",
+          "threshold": 0.95,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "box",
+          "obj_b": "shelf_board_1"
+        }
+      ]
+    }
+  }
+}

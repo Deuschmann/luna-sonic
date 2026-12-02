@@ -1,0 +1,452 @@
+{
+  "task": "06_drill_pnp",
+  "error": {
+    "type": "APIConnectionError",
+    "errno": null,
+    "message": "Connection error."
+  },
+  "api_calls": 3,
+  "api_calls_started": 3,
+  "api_calls_completed": 1,
+  "network_errors": [
+    {
+      "request_number": 2,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 3,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    }
+  ],
+  "decision_budget": 7,
+  "simulation_limit_s": 50.0,
+  "code_sha256": "d7d4c2652b141a6a175fd612bdb59ef931ca9368ba5ce4c889c92283f04efb25",
+  "pixel_coordinates": "raw_640x480",
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 3.12,
+  "requests": [
+    {
+      "expert": "move",
+      "goal": {
+        "expert": "move",
+        "navigation": "approach",
+        "pixel_xy": [
+          319,
+          142
+        ],
+        "color": "yellow",
+        "hand": "both",
+        "stand_off_m": 0.42,
+        "relative_xy_m": [
+          0,
+          0
+        ],
+        "face_deg": 0
+      },
+      "api": {
+        "input": {
+          "task": "Pick up the drill from one table, carry it to the other table, and set it down upright.",
+          "proprioception": {
+            "body_joint_positions_rad": [
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.3,
+              -0.2,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0,
+              0.1,
+              0.0,
+              0.0,
+              -0.1,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "body_joint_velocities_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "finger_joint_positions_rad": {
+              "left": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "right": [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "base_orientation_wxyz": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "base_angular_velocity_rad_s": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "image": "robot0_oak_egoview",
+        "recent_calls": [],
+        "output": {
+          "expert": "move",
+          "navigation": "approach",
+          "pixel_xy": [
+            319,
+            142
+          ],
+          "color": "yellow",
+          "hand": "both",
+          "stand_off_m": 0.42,
+          "relative_xy_m": [
+            0,
+            0
+          ],
+          "face_deg": 0
+        },
+        "model": "gpt-6-luna"
+      },
+      "image_file": "input_00.png",
+      "visual_target_m": [
+        0.8979741221549447,
+        -0.026590378972084723,
+        0.8545194729905976
+      ],
+      "execution": "executed"
+    }
+  ],
+  "trace": [
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 0.0,
+      "start_base_m": [
+        0.0,
+        0.0,
+        0.793
+      ],
+      "speed_m_s": 0.45477752199021587,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 0.78,
+      "end_base_m": [
+        0.011993751348378524,
+        -0.006060934228874301,
+        0.779526700141596
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.17835692597041647,
+          0.16850027426777933,
+          0.8501994880363432
+        ],
+        "right": [
+          0.21541075025536827,
+          -0.15807284897785936,
+          0.8693743793320358
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 0.78,
+      "start_base_m": [
+        0.011993751348378524,
+        -0.006060934228874301,
+        0.779526700141596
+      ],
+      "speed_m_s": 0.4431107599470325,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 1.56,
+      "end_base_m": [
+        0.24344061525605043,
+        0.03824772302699421,
+        0.7747585214801693
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.3796896706024693,
+          0.23352937169612104,
+          0.7946140419257376
+        ],
+        "right": [
+          0.4459749500183351,
+          -0.10273103155548376,
+          0.8187060073648988
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "navigate",
+      "start_s": 1.56,
+      "start_base_m": [
+        0.24344061525605043,
+        0.03824772302699421,
+        0.7747585214801693
+      ],
+      "speed_m_s": 0.24,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 2.32,
+      "end_base_m": [
+        0.42422247872100277,
+        -0.046818711462532414,
+        0.7757481271342236
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.5205020597683175,
+          0.13542812192368356,
+          0.7295889060910938
+        ],
+        "right": [
+          0.508294255636292,
+          -0.22999912104719397,
+          0.7124592382443662
+        ]
+      }
+    },
+    {
+      "expert": "move",
+      "stage": "settle",
+      "start_s": 2.32,
+      "start_base_m": [
+        0.42422247872100277,
+        -0.046818711462532414,
+        0.7757481271342236
+      ],
+      "speed_m_s": 0.0,
+      "left_wrist_target": null,
+      "right_wrist_target": null,
+      "end_s": 3.12,
+      "end_base_m": [
+        0.4585936622299314,
+        0.012581192555865605,
+        0.787285342076551
+      ],
+      "end_wrist_m": {
+        "left": [
+          0.536723972252885,
+          0.20267835059085754,
+          0.7292819052814328
+        ],
+        "right": [
+          0.5401680280484257,
+          -0.17253200514677267,
+          0.7202061299652561
+        ]
+      }
+    }
+  ],
+  "evaluation_only": {
+    "objects": {
+      "table_origin": {
+        "position": [
+          1.2019749064271452,
+          -0.005224472567426117,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          -4.371139000186241e-08,
+          0.0,
+          0.0,
+          -0.999999999999999
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "table_target": {
+        "position": [
+          0.006567304641195308,
+          1.1891371342030126,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          -0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "obj": {
+        "position": [
+          0.9549146821721496,
+          -0.028307549824616272,
+          0.7994998432220599
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025274,
+          -2.0975515700818138e-09,
+          3.19180410849105e-08,
+          0.06557535402665979
+        ],
+        "displacement": [
+          1.761744850004021e-08,
+          2.325568161654079e-09,
+          -0.0005211567779401793
+        ]
+      },
+      "bottle": {
+        "position": [
+          0.9549146821721496,
+          -0.028307549824616272,
+          0.7994998432220599
+        ],
+        "quaternion_wxyz": [
+          0.9978476201025274,
+          -2.0975515700818138e-09,
+          3.19180410849105e-08,
+          0.06557535402665979
+        ],
+        "displacement": [
+          1.761744850004021e-08,
+          2.325568161654079e-09,
+          -0.0005211567779401793
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [
+      "gripper0_left_left_hand_thumb_2_link / robot0_left_hip_roll_link",
+      "gripper0_right_right_hand_thumb_2_link / robot0_right_hip_roll_link"
+    ],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsStatic",
+          "satisfied": true,
+          "target": "obj",
+          "lin_vel_thresh": 0.002,
+          "ang_vel_thresh": 0.005
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "obj",
+          "threshold": 0.95,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsGripperFar",
+          "satisfied": true,
+          "threshold": 0.1,
+          "obj": "obj"
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "obj",
+          "obj_b": "table_target"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "task": "07_box_table_to_shelf",
+  "error": {
+    "type": "APIConnectionError",
+    "errno": null,
+    "message": "Connection error."
+  },
+  "api_calls": 3,
+  "api_calls_started": 3,
+  "api_calls_completed": 0,
+  "network_errors": [
+    {
+      "request_number": 1,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 2,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    },
+    {
+      "request_number": 3,
+      "type": "APIConnectionError",
+      "http_status": null,
+      "causes": [
+        {
+          "type": "APIConnectionError",
+          "errno": null,
+          "message": "Connection error."
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        },
+        {
+          "type": "ConnectError",
+          "errno": null,
+          "message": "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1017)"
+        }
+      ]
+    }
+  ],
+  "decision_budget": 6,
+  "simulation_limit_s": 50.0,
+  "api_retries_per_decision": 2,
+  "code_sha256": "c63e6780d698b30316bd3ef82bae2e49f8763edaf9dee303474aecd5e4a72ade",
+  "pixel_coordinates": "raw_640x480",
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 0.0,
+  "requests": [],
+  "trace": [],
+  "evaluation_only": {
+    "objects": {
+      "shelf_board_0": {
+        "position": [
+          0.55,
+          -0.83,
+          0.34094159999999996
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_1": {
+        "position": [
+          0.55,
+          -0.83,
+          0.7169416
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_2": {
+        "position": [
+          0.55,
+          -0.83,
+          1.2129416000000004
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_board_3": {
+        "position": [
+          0.55,
+          -0.83,
+          1.2129416000000004
+        ],
+        "quaternion_wxyz": [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "shelf_cabinet": {
+        "position": [
+          0.55,
+          -0.83,
+          -5.84e-05
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "table": {
+        "position": [
+          1.22,
+          0.0,
+          0.00108
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "box": {
+        "position": [
+          1.0787039999999999,
+          0.02163399999999993,
+          0.68497
+        ],
+        "quaternion_wxyz": [
+          6.123234262925839e-17,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "object_joints": {},
+    "hand_contacts": [],
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsStatic",
+          "satisfied": true,
+          "target": "box",
+          "lin_vel_thresh": 0.002,
+          "ang_vel_thresh": 0.005
+        },
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "box",
+          "threshold": 0.95,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": false,
+          "obj_a": "box",
+          "obj_b": "shelf_board_1"
+        }
+      ]
+    }
+  }
+}

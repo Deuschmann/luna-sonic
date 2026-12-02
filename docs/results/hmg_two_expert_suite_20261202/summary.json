@@ -1,0 +1,263 @@
+[
+  {
+    "task": "01_box_lift_floor",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 19.68,
+    "api_calls": 5,
+    "error": {
+      "type": "RuntimeError",
+      "errno": null,
+      "message": "Robot fell or simulator state invalid"
+    },
+    "batch": "first",
+    "result": "first/01_box_lift_floor/result.json",
+    "video": "first/01_box_lift_floor/episode.mp4"
+  },
+  {
+    "task": "03_box_lift",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 14.74,
+    "api_calls": 6,
+    "error": {
+      "type": "RuntimeError",
+      "errno": null,
+      "message": "Robot fell or simulator state invalid"
+    },
+    "batch": "first",
+    "result": "first/03_box_lift/result.json",
+    "video": "first/03_box_lift/episode.mp4"
+  },
+  {
+    "task": "04_push_shelf_forward",
+    "any_success": true,
+    "final_success": false,
+    "first_success_s": 15.06,
+    "success_frames": 45,
+    "duration_s": 18.7,
+    "api_calls": 1,
+    "error": {
+      "type": "RuntimeError",
+      "errno": null,
+      "message": "Robot fell or simulator state invalid"
+    },
+    "batch": "first",
+    "result": "first/04_push_shelf_forward/result.json",
+    "video": "first/04_push_shelf_forward/episode.mp4"
+  },
+  {
+    "task": "06_drill_pnp",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 3.46,
+    "api_calls": 7,
+    "error": null,
+    "batch": "first",
+    "result": "first/06_drill_pnp/result.json",
+    "video": "first/06_drill_pnp/episode.mp4"
+  },
+  {
+    "task": "07_box_table_to_shelf",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 11.32,
+    "api_calls": 1,
+    "error": {
+      "type": "RuntimeError",
+      "errno": null,
+      "message": "Robot fell or simulator state invalid"
+    },
+    "batch": "first",
+    "result": "first/07_box_table_to_shelf/result.json",
+    "video": "first/07_box_table_to_shelf/episode.mp4"
+  },
+  {
+    "task": "08_pick_drill_from_holder",
+    "any_success": true,
+    "final_success": false,
+    "first_success_s": 5.88,
+    "success_frames": 13,
+    "duration_s": 13.48,
+    "api_calls": 2,
+    "error": null,
+    "batch": "first",
+    "result": "first/08_pick_drill_from_holder/result.json",
+    "video": "first/08_pick_drill_from_holder/episode.mp4"
+  },
+  {
+    "task": "09_obstacle_aware_pick_drill",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 50.0,
+    "api_calls": 4,
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "batch": "first",
+    "result": "first/09_obstacle_aware_pick_drill/result.json",
+    "video": "first/09_obstacle_aware_pick_drill/episode.mp4"
+  },
+  {
+    "task": "01_box_lift_floor",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 12.58,
+    "api_calls": 3,
+    "error": null,
+    "batch": "retry",
+    "result": "retry/01_box_lift_floor/result.json",
+    "video": "retry/01_box_lift_floor/episode.mp4"
+  },
+  {
+    "task": "03_box_lift",
+    "any_success": true,
+    "final_success": false,
+    "first_success_s": 12.04,
+    "success_frames": 197,
+    "duration_s": 50.0,
+    "api_calls": 7,
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "batch": "retry",
+    "result": "retry/03_box_lift/result.json",
+    "video": "retry/03_box_lift/episode.mp4"
+  },
+  {
+    "task": "04_push_shelf_forward",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 50.0,
+    "api_calls": 3,
+    "error": {
+      "type": "TimeoutError",
+      "errno": null,
+      "message": "Simulation step budget reached"
+    },
+    "batch": "retry",
+    "result": "retry/04_push_shelf_forward/result.json",
+    "video": "retry/04_push_shelf_forward/episode.mp4"
+  },
+  {
+    "task": "06_drill_pnp",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 3.12,
+    "api_calls": 3,
+    "error": {
+      "type": "APIConnectionError",
+      "errno": null,
+      "message": "Connection error."
+    },
+    "batch": "retry",
+    "result": "retry/06_drill_pnp/result.json",
+    "video": "retry/06_drill_pnp/episode.mp4"
+  },
+  {
+    "task": "07_box_table_to_shelf",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 5.6,
+    "api_calls": 3,
+    "error": {
+      "type": "APIConnectionError",
+      "errno": null,
+      "message": "Connection error."
+    },
+    "batch": "retry",
+    "result": "retry/07_box_table_to_shelf/result.json",
+    "video": "retry/07_box_table_to_shelf/episode.mp4"
+  },
+  {
+    "task": "08_pick_drill_from_holder",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 44.96,
+    "api_calls": 7,
+    "error": null,
+    "batch": "retry",
+    "result": "retry/08_pick_drill_from_holder/result.json",
+    "video": "retry/08_pick_drill_from_holder/episode.mp4"
+  },
+  {
+    "task": "06_drill_pnp",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 0.0,
+    "api_calls": 3,
+    "error": {
+      "type": "APIConnectionError",
+      "errno": null,
+      "message": "Connection error."
+    },
+    "batch": "network_recovery",
+    "result": "network_recovery/06_drill_pnp/result.json"
+  },
+  {
+    "task": "07_box_table_to_shelf",
+    "any_success": false,
+    "final_success": false,
+    "first_success_s": null,
+    "success_frames": 0,
+    "duration_s": 0.0,
+    "api_calls": 3,
+    "error": {
+      "type": "APIConnectionError",
+      "errno": null,
+      "message": "Connection error."
+    },
+    "batch": "network_recovery",
+    "result": "network_recovery/07_box_table_to_shelf/result.json"
+  },
+  {
+    "task": "08_pick_drill_from_holder",
+    "any_success": true,
+    "final_success": false,
+    "first_success_s": 8.6,
+    "success_frames": 19,
+    "duration_s": 10.88,
+    "api_calls": 0,
+    "error": null,
+    "batch": "diagnostics",
+    "result": "diagnostics/holder_corrected_pixel.json"
+  },
+  {
+    "task": "03_box_lift",
+    "any_success": true,
+    "final_success": true,
+    "first_success_s": 12.04,
+    "success_frames": 65,
+    "duration_s": 13.32,
+    "api_calls": 0,
+    "error": null,
+    "batch": "diagnostics",
+    "result": "diagnostics/table_box_stop_after_first_lift.json"
+  }
+]
