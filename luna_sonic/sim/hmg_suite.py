@@ -209,6 +209,10 @@ class HMGTaskSonic:
                                                        self.env.base_env)}
 
     def step(self, decision):
+        self.advance(decision)
+        return self.observe()
+
+    def advance(self, decision):
         p, m, d = self.policy, self.model, self.data
         reference = self.planner.reference(self.tick, decision.planner_command(), p.parameters['mujoco_to_isaaclab'])
         root = rotation(d.qpos[3:7])
@@ -243,7 +247,6 @@ class HMGTaskSonic:
         self.tick += 1
         if not np.isfinite(d.qpos).all() or d.qpos[2] < .3:
             raise RuntimeError('Robot fell or simulator state invalid')
-        return self.observe()
 
     def close(self):
         if self.env is not None:

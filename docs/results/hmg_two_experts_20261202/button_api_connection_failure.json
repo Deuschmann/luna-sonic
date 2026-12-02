@@ -1,0 +1,86 @@
+{
+  "task": "02_push_button",
+  "error": {
+    "type": "APIConnectionError",
+    "message": "Connection error."
+  },
+  "api_calls": 1,
+  "any_success": false,
+  "final_success": false,
+  "first_success_s": null,
+  "success_frames": 0,
+  "duration_s": 0.0,
+  "requests": [],
+  "trace": [],
+  "evaluation_only": {
+    "objects": {
+      "control_box": {
+        "position": [
+          1.0516251478500749,
+          0.2398500199875725,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "control_panel": {
+        "position": [
+          0.7516251478500748,
+          -0.14421107727998472,
+          0.8
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "control_panel_button": {
+        "position": [
+          0.6828251478500749,
+          -0.14421108028732835,
+          0.845464
+        ],
+        "quaternion_wxyz": [
+          0.7071067811865474,
+          1.5454310164919605e-08,
+          -0.7071067811865474,
+          1.5454310164919605e-08
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "object_joints": {
+      "control_panel_button_z": 0.0,
+      "control_panel_lever_zrot": 0.0
+    },
+    "hand_contacts": [],
+    "success_criteria": {
+      "predicate": "IsJointQposInRange",
+      "satisfied": false,
+      "obj": "control_panel",
+      "joint_id": 0,
+      "min": -1,
+      "max": -0.01
+    }
+  }
+}
