@@ -16,6 +16,7 @@ from .g1_api_planner import G1APIPlanner
 from .g1_sonic import rotation
 from .hmg_benchmark import file_hash, request_with_retry, safe_error_chain, write_json
 from .hmg_ego_pick import CAMERA, HEIGHT, WIDTH, PickSensors
+from .hmg_episode_video import EpisodeVideo
 from .hmg_sensor_state import SensorOdometry, rgbd_points, sensor_slice
 from .hmg_tasks import TaskDecision
 from .render import png_bytes
@@ -797,10 +798,7 @@ class Episode:
             robot.planner.frames[:, :7] = np.r_[state.base, state.quaternion]
         self.frame_stride = frame_stride
         self.max_ticks = round(max_seconds*50)
-        self.video = cv2.VideoWriter(str(folder/'episode.mp4'), cv2.VideoWriter_fourcc(*'mp4v'),
-                                     50/frame_stride, (2*WIDTH, HEIGHT)) if video else None
-        if self.video is not None and not self.video.isOpened():
-            raise ValueError('Cannot open recording')
+        self.video = EpisodeVideo(robot, folder/'episode.mp4', frame_stride) if video else None
         self.traces, self.scores = [], []
         self.on_tick = on_tick
         self.held = {}
@@ -840,15 +838,10 @@ class Episode:
             self.scores.append(get_task_success(self.robot.env))
             if self.on_tick is not None:
                 self.on_tick()
-            frame = None
             if self.sensors.odometry is not None and self.robot.tick % 10 == 0:
-                frame = self.sensors.capture(carrying=follow)
+                self.sensors.capture(carrying=follow)
             if self.video is not None and self.robot.tick % self.frame_stride == 0:
-                head_rgb = frame.rgb if frame is not None else self.sensors.capture_rgbd()[0]
-                image = np.hstack((self.robot.capture(), head_rgb))
-                cv2.putText(image, f'{expert} / {stage}', (18, 28), cv2.FONT_HERSHEY_SIMPLEX,
-                            .68, (255,255,255), 2)
-                self.video.write(cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
+                self.video.record(self.robot, f'{expert} / {stage}')
             if checkpoint is not None and (tick + 1) % 4 == 0 and checkpoint():
                 trace['stopped_at_checkpoint'] = True
                 break
@@ -857,9 +850,11 @@ class Episode:
                      end_wrist_m={k:v.tolist() for k,v in body.wrists.items()})
 
     def close(self):
-        if self.video is not None:
-            self.video.release()
-        self.robot.close()
+        try:
+            if self.video is not None:
+                self.video.write(self.robot)
+        finally:
+            self.robot.close()
 
     def hold_at_setpoint(self):
         hands = {side: (hand['goal'], hand['orientation'], hand['closure'])
@@ -1135,9 +1130,14 @@ def main():
         if router is not None:
             router.close()
         final = episode.robot.observe()
-        episode.close()
+        video_error = None
+        try:
+            episode.close()
+        except Exception as exc:
+            video_error = safe_error_chain(exc, redactions)[0]
         success = [i for i,b in enumerate(episode.scores, 1) if b]
         result = {'task': args.task, 'error': error, 'api_calls': api_progress['api_calls_started'], **api_progress,
+                  'video_error': video_error,
                   'decision_budget': decision_budget, 'simulation_limit_s': args.max_seconds,
                   'api_retries_per_decision': args.api_retries,
                   'code_sha256': code_hash,

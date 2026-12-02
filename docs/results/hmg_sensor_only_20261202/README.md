@@ -41,3 +41,5 @@
 [结构化汇总](summary.json) · [原始记录和复现计划](raw_results.zip)
 
 [六项失败定位和隔离诊断](failure_diagnosis.md)
+
+[后续九项在线测试与完整视频目录](../hmg_full_online_20261202/README.md)
