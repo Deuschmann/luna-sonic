@@ -78,11 +78,10 @@ class EgoSensors(PickSensors):
                          {name: d.site_xpos[h['site']].copy() for name, h in s.hands.items()})
 
 
-def locate(frame, pixel_xy, color):
+def locate(frame, pixel_xy, color, radius=55):
     """Backproject a visible pixel or a nearby, caller-selected color region."""
     pixel = np.asarray(pixel_xy, dtype=float)*[WIDTH-1, HEIGHT-1]/1000
     u, v = np.rint(pixel).astype(int)
-    radius = 55
     x0, x1 = max(0, u-radius), min(WIDTH, u+radius+1)
     y0, y1 = max(0, v-radius), min(HEIGHT, v+radius+1)
     if color in COLORS:
@@ -342,13 +341,13 @@ class MovementExpert:
             point = target + axes(heading) @ [-request['stand_off_m'], side*.095, 0.]
         return self.travel(point, heading, episode)
 
-    def travel(self, goal, heading, episode, pushing=False):
+    def travel(self, goal, heading, episode, pushing=False, tolerance=.065):
         moved = False
         for _ in range(14):
             body = episode.sensors.body()
             delta = goal[:2]-body.base[:2]
             dist = float(np.linalg.norm(delta))
-            if dist < .065:
+            if dist < tolerance:
                 break
             loaded = bool(episode.held)
             speed = min(.24 if loaded else .5, max(.18 if loaded else .24, dist*.95))
@@ -368,7 +367,7 @@ class MovementExpert:
 
 
 class ActionExpert:
-    def execute(self, request, target, heading, episode):
+    def execute(self, request, target, heading, episode, before_contact=None):
         hand = request['hand']
         basis = axes(heading)
         shape = np.asarray(HAND_POINTS[request['hand_point']]).copy()
@@ -380,19 +379,24 @@ class ActionExpert:
         closure = request['closure']
         clearance = episode.sensors.body().wrists[hand].copy()
         clearance[2] = max(clearance[2], contact[2]+.14)
-        for name, goal, grip, hold in (
-            ('clearance', clearance, 0., .65),
-            ('pre_contact', contact+basis @ [-.12,0.,.14], 0., .45),
-            ('contact', contact, 0., .42),
-            ('set_grip', contact, closure, .65),
-            ('stroke', contact+stroke, closure, .9),
-        ):
+        def reach(name, goal, grip, hold):
             wrist = episode.sensors.body().wrists[hand]
             duration = float(np.clip(np.linalg.norm(goal-wrist)/.22+hold, .45, 3.8))
             command = replace(TaskDecision.idle(), facing_yaw=heading, seconds=duration,
                               **{hand+'_grasp_position': goal.tolist(), hand+'_wrist_quaternion': quat,
                                  hand+'_hand_closure': grip})
             episode.run(command, 'action', name)
+
+        reach('clearance', clearance, 0., .65)
+        reach('pre_contact', contact+basis @ [-.12,0.,.14], 0., .45)
+        if before_contact is not None:
+            refreshed = before_contact(target)
+            if refreshed is None:
+                return
+            contact = refreshed - basis @ shape
+        reach('contact', contact, 0., .42)
+        reach('set_grip', contact, closure, .65)
+        reach('stroke', contact+stroke, closure, .9)
 
     def multi_hand(self, request, targets, episode):
         body = episode.sensors.body()
@@ -471,7 +475,7 @@ class ActionExpert:
 
 
 class Episode:
-    def __init__(self, robot, folder, video, frame_stride=5, max_seconds=50.):
+    def __init__(self, robot, folder, video, frame_stride=5, max_seconds=50., on_tick=None):
         self.robot = robot
         self.sensors = EgoSensors(robot)
         self.frame_stride = frame_stride
@@ -481,6 +485,7 @@ class Episode:
         if self.video is not None and not self.video.isOpened():
             raise ValueError('Cannot open recording')
         self.traces, self.scores = [], []
+        self.on_tick = on_tick
         self.held = {}
 
     def save_hold(self, hands):
@@ -512,6 +517,8 @@ class Episode:
             execution = hand_command(command, self.world_hold()) if follow else command
             self.robot.advance(execution)
             self.scores.append(get_task_success(self.robot.env))
+            if self.on_tick is not None:
+                self.on_tick()
             if self.video is not None and self.robot.tick % self.frame_stride == 0:
                 image = np.hstack((self.robot.capture(), self.sensors.capture().rgb))
                 cv2.putText(image, f'{expert} / {stage}', (18, 28), cv2.FONT_HERSHEY_SIMPLEX,
