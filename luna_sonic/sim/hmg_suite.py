@@ -91,15 +91,15 @@ class TaskPlanner(G1APIPlanner):
 
 
 class HMGTaskSonic:
-    def __init__(self, task, sonic_root, source_demo=None, seed=0):
+    def __init__(self, task, sonic_root, source_demo=None, seed=0, sensor_control=False):
         self.env = None
         try:
-            self._initialize(task, sonic_root, source_demo, seed)
+            self._initialize(task, sonic_root, source_demo, seed, sensor_control)
         except BaseException:
             self.close()
             raise
 
-    def _initialize(self, task, sonic_root, source_demo, seed):
+    def _initialize(self, task, sonic_root, source_demo, seed, sensor_control):
         self.task = task
         config = PlaybackConfig(task_name=TASKS[task][0], save_video=False,
                                 enable_onscreen=False, enable_offscreen=True)
@@ -137,7 +137,13 @@ class HMGTaskSonic:
             raise ValueError('Body actuator mapping differs from SONIC')
         self.qa = m.jnt_qposadr[m.actuator_trnid[self.act, 0]]
         self.va = m.jnt_dofadr[m.actuator_trnid[self.act, 0]]
-        self.planner = NativePlanner(sonic_root, np.r_[d.qpos[:7], d.qpos[self.qa]])
+        neutral = d
+        if sensor_control:
+            neutral = mujoco.MjData(m)
+            neutral.qpos[:7] = [0., 0., 0., 1., 0., 0., 0.]
+            neutral.qpos[self.qa] = d.qpos[self.qa]
+            mujoco.mj_kinematics(m, neutral)
+        self.planner = NativePlanner(sonic_root, np.r_[neutral.qpos[:7], d.qpos[self.qa]])
         self.hands = {}
         for side, sign in [('left', -1), ('right', 1)]:
             ids = np.array([i for i in range(m.nu) if f'{side}_hand_' in m.actuator(i).name])
@@ -155,14 +161,14 @@ class HMGTaskSonic:
         self.vr_bodies = [m.body(n).id for n in ('robot0_left_wrist_yaw_link',
                                                'robot0_right_wrist_yaw_link', 'robot0_torso_link')]
         self.vr_offsets = np.array([[.18, -.025, 0.], [.18, .025, 0.], [0., 0., .35]])
-        positions = np.array([d.xpos[b] + d.xmat[b].reshape(3, 3) @ offset
+        positions = np.array([neutral.xpos[b] + neutral.xmat[b].reshape(3, 3) @ offset
                               for b, offset in zip(self.vr_bodies, self.vr_offsets)])
-        root = rotation(d.qpos[3:7])
-        self.neutral_positions = (positions - d.qpos[:3]) @ root
-        inv = d.qpos[3:7].copy(); inv[1:] *= -1
+        root = rotation(neutral.qpos[3:7])
+        self.neutral_positions = (positions - neutral.qpos[:3]) @ root
+        inv = neutral.qpos[3:7].copy(); inv[1:] *= -1
         self.neutral_quats = np.empty((3, 4))
         for i, b in enumerate(self.vr_bodies):
-            mujoco.mju_mulQuat(self.neutral_quats[i], inv, d.xquat[b])
+            mujoco.mju_mulQuat(self.neutral_quats[i], inv, neutral.xquat[b])
         self.objects = {o.name: m.body(o.root_body).id for o in self.env.base_env.scene.mujoco_objects}
         for name, spec in self.env.base_env.get_object().items():
             if spec['obj_type'] == 'body':
@@ -212,13 +218,15 @@ class HMGTaskSonic:
         self.advance(decision)
         return self.observe()
 
-    def advance(self, decision, finger_targets=None):
+    def advance(self, decision, finger_targets=None, measured_body=None):
         p, m, d = self.policy, self.model, self.data
         reference = self.planner.reference(self.tick, decision.planner_command(), p.parameters['mujoco_to_isaaclab'])
-        root = rotation(d.qpos[3:7])
-        positions = self.neutral_positions @ root.T + d.qpos[:3]
+        base = d.qpos[:3] if measured_body is None else measured_body.base
+        attitude = d.qpos[3:7] if measured_body is None else measured_body.quaternion
+        root = rotation(attitude)
+        positions = self.neutral_positions @ root.T + base
         quats = self.neutral_quats.copy()
-        inv = d.qpos[3:7].copy(); inv[1:] *= -1
+        inv = attitude.copy(); inv[1:] *= -1
         active = False
         for i, (side, h) in enumerate(self.hands.items()):
             goal = getattr(decision, side+'_grasp_position')
@@ -227,16 +235,18 @@ class HMGTaskSonic:
             else:
                 active = True
                 if h['goal'] is None:
-                    h['goal'] = d.site_xpos[h['site']].copy()
-                    h['orientation'] = d.xquat[h['wrist']].copy()
+                    h['goal'] = (d.site_xpos[h['site']] if measured_body is None else measured_body.wrists[side]).copy()
+                    h['orientation'] = (d.xquat[h['wrist']] if measured_body is None else
+                                        measured_body.wrist_quaternions[side]).copy()
                 delta = np.asarray(goal) - h['goal']
                 h['goal'] += delta * min(1., .22*.02/max(np.linalg.norm(delta), 1e-9))
                 h['orientation'] = slerp(h['orientation'], getattr(decision, side+'_wrist_quaternion'), .025)
                 positions[i] = h['goal'] + rotation(h['orientation']) @ self.vr_offsets[i]
                 mujoco.mju_mulQuat(quats[i], inv, h['orientation'])
             h['closure'] += float(np.clip(getattr(decision, side+'_hand_closure') - h['closure'], -.02, .02))
-        teleop = ((positions-d.qpos[:3]) @ root, quats) if active else None
-        targets = p.infer(d.qpos[self.qa], d.qvel[self.va], d.qpos[3:7], d.qvel[3:6],
+        teleop = ((positions-base) @ root, quats) if active else None
+        angular_velocity = d.qvel[3:6] if measured_body is None else measured_body.angular_velocity
+        targets = p.infer(d.qpos[self.qa], d.qvel[self.va], attitude, angular_velocity,
                           0, reference=reference, teleop=teleop)
         self.last_targets = targets.copy()
         for _ in range(10):
@@ -245,7 +255,8 @@ class HMGTaskSonic:
                 d.ctrl[h['act']] = (h['closure']*h['closed'] if finger_targets is None else finger_targets[side])
             mujoco.mj_step(m, d)
         self.tick += 1
-        if not np.isfinite(d.qpos).all() or d.qpos[2] < .3:
+        height = d.qpos[2] if measured_body is None else measured_body.base[2]
+        if not np.isfinite(d.qpos).all() or height < .3:
             raise RuntimeError('Robot fell or simulator state invalid')
 
     def close(self):

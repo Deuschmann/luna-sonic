@@ -71,12 +71,15 @@ class PickSensors:
         self.sim = robot.env.base_env.sim
         self.intrinsics = get_camera_intrinsic_matrix(self.sim, CAMERA, HEIGHT, WIDTH)
 
-    def capture(self):
+    def capture_rgbd(self):
         rgb, depth = self.sim.render(width=WIDTH, height=HEIGHT, camera_name=CAMERA, depth=True)
+        return rgb[::-1].copy(), get_real_depth_map(self.sim, depth[::-1])
+
+    def capture(self):
+        rgb, depth = self.capture_rgbd()
         # Ideal calibrated camera pose in a local odometry frame, supplied by
         # simulation here. A real robot would combine FK and state estimation.
-        return PickFrame(rgb[::-1].copy(), get_real_depth_map(self.sim, depth[::-1]), self.intrinsics,
-                         get_camera_extrinsic_matrix(self.sim, CAMERA))
+        return PickFrame(rgb, depth, self.intrinsics, get_camera_extrinsic_matrix(self.sim, CAMERA))
 
     def proprioception(self):
         s, d = self.robot, self.robot.data

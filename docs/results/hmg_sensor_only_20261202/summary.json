@@ -1,0 +1,3308 @@
+{
+  "date_asia_shanghai": "2026-12-02",
+  "source_scenes_per_task": 1,
+  "metrics": {
+    "historical_plan_successes": 2,
+    "historical_tasks": 9
+  },
+  "live_gpt": [
+    {
+      "case": "button_live",
+      "task": "02_push_button",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 8.82,
+      "first_success_s": 6.78,
+      "api_calls_started": 2,
+      "api_calls_completed": 2,
+      "error": null,
+      "odometry": {
+        "visual_updates": 47,
+        "visual_misses": 0
+      },
+      "code_sha256": "e2c8346cc4d900a6b8d00938fb777f86897e9f76f11bdf542f7500a7e71f6559",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              368,
+              188
+            ],
+            "color": "red",
+            "hand": "right",
+            "stand_off_m": 0.36
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              415,
+              317
+            ],
+            "color": "red",
+            "hand": "right",
+            "hand_point": "fingers",
+            "closure": 0,
+            "stroke_m": [
+              0.05,
+              0,
+              0
+            ]
+          },
+          "execution": "executed",
+          "feedback": {
+            "visual_press_displacement_m": 0.012262991235594267
+          }
+        }
+      ]
+    },
+    {
+      "case": "drill_live",
+      "task": "05_drill_lift",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 0.0,
+      "first_success_s": null,
+      "api_calls_started": 1,
+      "api_calls_completed": 0,
+      "error": {
+        "type": "APIConnectionError",
+        "errno": null,
+        "message": "Connection error."
+      },
+      "odometry": {
+        "visual_updates": 0,
+        "visual_misses": 0
+      },
+      "code_sha256": "695476d66375f197e0f028f054b151dcc9d6bf56962d4e7d807816f75e37d0e4",
+      "tool_calls": []
+    },
+    {
+      "case": "drill_live_retry",
+      "task": "05_drill_lift",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 14.4,
+      "first_success_s": 12.82,
+      "api_calls_started": 2,
+      "api_calls_completed": 2,
+      "error": null,
+      "odometry": {
+        "visual_updates": 75,
+        "visual_misses": 1
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              303,
+              69
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.43
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              401,
+              302
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "hand_point": "grasp_center",
+            "closure": 1,
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ]
+          },
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.1521063049314626,
+                    0.288683829821167,
+                    0.2886914739788021
+                  ],
+                  "wrist_force_n": [
+                    -0.809008697787633,
+                    -0.19522342014505956,
+                    6.9718229805165715
+                  ],
+                  "vertical_wrist_force_n": 7.015153504431398,
+                  "added_wrist_load_n": 0.6004375265921684,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.03880797362179378,
+                    0.1742407838254112,
+                    0.17321200486626287
+                  ],
+                  "wrist_force_n": [
+                    -0.04504733392873615,
+                    0.1984509991649674,
+                    7.335515832367113
+                  ],
+                  "vertical_wrist_force_n": 7.3383162854630575,
+                  "added_wrist_load_n": 0.9236003076238282,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.00018786358598066322,
+                0.007143521866795177,
+                0.03789557212050654
+              ],
+              "tracked_points": 4,
+              "following_points": 4,
+              "object_motion_m": [
+                -0.014655191565420944,
+                0.007908871595062074,
+                0.04260522676770062
+              ],
+              "visual_evidence": "tracked_points"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "nine_fixed_plan_replays": [
+    {
+      "case": "floor",
+      "task": "01_box_lift_floor",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 25.44,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 132,
+        "visual_misses": 1
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              312,
+              137
+            ],
+            "color": "brown",
+            "hand": "both",
+            "stand_off_m": 0.48,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.06421923212117647,
+            "remaining_heading_deg": 4.0005720343808155,
+            "base_motion_m": 1.4501218424717532
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  280,
+                  371
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  382,
+                  371
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": 0.53,
+            "end_height_m": 0.75,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.06085422774732918,
+                    0.09275175668090663,
+                    0.09660148548262648
+                  ],
+                  "wrist_force_n": [
+                    -1.6645641158575666,
+                    -3.021387431186221,
+                    5.253864689806426
+                  ],
+                  "vertical_wrist_force_n": 4.983943373688331,
+                  "added_wrist_load_n": -6.3140402061655,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.0608235996307811,
+                    0.09267272648126079,
+                    0.09729783147328663
+                  ],
+                  "wrist_force_n": [
+                    -1.3957588256445201,
+                    4.180868681481726,
+                    6.51410862058328
+                  ],
+                  "vertical_wrist_force_n": 6.485034832804217,
+                  "added_wrist_load_n": -0.06222466057748921,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.03259939281061863,
+                    0.03408999362412524,
+                    0.03418329381509366
+                  ],
+                  "wrist_force_n": [
+                    -1.8706583825893408,
+                    1.095013396352035,
+                    10.4699538518383
+                  ],
+                  "vertical_wrist_force_n": 10.683475420228008,
+                  "added_wrist_load_n": -0.6145081596258226,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.032549605568116924,
+                    0.033905104127191166,
+                    0.03402998488586384
+                  ],
+                  "wrist_force_n": [
+                    -0.29000820823253476,
+                    0.14800925428948097,
+                    6.969023439536766
+                  ],
+                  "vertical_wrist_force_n": 6.976423020617102,
+                  "added_wrist_load_n": 0.42916352723539575,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.01823181067915447,
+                0.003694359438733405,
+                0.035402374921202184
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  2.7832241838644762,
+                  3.8285239896884415,
+                  0.07817867969223014
+                ],
+                "vertical_wrist_force_n": 0.24045457655211294,
+                "added_wrist_load_n": -11.057529003301719,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  -1.3236751432899267,
+                  -0.5783576372739366,
+                  7.147132917329114
+                ],
+                "vertical_wrist_force_n": 7.291460188923801,
+                "added_wrist_load_n": 0.7442006955420943,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  258,
+                  264
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  370,
+                  264
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": 0.53,
+            "end_height_m": 0.75,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.2787634079006753,
+                    0.033269698644035284,
+                    0.39385130538047064
+                  ],
+                  "wrist_force_n": [
+                    -1.6587036301552835,
+                    -10.5186380715873,
+                    -15.773595537248232
+                  ],
+                  "vertical_wrist_force_n": -19.009039176068157,
+                  "added_wrist_load_n": -5.447648544248921,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.03164479801567255,
+                    0.03347393262428633,
+                    0.033485156874015765
+                  ],
+                  "wrist_force_n": [
+                    -3.1682642460458683,
+                    -1.362354052377563,
+                    6.262309249038147
+                  ],
+                  "vertical_wrist_force_n": 7.1481783824109115,
+                  "added_wrist_load_n": -0.8549906371391316,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.09304568043908157,
+                    0.02708258842590605,
+                    0.1368813460534899
+                  ],
+                  "wrist_force_n": [
+                    2.4250196308315557,
+                    -8.195984778999925,
+                    -11.022479111613736
+                  ],
+                  "vertical_wrist_force_n": -13.02957590459004,
+                  "added_wrist_load_n": 0.5318147272291966,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.025672935739422198,
+                    0.027278732282874474,
+                    0.027287621330898792
+                  ],
+                  "wrist_force_n": [
+                    -2.5496903283248225,
+                    -0.8717601954657235,
+                    6.0067385768716
+                  ],
+                  "vertical_wrist_force_n": 6.572407970715408,
+                  "added_wrist_load_n": -1.4307610488346354,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.015628818824697244,
+                0.01590078526193278,
+                0.03671384569773592
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  11.57605841837076,
+                  -2.394170268394394,
+                  -5.459825907305601
+                ],
+                "vertical_wrist_force_n": -7.718606870096454,
+                "added_wrist_load_n": 5.8427837617227825,
+                "obstruction_detected": false,
+                "support_detected": true
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  -3.097592197935564,
+                  -0.8404484003273525,
+                  6.777942195080303
+                ],
+                "vertical_wrist_force_n": 7.498547776907123,
+                "added_wrist_load_n": -0.5046212426429202,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "button",
+      "task": "02_push_button",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 9.84,
+      "first_success_s": 6.78,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 51,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              574.3348982785602,
+              392.48434237995826
+            ],
+            "color": "red",
+            "hand": "right",
+            "stand_off_m": 0.36
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              661.9718309859155,
+              624.2171189979123
+            ],
+            "color": "red",
+            "hand": "right",
+            "hand_point": "fingers",
+            "closure": 0,
+            "stroke_m": [
+              0.05,
+              0,
+              0
+            ]
+          },
+          "execution": "executed",
+          "feedback": {
+            "visual_press_displacement_m": 0.00839938306743171
+          }
+        }
+      ]
+    },
+    {
+      "case": "table_box",
+      "task": "03_box_lift",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 13.26,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 69,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              313,
+              57
+            ],
+            "color": "brown",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.00831533547535154,
+            "remaining_heading_deg": 2.1589654408013765,
+            "base_motion_m": 1.227574453234371
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  267,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  370,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.15224769799921767,
+                    0.2887781689672959,
+                    0.3370065638399963
+                  ],
+                  "wrist_force_n": [
+                    -1.3408061255868349,
+                    -0.7706845744067674,
+                    10.928987070197119
+                  ],
+                  "vertical_wrist_force_n": 10.78284244711927,
+                  "added_wrist_load_n": 0.6537637368216433,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.15207988172594428,
+                    0.28877265685262365,
+                    0.32516084181832716
+                  ],
+                  "wrist_force_n": [
+                    -1.441826060630167,
+                    2.7918878263289226,
+                    6.3465739442229765
+                  ],
+                  "vertical_wrist_force_n": 6.122284911813182,
+                  "added_wrist_load_n": -0.8306008921134831,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.03778288509418504,
+                    0.042715976501403574,
+                    0.04328654888315886
+                  ],
+                  "wrist_force_n": [
+                    -0.9549368864192076,
+                    0.7524838138894434,
+                    11.760663650507366
+                  ],
+                  "vertical_wrist_force_n": 11.814256975417935,
+                  "added_wrist_load_n": 1.6851782651203084,
+                  "obstruction_detected": false,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.03784454379854785,
+                    0.04273894437383308,
+                    0.04302288044514824
+                  ],
+                  "wrist_force_n": [
+                    0.013696364560287437,
+                    -1.3693497596600546,
+                    7.0285681653285685
+                  ],
+                  "vertical_wrist_force_n": 7.157964222789332,
+                  "added_wrist_load_n": 0.20507841886266664,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.0028956139858330454,
+                0.0030848420373721236,
+                0.03782753040949738
+              ],
+              "tracked_points": 3,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  0.1298768523597964,
+                  0.5339183591545169,
+                  10.864967442779696
+                ],
+                "vertical_wrist_force_n": 10.81360071767935,
+                "added_wrist_load_n": 0.6845220073817231,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.18416801973787064,
+                  0.3582772889852288,
+                  7.417710107414145
+                ],
+                "vertical_wrist_force_n": 7.353253218440349,
+                "added_wrist_load_n": 0.40036741451368396,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "push_shelf",
+      "task": "04_push_shelf_forward",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 26.58,
+      "first_success_s": 23.96,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 83,
+        "visual_misses": 50
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              308,
+              278
+            ],
+            "color": "blue",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.043512398154155064,
+            "remaining_heading_deg": -2.0502848924584733,
+            "base_motion_m": 0.5346908166220466
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  104,
+                  225
+                ],
+                "color": "blue",
+                "hand_point": "palm",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 0
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  474,
+                  225
+                ],
+                "color": "blue",
+                "hand_point": "palm",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 0
+              }
+            ],
+            "stroke_m": [
+              0.06,
+              0,
+              0
+            ],
+            "drive_m": 2.4,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "executed",
+          "feedback": {
+            "push_base_motion": {
+              "remaining_distance_m": 0.00437328935473183,
+              "remaining_heading_deg": 3.209072189066246,
+              "base_motion_m": 2.4017643999485867,
+              "forward_base_progress_m": 2.401761064000128,
+              "forward_base_remaining_m": 0.0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -3.8036200608259354,
+                  0.5465981016654038,
+                  11.98211186060922
+                ],
+                "vertical_wrist_force_n": 12.388390203275089,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  -1.232192348832754,
+                  2.2444519698054837,
+                  8.472512429050354
+                ],
+                "vertical_wrist_force_n": 8.452747826266929,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "drill",
+      "task": "05_drill_lift",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 15.22,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 77,
+        "visual_misses": 3
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              474.17840375586854,
+              146.13778705636744
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.43
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              544.6009389671361,
+              513.5699373695198
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "hand_point": "grasp_center",
+            "closure": 1,
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ]
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.06832762623730815,
+                    0.11860435176010342,
+                    0.3001211355042903
+                  ],
+                  "wrist_force_n": [
+                    -8.101096575131253,
+                    -1.2887503850867879,
+                    -8.008487404126358
+                  ],
+                  "vertical_wrist_force_n": -8.7070269822402,
+                  "added_wrist_load_n": -15.813503075803203,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.03249671119907149,
+                    0.03393930456382077,
+                    0.08320279751411497
+                  ],
+                  "wrist_force_n": [
+                    -1.4278983163292074,
+                    0.875241483162263,
+                    3.2503627990985122
+                  ],
+                  "vertical_wrist_force_n": 3.0916548460336197,
+                  "added_wrist_load_n": -4.014821247529383,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.013348458004551533,
+                0.005629519675182965,
+                0.0376062985641995
+              ],
+              "tracked_points": 23,
+              "following_points": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "pnp",
+      "task": "06_drill_pnp",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 17.42,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 86,
+        "visual_misses": 6
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              320,
+              145
+            ],
+            "color": "yellow",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.0559377523268835,
+            "remaining_heading_deg": 0.8060225276939224,
+            "base_motion_m": 0.5139467100799548
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  343,
+                  264
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.052411334090634476,
+                    0.07416390570736064,
+                    0.07417978615405962
+                  ],
+                  "wrist_force_n": [
+                    -0.6590443160447578,
+                    -0.43711453536838074,
+                    7.457612366005787
+                  ],
+                  "vertical_wrist_force_n": 7.498438210274418,
+                  "added_wrist_load_n": 0.7314873717770691,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.031380939301609234,
+                    0.03257099286852916,
+                    0.032587635698007045
+                  ],
+                  "wrist_force_n": [
+                    -0.16638760673089334,
+                    -0.1777915269709469,
+                    7.129403052208743
+                  ],
+                  "vertical_wrist_force_n": 7.133555267894165,
+                  "added_wrist_load_n": 0.3666044293968165,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.01166605939421883,
+                0.002658721973950326,
+                0.032952272310871056
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -1.3877185977178608,
+                  0.15042632636553838,
+                  10.82189271403873
+                ],
+                "vertical_wrist_force_n": 10.910672146800584,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.602512067461588,
+                  -0.521006045741442,
+                  7.083133665983999
+                ],
+                "vertical_wrist_force_n": 7.120904763837198,
+                "added_wrist_load_n": 0.3539539253398498,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  260,
+                  285
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.15324274714972175,
+                    0.29072441670844684,
+                    0.29146071033931786
+                  ],
+                  "wrist_force_n": [
+                    -0.953348239926102,
+                    -0.8058556265515695,
+                    6.80512947154553
+                  ],
+                  "vertical_wrist_force_n": 6.910028644291436,
+                  "added_wrist_load_n": 0.12393000305793045,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.035783989056123566,
+                    0.0384217779287368,
+                    0.03842764288863432
+                  ],
+                  "wrist_force_n": [
+                    -0.1415725120009291,
+                    -0.5672954391302325,
+                    6.895892695619642
+                  ],
+                  "vertical_wrist_force_n": 6.918306357487583,
+                  "added_wrist_load_n": 0.13220771625407757,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.002154538169151121,
+                -0.002484382478512827,
+                0.03876461055152902
+              ],
+              "tracked_points": 16,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -2.0139722869139285,
+                  0.276356156979236,
+                  11.123552079288563
+                ],
+                "vertical_wrist_force_n": 11.298830131606334,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.7012821620667677,
+                  -1.5557365442444584,
+                  6.751306595141196
+                ],
+                "vertical_wrist_force_n": 6.95832046491039,
+                "added_wrist_load_n": 0.17222182367688443,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "shelf_box",
+      "task": "07_box_table_to_shelf",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 14.46,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 77,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  242,
+                  335
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0.04
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  376,
+                  335
+                ],
+                "color": "brown",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0.04
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.17905482021930708,
+                    0.2844989555141695,
+                    0.3039222053305066
+                  ],
+                  "wrist_force_n": [
+                    -3.8751203014228315,
+                    -1.4364079757677413,
+                    11.685073644392242
+                  ],
+                  "vertical_wrist_force_n": 11.777886573773712,
+                  "added_wrist_load_n": -0.3493951681159917,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.232415451650742,
+                    0.24787029743984101,
+                    0.2958554039191208
+                  ],
+                  "wrist_force_n": [
+                    0.815421773886867,
+                    3.122487461251857,
+                    3.591562690199315
+                  ],
+                  "vertical_wrist_force_n": 2.8756830272923306,
+                  "added_wrist_load_n": -6.107450431549745,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.09555650717674946,
+                    0.147929553606859,
+                    0.09279500169923272
+                  ],
+                  "wrist_force_n": [
+                    -3.2872243585190866,
+                    0.0012931067997447032,
+                    10.668916233273647
+                  ],
+                  "vertical_wrist_force_n": 11.032986405960914,
+                  "added_wrist_load_n": -1.0942953359287895,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.12967513422742982,
+                    0.07325173190592338,
+                    0.09651810919886472
+                  ],
+                  "wrist_force_n": [
+                    0.26670426953757076,
+                    0.2581882351849013,
+                    7.074749445659735
+                  ],
+                  "vertical_wrist_force_n": 6.8184857162759585,
+                  "added_wrist_load_n": -2.1646477425661175,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.009932093408752951,
+                0.0008389072739013459,
+                0.03882538605719149
+              ],
+              "tracked_points": 2,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -1.3850582853615323,
+                  0.05981184068742884,
+                  10.098950554162679
+                ],
+                "vertical_wrist_force_n": 10.058673529933106,
+                "added_wrist_load_n": -2.0686082119565974,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  4.255154889613545,
+                  1.193796581372445,
+                  0.5104608802822699
+                ],
+                "vertical_wrist_force_n": -0.46403608916239486,
+                "added_wrist_load_n": -9.44716954800447,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  199,
+                  259
+                ],
+                "color": "none",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0.08
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  347,
+                  250
+                ],
+                "color": "none",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0.08
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.107005138048483,
+                    0.19304088581968792,
+                    0.19303944234756187
+                  ],
+                  "wrist_force_n": [
+                    -5.585100485720395,
+                    1.4600376787115559,
+                    9.330293224022363
+                  ],
+                  "vertical_wrist_force_n": 10.965879618846063,
+                  "added_wrist_load_n": -0.871223328956642,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.10769919444343035,
+                    0.19202171513104327,
+                    0.19202249108174008
+                  ],
+                  "wrist_force_n": [
+                    1.0931194642580726,
+                    -0.7381115838223495,
+                    7.150580252689151
+                  ],
+                  "vertical_wrist_force_n": 7.269635109071383,
+                  "added_wrist_load_n": 0.015110211984305622,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.033404527616504476,
+                    0.03522859434582726,
+                    0.035238237501463265
+                  ],
+                  "wrist_force_n": [
+                    -3.3234035839271656,
+                    0.48797940113794736,
+                    11.497489519528862
+                  ],
+                  "vertical_wrist_force_n": 11.966658376110574,
+                  "added_wrist_load_n": 0.12955542830786904,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.03357475724167658,
+                    0.03455737503917766,
+                    0.03455494689497307
+                  ],
+                  "wrist_force_n": [
+                    0.926993976946747,
+                    -0.1061196583509477,
+                    7.1178072544383175
+                  ],
+                  "vertical_wrist_force_n": 7.178571265439946,
+                  "added_wrist_load_n": -0.0759536316471312,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.003786548496927805,
+                -0.008053539535840898,
+                0.0353305633332473
+              ],
+              "tracked_points": 2,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -5.329125354598459,
+                  0.6418792771173354,
+                  10.031462713927759
+                ],
+                "vertical_wrist_force_n": 11.372403210520385,
+                "added_wrist_load_n": -0.46469973728232006,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  0.8522469842554554,
+                  -0.5893961250916389,
+                  7.327343339090546
+                ],
+                "vertical_wrist_force_n": 7.399097021837606,
+                "added_wrist_load_n": 0.14457212475052827,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "holder_short_level",
+      "task": "08_pick_drill_from_holder",
+      "final_success": false,
+      "any_success": true,
+      "duration_s": 11.08,
+      "first_success_s": 6.96,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 55,
+        "visual_misses": 3
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              332,
+              106
+            ],
+            "color": "yellow",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.036591216003275424,
+            "remaining_heading_deg": 1.0783473308112226,
+            "base_motion_m": 0.5427591996478263
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  333,
+                  285
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              -0.1,
+              0,
+              0.01111111
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.31143022517727403,
+                    0.06883121048638197,
+                    0.23186650492555105
+                  ],
+                  "wrist_force_n": [
+                    4.286150068872484,
+                    -7.594370689244802,
+                    -13.227071151107946
+                  ],
+                  "vertical_wrist_force_n": -15.159463841947069,
+                  "added_wrist_load_n": -22.82085912633541,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.059008945758433184,
+                    0.0306138208606046,
+                    0.04154705195841313
+                  ],
+                  "wrist_force_n": [
+                    -0.33014317687087075,
+                    -1.2945743425069094,
+                    3.9771901250189488
+                  ],
+                  "vertical_wrist_force_n": 3.9370240782867154,
+                  "added_wrist_load_n": -3.7243712061016256,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                -0.03974830858967091,
+                0.0007481797866760317,
+                0.004417260606654661
+              ],
+              "wrist_motion_m": [
+                -0.016374332856941565,
+                0.011616189242723951,
+                -0.010886061794970758
+              ],
+              "tracked_points": 0,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.8781674818607794,
+                  0.6020802516713483,
+                  11.562206370568173
+                ],
+                "vertical_wrist_force_n": 11.604312031765957,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  10.079700312033552,
+                  -0.4145861478597068,
+                  6.010669087281303
+                ],
+                "vertical_wrist_force_n": 3.3292963493063237,
+                "added_wrist_load_n": -4.332098935082017,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "obstacle",
+      "task": "09_obstacle_aware_pick_drill",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 24.36,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 119,
+        "visual_misses": 9
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              -0.65
+            ],
+            "face_deg": -90
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.037223801974075627,
+            "remaining_heading_deg": 0.5188998676335147,
+            "base_motion_m": 0.6790638112379598
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0.95
+            ],
+            "face_deg": 90
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.04523663418014803,
+            "remaining_heading_deg": -0.568274222107342,
+            "base_motion_m": 0.9885151500967152
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 65
+          },
+          "execution": "movement_heading_limit",
+          "feedback": {
+            "remaining_distance_m": 0.004244723573733538,
+            "remaining_heading_deg": 15.331633771157295,
+            "base_motion_m": 0.004244723573733538
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              295,
+              78
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.43,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.04200882071963485,
+            "remaining_heading_deg": 0.9109616530361401,
+            "base_motion_m": 0.961702395571461
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  352,
+                  244
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.06434417887655541,
+                    0.09949517132325414,
+                    0.19587204456724483
+                  ],
+                  "wrist_force_n": [
+                    -2.9702561022458127,
+                    -3.82878639921368,
+                    -16.116629836256262
+                  ],
+                  "vertical_wrist_force_n": -16.66371622382979,
+                  "added_wrist_load_n": -24.11113392692807,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.032844631256745194,
+                    0.033743221073346596,
+                    0.0549411895076819
+                  ],
+                  "wrist_force_n": [
+                    0.18714168705944012,
+                    1.0565065956157935,
+                    2.5200027773797693
+                  ],
+                  "vertical_wrist_force_n": 2.584851939893127,
+                  "added_wrist_load_n": -4.862565763205152,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.017244260383646237,
+                0.007149042481833734,
+                0.022735160534776755
+              ],
+              "tracked_points": 38,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.5789904659370635,
+                  0.7459489161907311,
+                  11.037089367497554
+                ],
+                "vertical_wrist_force_n": 11.07724679691627,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  -1.6331088127529905,
+                  -5.042411963707516,
+                  -11.102826791342784
+                ],
+                "vertical_wrist_force_n": -11.595436961847758,
+                "added_wrist_load_n": -19.042854664946038,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        },
+        {
+          "expert": "stop",
+          "goal": {
+            "expert": "stop"
+          }
+        }
+      ]
+    }
+  ],
+  "controlled_variations": [
+    {
+      "case": "drill_reselected",
+      "task": "05_drill_lift",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 14.4,
+      "first_success_s": 12.82,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 75,
+        "visual_misses": 1
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              474.17840375586854,
+              146.13778705636744
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.43
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              622.8482003129891,
+              636.7432150313152
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "hand_point": "grasp_center",
+            "closure": 1,
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ]
+          },
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.1521063049314626,
+                    0.288683829821167,
+                    0.2886914739788021
+                  ],
+                  "wrist_force_n": [
+                    -0.809008697787633,
+                    -0.19522342014505956,
+                    6.9718229805165715
+                  ],
+                  "vertical_wrist_force_n": 7.015153504431398,
+                  "added_wrist_load_n": 0.6004375265921684,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.03880797362179378,
+                    0.1742407838254112,
+                    0.17321200486626287
+                  ],
+                  "wrist_force_n": [
+                    -0.04504733392873615,
+                    0.1984509991649674,
+                    7.335515832367113
+                  ],
+                  "vertical_wrist_force_n": 7.3383162854630575,
+                  "added_wrist_load_n": 0.9236003076238282,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                -0.00018786358598066322,
+                0.007143521866795177,
+                0.03789557212050654
+              ],
+              "tracked_points": 4,
+              "following_points": 4,
+              "object_motion_m": [
+                -0.014655191565420944,
+                0.007908871595062074,
+                0.04260522676770062
+              ],
+              "visual_evidence": "tracked_points"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "box_raise_contact",
+      "task": "03_box_lift",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 12.88,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 69,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              313,
+              57
+            ],
+            "color": "brown",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.00831533547535154,
+            "remaining_heading_deg": 2.1589654408013765,
+            "base_motion_m": 1.227574453234371
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  267,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0,
+                  0,
+                  0.015
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  370,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0,
+                  0,
+                  0.015
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_verified",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.17552473291415638,
+                    0.289449836753946,
+                    0.28946228028494625
+                  ],
+                  "wrist_force_n": [
+                    0.7773523342232503,
+                    2.071747293335433,
+                    7.631575888546247
+                  ],
+                  "vertical_wrist_force_n": 7.750119749097883,
+                  "added_wrist_load_n": -2.243744099622563,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.14578919856875638,
+                    0.2894061974812677,
+                    0.2894112193360969
+                  ],
+                  "wrist_force_n": [
+                    -2.048154477559531,
+                    -3.1590302095970557,
+                    9.928802052383086
+                  ],
+                  "vertical_wrist_force_n": 10.469236913203831,
+                  "added_wrist_load_n": 2.8989363958167393,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.11254666006803482,
+                    0.04262080807542756,
+                    0.06709757530708083
+                  ],
+                  "wrist_force_n": [
+                    5.576791611027313,
+                    2.4098153721275093,
+                    7.859542964671605
+                  ],
+                  "vertical_wrist_force_n": 7.993097909255854,
+                  "added_wrist_load_n": -2.000765939464592,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.07280766920347781,
+                    0.19615562553997012,
+                    0.04289782790014551
+                  ],
+                  "wrist_force_n": [
+                    -7.372847658868315,
+                    -2.8019037147609356,
+                    10.624386801606986
+                  ],
+                  "vertical_wrist_force_n": 11.664045453172415,
+                  "added_wrist_load_n": 4.093744935785323,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.013600565485032079,
+                0.005065816154746421,
+                0.04124469919319007
+              ],
+              "tracked_points": 6,
+              "following_points": 0,
+              "visual_evidence": "colored_region",
+              "object_motion_m": [
+                -7.12253135546348e-05,
+                -0.002347304965846113,
+                0.033571329468310984
+              ]
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  0.08612554178921161,
+                  0.03377895340116721,
+                  0.0361776091087489
+                ],
+                "wrist_force_n": [
+                  3.1408831271362323,
+                  1.0098810342420181,
+                  7.441904425359096
+                ],
+                "vertical_wrist_force_n": 7.549063169302508,
+                "added_wrist_load_n": -2.4448006794179378,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.03578448009668711,
+                  0.14842564735099528,
+                  0.034033272815064075
+                ],
+                "wrist_force_n": [
+                  -2.7809603565445813,
+                  -0.9621752174290676,
+                  11.66442234310755
+                ],
+                "vertical_wrist_force_n": 11.757320121907787,
+                "added_wrist_load_n": 4.187019604520695,
+                "obstruction_detected": false,
+                "support_detected": true
+              }
+            },
+            "verified_grasp_hands": [
+              "right"
+            ],
+            "finger_encoders": {
+              "left": {
+                "closing_error_rad": [
+                  0.08612554178921161,
+                  0.03377895340116721,
+                  0.0361776091087489
+                ],
+                "wrist_force_n": [
+                  3.1408831271362323,
+                  1.0098810342420181,
+                  7.441904425359096
+                ],
+                "vertical_wrist_force_n": 7.549063169302508,
+                "added_wrist_load_n": -2.4448006794179378,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.03578448009668711,
+                  0.14842564735099528,
+                  0.034033272815064075
+                ],
+                "wrist_force_n": [
+                  -2.7809603565445813,
+                  -0.9621752174290676,
+                  11.66442234310755
+                ],
+                "vertical_wrist_force_n": 11.757320121907787,
+                "added_wrist_load_n": 4.187019604520695,
+                "obstruction_detected": false,
+                "support_detected": true
+              }
+            },
+            "visual_lift_m": 0.19643445254204805,
+            "lift_verified": true,
+            "target_wrist_distance_m": 0.09865982840041752,
+            "stroke_checkpoint": {
+              "finger_encoders": {
+                "left": {
+                  "closing_error_rad": [
+                    0.08612554178921161,
+                    0.03377895340116721,
+                    0.0361776091087489
+                  ],
+                  "wrist_force_n": [
+                    3.1408831271362323,
+                    1.0098810342420181,
+                    7.441904425359096
+                  ],
+                  "vertical_wrist_force_n": 7.549063169302508,
+                  "added_wrist_load_n": -2.4448006794179378,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.03578448009668711,
+                    0.14842564735099528,
+                    0.034033272815064075
+                  ],
+                  "wrist_force_n": [
+                    -2.7809603565445813,
+                    -0.9621752174290676,
+                    11.66442234310755
+                  ],
+                  "vertical_wrist_force_n": 11.757320121907787,
+                  "added_wrist_load_n": 4.187019604520695,
+                  "obstruction_detected": false,
+                  "support_detected": true
+                }
+              },
+              "visual_lift_m": 0.19643445254204828,
+              "lift_verified": true,
+              "target_wrist_distance_m": 0.09865982840041754,
+              "time_s": 12.28,
+              "wrist_lift_m": 0.06637584334723634
+            },
+            "hold_check": {
+              "finger_encoders": {
+                "left": {
+                  "closing_error_rad": [
+                    0.03505226320710464,
+                    0.028248279777074226,
+                    0.030031462883319815
+                  ],
+                  "wrist_force_n": [
+                    -0.8144943691571654,
+                    1.4727120032905205,
+                    11.245363381628291
+                  ],
+                  "vertical_wrist_force_n": 11.367525657270221,
+                  "added_wrist_load_n": 1.373661808549775,
+                  "obstruction_detected": false,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.02951002423483562,
+                    0.036602693958096344,
+                    0.028430940035459207
+                  ],
+                  "wrist_force_n": [
+                    -0.004411237968678511,
+                    -0.23746406753221122,
+                    7.6285544416664886
+                  ],
+                  "vertical_wrist_force_n": 7.627265370455608,
+                  "added_wrist_load_n": 0.056964853068516064,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "visual_lift_m": null,
+              "lift_verified": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "box_deeper_contact",
+      "task": "03_box_lift",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 13.42,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 70,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              313,
+              57
+            ],
+            "color": "brown",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.00831533547535154,
+            "remaining_heading_deg": 2.1589654408013765,
+            "base_motion_m": 1.227574453234371
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  267,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0.015,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  370,
+                  232
+                ],
+                "color": "brown",
+                "hand_point": "fingers",
+                "offset_m": [
+                  0.015,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "left": {
+                  "closing_error_rad": [
+                    0.15266342176427172,
+                    0.2893200749159045,
+                    0.34126629581690315
+                  ],
+                  "wrist_force_n": [
+                    -3.572602228970391,
+                    -3.135796193655893,
+                    7.3378132167273815
+                  ],
+                  "vertical_wrist_force_n": 6.960280828853818,
+                  "added_wrist_load_n": -3.7691818525416254,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.15276894052861012,
+                    0.2893910651856956,
+                    0.2957115445606513
+                  ],
+                  "wrist_force_n": [
+                    -0.1573231640064095,
+                    1.0763786067979186,
+                    6.069613336085586
+                  ],
+                  "vertical_wrist_force_n": 5.959814630911948,
+                  "added_wrist_load_n": -1.5296788672818202,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "left": {
+                  "closing_error_rad": [
+                    0.03768753351608933,
+                    0.04256693906934772,
+                    0.05081141439474135
+                  ],
+                  "wrist_force_n": [
+                    -1.8128340740658044,
+                    -1.7084636867474128,
+                    6.428133117057273
+                  ],
+                  "vertical_wrist_force_n": 6.39638700248027,
+                  "added_wrist_load_n": -4.333075678915173,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                },
+                "right": {
+                  "closing_error_rad": [
+                    0.03766569003486042,
+                    0.04258905241188016,
+                    0.044420706146595546
+                  ],
+                  "wrist_force_n": [
+                    -0.11889146260456068,
+                    -0.32415427172756195,
+                    7.256759873097378
+                  ],
+                  "vertical_wrist_force_n": 7.26316222898794,
+                  "added_wrist_load_n": -0.22633126920582836,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.007975479852580625,
+                -0.006498304024095937,
+                0.035449476185037576
+              ],
+              "tracked_points": 2,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  3.2678489146180034,
+                  -3.7438337228431355,
+                  2.803785617222413
+                ],
+                "vertical_wrist_force_n": 2.7879787223984196,
+                "added_wrist_load_n": -7.941483958997024,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  3.4675800392598304,
+                  8.892943285921104,
+                  4.280869671096705
+                ],
+                "vertical_wrist_force_n": 4.723468722787612,
+                "added_wrist_load_n": -2.766024775406156,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "push_background",
+      "task": "04_push_shelf_forward",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 26.72,
+      "first_success_s": 23.62,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 83,
+        "visual_misses": 51
+      },
+      "code_sha256": "695476d66375f197e0f028f054b151dcc9d6bf56962d4e7d807816f75e37d0e4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              308,
+              278
+            ],
+            "color": "blue",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.043413854367313764,
+            "remaining_heading_deg": -2.0502848924584733,
+            "base_motion_m": 0.5348025262442913
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "left",
+                "pixel_xy": [
+                  104,
+                  225
+                ],
+                "color": "blue",
+                "hand_point": "palm",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 0
+              },
+              {
+                "side": "right",
+                "pixel_xy": [
+                  474,
+                  225
+                ],
+                "color": "blue",
+                "hand_point": "palm",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 0
+              }
+            ],
+            "stroke_m": [
+              0.06,
+              0,
+              0
+            ],
+            "drive_m": 2.4,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "executed",
+          "feedback": {
+            "push_base_motion": {
+              "remaining_distance_m": 0.08180333538284087,
+              "remaining_heading_deg": 0.4746497079580923,
+              "base_motion_m": 2.394134932066839,
+              "forward_base_progress_m": 2.3927479765131103,
+              "forward_base_remaining_m": 0.007252023486889199
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -1.6024619989248317,
+                  2.0804946673973506,
+                  10.231839070604732
+                ],
+                "vertical_wrist_force_n": 10.539549464283747,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  0.011878443360661073,
+                  0.8993084675087325,
+                  6.246791004777156
+                ],
+                "vertical_wrist_force_n": 6.141387149808076,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        }
+      ]
+    },
+    {
+      "case": "obstacle_current_battery",
+      "task": "09_obstacle_aware_pick_drill",
+      "final_success": false,
+      "any_success": false,
+      "duration_s": 24.4,
+      "first_success_s": null,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 118,
+        "visual_misses": 9
+      },
+      "code_sha256": "1d2e8bdd7161a5d1c6fa2f73f9c9620f4e24d408584217a6ad79105f8dfc0ad1",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              -0.65
+            ],
+            "face_deg": -90
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.037223801974075627,
+            "remaining_heading_deg": 0.5188998676335147,
+            "base_motion_m": 0.6790638112379598
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0.95
+            ],
+            "face_deg": 90
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.04523663418014803,
+            "remaining_heading_deg": -0.568274222107342,
+            "base_motion_m": 0.9885151500967152
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "relative",
+            "pixel_xy": null,
+            "color": "none",
+            "hand": "both",
+            "stand_off_m": 0.42,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 65
+          },
+          "execution": "movement_heading_limit",
+          "feedback": {
+            "remaining_distance_m": 0.004244723573733538,
+            "remaining_heading_deg": 15.331633771157295,
+            "base_motion_m": 0.004244723573733538
+          }
+        },
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "navigation": "approach",
+            "pixel_xy": [
+              295,
+              78
+            ],
+            "color": "yellow",
+            "hand": "right",
+            "stand_off_m": 0.43,
+            "relative_xy_m": [
+              0,
+              0
+            ],
+            "face_deg": 0
+          },
+          "execution": "executed",
+          "feedback": {
+            "remaining_distance_m": 0.04200882071963485,
+            "remaining_heading_deg": 0.9109616530361401,
+            "base_motion_m": 0.961702395571461
+          }
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "hands": [
+              {
+                "side": "right",
+                "pixel_xy": [
+                  390,
+                  268
+                ],
+                "color": "yellow",
+                "hand_point": "grasp_center",
+                "offset_m": [
+                  0,
+                  0,
+                  0
+                ],
+                "rpy_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "closure": 1
+              }
+            ],
+            "stroke_m": [
+              0,
+              0,
+              0.24
+            ],
+            "drive_m": 0,
+            "height_m": -1,
+            "end_height_m": -1,
+            "grip_timing": "before_stroke"
+          },
+          "execution": "grasp_unconfirmed",
+          "feedback": {
+            "grasp_check": {
+              "finger_encoders_after_closure": {
+                "right": {
+                  "closing_error_rad": [
+                    0.07836157220593665,
+                    0.12965026205792252,
+                    0.21610549758846243
+                  ],
+                  "wrist_force_n": [
+                    -7.007736922184904,
+                    0.4990461168135836,
+                    -14.04732632443857
+                  ],
+                  "vertical_wrist_force_n": -14.637586135740847,
+                  "added_wrist_load_n": -22.258761229799156,
+                  "obstruction_detected": true,
+                  "support_detected": true
+                }
+              },
+              "finger_encoders_after_probe": {
+                "right": {
+                  "closing_error_rad": [
+                    0.03312367849924558,
+                    0.0341949479219803,
+                    0.060969337370300636
+                  ],
+                  "wrist_force_n": [
+                    -0.3014768333062193,
+                    0.37352391353359415,
+                    3.0097555664538316
+                  ],
+                  "vertical_wrist_force_n": 2.8733079927111342,
+                  "added_wrist_load_n": -4.747867101347173,
+                  "obstruction_detected": false,
+                  "support_detected": false
+                }
+              },
+              "probe_setpoint_m": [
+                0.0,
+                0.0,
+                0.04
+              ],
+              "wrist_motion_m": [
+                0.005778320723710539,
+                0.022172996337301742,
+                0.02487334064558966
+              ],
+              "tracked_points": 15,
+              "following_points": 0
+            },
+            "grip_sensor_feedback": {
+              "left": {
+                "closing_error_rad": [
+                  -0.0,
+                  0.0,
+                  0.0
+                ],
+                "wrist_force_n": [
+                  -0.035177830752248784,
+                  -1.8485815650759976,
+                  10.261340086210064
+                ],
+                "vertical_wrist_force_n": 10.206457963638472,
+                "added_wrist_load_n": 0.0,
+                "obstruction_detected": false,
+                "support_detected": false
+              },
+              "right": {
+                "closing_error_rad": [
+                  0.0,
+                  -0.0,
+                  -0.0
+                ],
+                "wrist_force_n": [
+                  12.190648225068973,
+                  -6.667649511436172,
+                  -10.317441326749343
+                ],
+                "vertical_wrist_force_n": -11.327705837809628,
+                "added_wrist_load_n": -18.948880931867933,
+                "obstruction_detected": false,
+                "support_detected": false
+              }
+            },
+            "verified_grasp_hands": []
+          }
+        },
+        {
+          "expert": "stop",
+          "goal": {
+            "expert": "stop"
+          }
+        }
+      ]
+    },
+    {
+      "case": "button_online_commands",
+      "task": "02_push_button",
+      "final_success": true,
+      "any_success": true,
+      "duration_s": 9.84,
+      "first_success_s": 6.78,
+      "api_calls_started": 0,
+      "api_calls_completed": 0,
+      "error": null,
+      "odometry": {
+        "visual_updates": 51,
+        "visual_misses": 0
+      },
+      "code_sha256": "bae96fc8a66b95e4d13868b411ee509650bfae1572321e78c8bbe446af8ebce4",
+      "tool_calls": [
+        {
+          "expert": "move",
+          "goal": {
+            "expert": "move",
+            "pixel_xy": [
+              575.8998435054773,
+              392.48434237995826
+            ],
+            "color": "red",
+            "hand": "right",
+            "stand_off_m": 0.36
+          },
+          "execution": "executed"
+        },
+        {
+          "expert": "action",
+          "goal": {
+            "expert": "action",
+            "pixel_xy": [
+              649.452269170579,
+              661.7954070981211
+            ],
+            "color": "red",
+            "hand": "right",
+            "hand_point": "fingers",
+            "closure": 0,
+            "stroke_m": [
+              0.05,
+              0,
+              0
+            ]
+          },
+          "execution": "executed",
+          "feedback": {
+            "visual_press_displacement_m": 0.00839938306743171
+          }
+        }
+      ]
+    }
+  ]
+}

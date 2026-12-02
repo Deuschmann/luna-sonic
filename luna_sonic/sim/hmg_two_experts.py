@@ -16,6 +16,7 @@ from .g1_api_planner import G1APIPlanner
 from .g1_sonic import rotation
 from .hmg_benchmark import file_hash, request_with_retry, safe_error_chain, write_json
 from .hmg_ego_pick import CAMERA, HEIGHT, WIDTH, PickSensors
+from .hmg_sensor_state import SensorOdometry, rgbd_points, sensor_slice
 from .hmg_tasks import TaskDecision
 from .render import png_bytes
 from .software_render import select_software_egl
@@ -67,35 +68,64 @@ class PostureDecision(TaskDecision):
 
 
 class EgoSensors(PickSensors):
+    def __init__(self, robot, sensor_odometry=False):
+        super().__init__(robot)
+        self.odometry = SensorOdometry(robot, self.intrinsics) if sensor_odometry else None
+        self.wrist_force = {}
+        self.empty_wrist_load = {}
+        for side in robot.hands:
+            name = f'gripper0_{side}_force_ee'
+            self.wrist_force[side] = (sensor_slice(robot.model, name), robot.model.sensor_objid[robot.model.sensor(name).id])
+
     def proprioception(self):
         s, d = self.robot, self.robot.data
+        state = self.odometry.body() if self.odometry is not None else None
         return {'body_joint_positions_rad': d.qpos[s.qa].tolist(),
                 'body_joint_velocities_rad_s': d.qvel[s.va].tolist(),
                 'finger_joint_positions_rad': {name: d.qpos[s.model.jnt_qposadr[s.model.actuator_trnid[h['act'], 0]]].tolist()
                                                for name, h in s.hands.items()},
-                'base_orientation_wxyz': d.qpos[3:7].tolist(),
-                'base_angular_velocity_rad_s': d.qvel[3:6].tolist()}
+                'base_orientation_wxyz': (d.qpos[3:7] if state is None else state.quaternion).tolist(),
+                'base_angular_velocity_rad_s': (d.qvel[3:6] if state is None else state.angular_velocity).tolist()}
 
     def body(self):
+        if self.odometry is not None:
+            return self.odometry.body()
         s, d = self.robot, self.robot.data
         heading = rotation(d.qpos[3:7])[:, 0]
         return BodyState(d.qpos[:3].copy(), math.atan2(heading[1], heading[0]),
                          {name: d.site_xpos[h['site']].copy() for name, h in s.hands.items()})
 
-    def fingertip_contacts(self):
-        """Simulate binary tactile feedback without revealing what was touched."""
+    def capture(self, carrying=False):
+        if self.odometry is None:
+            return super().capture()
+        return self.odometry.capture(*self.capture_rgbd(), carrying=carrying)
+
+    def grip_signals(self):
+        """Measure closure error and wrist load with respect to the unloaded hand."""
         robot = self.robot
-        tip_sides = {body: side for side, hand in robot.hands.items() for body in hand['fingertips'].values()}
-        touched = {side: set() for side in robot.hands}
-        for contact in robot.data.contact[:robot.data.ncon]:
-            if contact.dist > 0.:
-                continue
-            first, second = robot.model.geom_bodyid[[contact.geom1, contact.geom2]]
-            for tip, other in ((first, second), (second, first)):
-                side = tip_sides.get(tip)
-                if side is not None and not robot.model.body(other).name.startswith(('robot0_', 'gripper0_')):
-                    touched[side].add(int(tip))
-        return {side: len(tips) for side, tips in touched.items()}
+        if self.odometry is not None:
+            self.odometry.update_kinematics()
+        kinematics = self.odometry.kinematics if self.odometry is not None else robot.data
+        readings = {}
+        for side, hand in robot.hands.items():
+            actuators = hand['act']
+            positions = robot.data.qpos[robot.model.jnt_qposadr[robot.model.actuator_trnid[actuators, 0]]]
+            target = robot.data.ctrl[actuators]
+            residual = np.maximum(0., (target-positions)*np.sign(target))[[2, 4, 6]]
+            channel, site = self.wrist_force[side]
+            force = robot.data.sensordata[channel]
+            vertical = float(kinematics.site_xmat[site].reshape(3,3)[2] @ force)
+            load = vertical-self.empty_wrist_load.get(side, vertical)
+            readings[side] = {'closing_error_rad': residual.tolist(), 'wrist_force_n': force.tolist(),
+                              'vertical_wrist_force_n': vertical, 'added_wrist_load_n': load,
+                              'obstruction_detected': bool(residual.max() > .16),
+                              'support_detected': bool(residual.max() > .16 or load > 1.25)}
+        return readings
+
+    def tare_hands(self, sides):
+        signals = self.grip_signals()
+        for side in sides:
+            self.empty_wrist_load[side] = signals[side]['vertical_wrist_force_n']
 
 
 def locate(frame, pixel_xy, color, radius=55):
@@ -138,6 +168,16 @@ def project(frame, target):
 
 def locate_pixels(frame, pixel_xy, color):
     return locate(frame, (np.asarray(pixel_xy)*1000/[WIDTH-1, HEIGHT-1]).tolist(), color)
+
+
+def refresh_target(frame, prior, color):
+    if color not in COLORS:
+        return None
+    try:
+        point = locate(frame, np.clip(project(frame, prior), 0, 1000), color)
+    except ValueError:
+        return None
+    return point if point is not None and np.linalg.norm(point-prior) <= .09 else None
 
 
 class Router(G1APIPlanner):
@@ -244,8 +284,8 @@ class Router(G1APIPlanner):
             'For placing, choose the visible destination, keep the current grip while moving/lowering, '
             'then set closure=0 with grip_timing=after_stroke. A null hand pixel refers to that hand\'s '
             'current wrist, for a small relative adjustment only. Default height_m/end_height_m=-1. '
-            'Tool feedback separates motion execution from target progress. After grasp_no_contact or '
-            'grasp_unconfirmed, change grasp pixel, wrist orientation, or stance before trying again. '
+            'Tool feedback separates motion execution from target progress. After grasp_unconfirmed, '
+            'change grasp pixel, wrist orientation, or stance before trying again. '
             'After grasp_lost, reacquire the object before transport or release. If a contact goal is outside reach, move '
             'into reach first or choose a more precise pixel. If movement stalled, choose a different '
             'waypoint instead of repeating it. If the requested object is already lifted and held, '
@@ -424,11 +464,7 @@ class MovementExpert:
 
 
 def depth_points(frame, pixels):
-    u, v = np.rint(pixels).astype(int).T
-    depth = frame.depth[v.clip(0, HEIGHT-1), u.clip(0, WIDTH-1)]
-    k = frame.intrinsics
-    rays = np.column_stack(((u-k[0, 2])/k[0, 0], (v-k[1, 2])/k[1, 1], np.ones(len(u))))
-    return (rays*depth[:, None]) @ frame.camera_pose[:3, :3].T + frame.camera_pose[:3, 3]
+    return rgbd_points(frame, pixels) @ frame.camera_pose[:3, :3].T + frame.camera_pose[:3, 3]
 
 
 def grasp_scene_motion(scene, closed, probed, targets, wrist_motion):
@@ -529,28 +565,34 @@ class ActionExpert:
         self.feedback = {}
 
     def check_grasp(self, episode, sides, targets, stroke, scene, probe, color):
-        contacts = episode.sensors.fingertip_contacts()
-        check = {'contact_after_closure': {side: contacts[side] for side in sides}}
+        fingers = episode.sensors.grip_signals()
+        check = {'finger_encoders_after_closure': {side: fingers[side] for side in sides}}
         self.feedback['grasp_check'] = check
-        if not all(contacts[side] for side in sides):
-            return 'grasp_no_contact'
         if not targets:
             return 'grasp_unconfirmed'
         closed = episode.sensors.capture()
         before = episode.sensors.body().wrists
         distance = np.linalg.norm(stroke)
         step = stroke * min(1., .04/max(distance, 1e-6)) if distance > 0 else np.array([0., 0., .04])
-        probe({side: before[side]+step for side in sides})
-        contacts = episode.sensors.fingertip_contacts()
+        goals = {}
+        for side in sides:
+            commanded = getattr(episode.last_command, side+'_grasp_position')
+            preload = np.asarray(commanded)-before[side]
+            preload *= min(1., .02/max(np.linalg.norm(preload), 1e-6))
+            goals[side] = before[side]+preload+step
+        probe(goals)
+        probed = episode.sensors.capture()
+        fingers = episode.sensors.grip_signals()
         after = episode.sensors.body().wrists
         motion = np.mean([after[side]-before[side] for side in sides], axis=0)
-        check.update(contact_after_probe={side: contacts[side] for side in sides},
+        check.update(finger_encoders_after_probe={side: fingers[side] for side in sides},
                      probe_setpoint_m=step.tolist(), wrist_motion_m=motion.tolist())
-        if np.linalg.norm(motion) < .014 or not all(contacts[side] for side in sides):
+        if np.linalg.norm(motion) < .014:
             return 'grasp_unconfirmed'
-        probed = episode.sensors.capture()
         evidence = grasp_scene_motion(scene, closed, probed, targets, motion)
         check.update(evidence)
+        if not any(fingers[side]['support_detected'] for side in sides):
+            return 'grasp_unconfirmed'
         if evidence['following_points'] >= max(3, math.ceil(.20*evidence['tracked_points'])):
             check['visual_evidence'] = 'tracked_points'
             return 'grasp_verified'
@@ -589,6 +631,13 @@ class ActionExpert:
             if refreshed is None:
                 return 'target_not_visible'
             contact = refreshed - basis @ shape
+        if grasp_frame is not None:
+            updated = refresh_target(episode.sensors.capture(), target, request['color'])
+            if updated is not None:
+                target = updated
+                contact = target - basis @ shape
+            if closure >= .5:
+                episode.sensors.tare_hands([hand])
         reach('contact', contact, 0., .42)
         reach('set_grip', contact, closure, .65)
         if grasp_frame is not None and closure >= .5:
@@ -601,9 +650,28 @@ class ActionExpert:
                 reach('grasp_open', contact, 0., .65)
                 return status
         reach('stroke', contact+stroke, closure, .9)
+        if (grasp_frame is not None and closure == 0 and request['hand_point'] == 'fingers'
+                and 0 < request['stroke_m'][0] <= .06 and request['color'] != 'none'):
+            latest = refresh_target(episode.sensors.capture(), target+stroke, request['color'])
+            if latest is not None:
+                progress = float((latest-target) @ basis[:, 0])
+                self.feedback['visual_press_displacement_m'] = progress
+                if progress < .012:
+                    reach('press_followup', contact+stroke+basis[:, 0]*.025, closure, .65)
         if grasp_frame is not None and closure >= .5:
-            if not episode.sensors.fingertip_contacts()[hand]:
-                return 'grasp_lost'
+            if not episode.sensors.grip_signals()[hand]['support_detected']:
+                frame = episode.sensors.capture()
+                expected = target+stroke
+                observed = refresh_target(frame, expected, request['color'])
+                if (observed is None or float((observed-target) @ stroke) < .60*float(stroke @ stroke)
+                        or np.linalg.norm(observed-episode.sensors.body().wrists[hand]) > .25):
+                    return 'grasp_lost'
+                reach('grasp_confirm_hold', contact+stroke, closure, .32)
+                settled = refresh_target(episode.sensors.capture(), observed, request['color'])
+                stable = settled is not None and np.linalg.norm(settled-observed) <= .025
+                self.feedback['visual_hold_check'] = {'target_visible_and_stable': bool(stable)}
+                if not stable:
+                    return 'grasp_unconfirmed'
             return 'grasp_verified'
         return 'executed'
 
@@ -666,6 +734,8 @@ class ActionExpert:
         if has_visual_target:
             run_stage('clearance', clearance, start, request['height_m'], .65)
             run_stage('pre_contact', pre, start, request['height_m'], .45)
+            if grasp_frame is not None and new_grips:
+                episode.sensors.tare_hands(new_grips)
             run_stage('contact', contact, start, request['height_m'], .42)
         if before:
             run_stage('set_grip', contact, final, request['height_m'], .70)
@@ -691,10 +761,10 @@ class ActionExpert:
             run_stage('retreat', retreat, final, request['end_height_m'], .55)
 
         status = 'grasp_verified' if grasp_frame is not None and new_grips else 'executed'
-        contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
+        fingers = episode.sensors.grip_signals() if episode.feedback_enabled else None
         if grasp_frame is not None:
             loaded = [side for side in sides if final[side] >= .5]
-            if loaded and not all(contacts[side] for side in loaded):
+            if loaded and not any(fingers[side]['support_detected'] for side in loaded):
                 for side in loaded:
                     episode.held.pop(side, None)
                 return 'grasp_lost'
@@ -707,10 +777,10 @@ class ActionExpert:
                 self.feedback['push_base_motion'] = movement.feedback
                 if drive_status not in ('executed', 'already_in_range'):
                     status = drive_status
-            contacts = episode.sensors.fingertip_contacts() if episode.feedback_enabled else None
+            fingers = episode.sensors.grip_signals() if episode.feedback_enabled else None
         for side in sides:
             closed = final[side] >= .5 if grasp_frame is not None else final[side] > .2
-            if closed and (contacts is None or contacts[side]):
+            if closed and (fingers is None or fingers[side]['support_detected']):
                 measured = episode.sensors.body().wrists[side]
                 episode.save_hold({side: (measured, contact_goals[side][1], final[side])})
             else:
@@ -719,9 +789,12 @@ class ActionExpert:
 
 
 class Episode:
-    def __init__(self, robot, folder, video, frame_stride=5, max_seconds=50., on_tick=None):
+    def __init__(self, robot, folder, video, frame_stride=5, max_seconds=50., on_tick=None, sensor_odometry=False):
         self.robot = robot
-        self.sensors = EgoSensors(robot)
+        self.sensors = EgoSensors(robot, sensor_odometry)
+        if sensor_odometry:
+            state = self.sensors.body()
+            robot.planner.frames[:, :7] = np.r_[state.base, state.quaternion]
         self.frame_stride = frame_stride
         self.max_ticks = round(max_seconds*50)
         self.video = cv2.VideoWriter(str(folder/'episode.mp4'), cv2.VideoWriter_fourcc(*'mp4v'),
@@ -761,13 +834,18 @@ class Episode:
             if self.robot.tick >= self.max_ticks:
                 raise TimeoutError('Simulation step budget reached')
             execution = hand_command(command, self.world_hold()) if follow else command
-            self.robot.advance(execution)
+            state = self.sensors.body() if self.sensors.odometry is not None else None
+            self.robot.advance(execution, measured_body=state)
             self.last_command = execution
             self.scores.append(get_task_success(self.robot.env))
             if self.on_tick is not None:
                 self.on_tick()
+            frame = None
+            if self.sensors.odometry is not None and self.robot.tick % 10 == 0:
+                frame = self.sensors.capture(carrying=follow)
             if self.video is not None and self.robot.tick % self.frame_stride == 0:
-                image = np.hstack((self.robot.capture(), self.sensors.capture().rgb))
+                head_rgb = frame.rgb if frame is not None else self.sensors.capture_rgbd()[0]
+                image = np.hstack((self.robot.capture(), head_rgb))
                 cv2.putText(image, f'{expert} / {stage}', (18, 28), cv2.FONT_HERSHEY_SIMPLEX,
                             .68, (255,255,255), 2)
                 self.video.write(cv2.cvtColor(image, cv2.COLOR_RGB2BGR))
@@ -813,16 +891,16 @@ def inspect_lift(episode, frame, reference):
     except ValueError:
         pixel = None
     center = None if pixel is None else locate(frame, pixel, color, radius=120)
-    contacts = episode.sensors.fingertip_contacts()
+    fingers = episode.sensors.grip_signals()
     wrists = episode.sensors.body().wrists
     wrist_center = np.mean([wrists[side] for side in sides], axis=0)
-    feedback = {'external_tip_contacts': contacts, 'visual_lift_m': None, 'lift_verified': False}
+    feedback = {'finger_encoders': fingers, 'visual_lift_m': None, 'lift_verified': False}
     if center is not None:
         rise = float(center[2] - start[2])
         feedback.update(visual_lift_m=rise, target_wrist_distance_m=float(np.linalg.norm(center-wrist_center)))
         feedback['lift_verified'] = bool(rise >= .08 and np.linalg.norm(center[:2]-old_xy) <= .24
                                          and feedback['target_wrist_distance_m'] <= .32
-                                         and all(contacts[side] for side in sides))
+                                         and any(fingers[side]['support_detected'] for side in sides))
     return feedback
 
 
@@ -876,12 +954,14 @@ def main():
         parser.error('Decision or simulation budget outside supported range')
     code_hash = file_hash(Path(__file__))
     args.output.mkdir(parents=True, exist_ok=False)
+    cv2.setNumThreads(2)
     select_software_egl()
     from .hmg_suite import HMGTaskSonic
 
     source = root.parent/f'humanoidmimicgen/external/source_demo/datasets/{args.task}/demo.hdf5'
-    episode = Episode(HMGTaskSonic(args.task, root.parent/'SONIC', source), args.output, not args.no_video,
-                      frame_stride=10 if extended else 5, max_seconds=args.max_seconds)
+    robot = HMGTaskSonic(args.task, root.parent/'SONIC', source, sensor_control=True)
+    episode = Episode(robot, args.output, not args.no_video,
+                      frame_stride=10 if extended else 5, max_seconds=args.max_seconds, sensor_odometry=True)
     episode.feedback_enabled = extended and not args.legacy_feedback
     router = None
     requests = []
@@ -976,8 +1056,8 @@ def main():
                             sides = reference[-1]
                             wrists = episode.sensors.body().wrists
                             wrist_rise = min(float(wrists[side][2] - start_wrists[side][2]) for side in sides)
-                            contacts = episode.sensors.fingertip_contacts()
-                            if wrist_rise < .065 or not all(contacts[side] for side in sides):
+                            fingers = episode.sensors.grip_signals()
+                            if wrist_rise < .065 or not any(fingers[side]['support_detected'] for side in sides):
                                 return False
                             observed = inspect_lift(episode, episode.sensors.capture(), reference)
                             if observed['lift_verified'] and observed['visual_lift_m'] >= .105:
@@ -993,8 +1073,8 @@ def main():
                         )
                         if episode.feedback_enabled:
                             record['feedback'] = {
-                                **action.feedback, 'external_tip_contacts': episode.sensors.fingertip_contacts(),
-                                'commanded_closed_hands': list(episode.held),
+                                **action.feedback, 'grip_sensor_feedback': episode.sensors.grip_signals(),
+                                'verified_grasp_hands': list(episode.held),
                             }
                         if reference is not None and record['execution'] in ('executed', 'grasp_verified'):
                             observed = inspect_lift(episode, episode.sensors.capture(), reference)
@@ -1061,6 +1141,8 @@ def main():
                   'decision_budget': decision_budget, 'simulation_limit_s': args.max_seconds,
                   'api_retries_per_decision': args.api_retries,
                   'code_sha256': code_hash,
+                  'odometry': {'visual_updates': episode.sensors.odometry.visual_updates,
+                               'visual_misses': episode.sensors.odometry.visual_misses},
                   'feedback_enabled': episode.feedback_enabled, 'completion': completion,
                   'replayed_prefix': str(args.prefix_plan) if args.prefix_plan else None,
                   'pixel_coordinates': ('raw_640x480' if extended or not plan_path else
