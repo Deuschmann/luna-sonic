@@ -1,0 +1,10 @@
+SOURCE 02_push_button recorded
+[warning] state diverged by 0.057766039477 for ep demo_1 at step 193
+Episode demo_1 task success: True (success_steps=50/563, first_success_step=196, final_success=False)
+SOURCE 02_push_button state
+Episode demo_1 task success: True (success_steps=83/563, first_success_step=196, final_success=True)
+SOURCE 05_drill_lift recorded
+[warning] state diverged by 0.000024101412 for ep demo_1 at step 193
+Episode demo_1 task success: False (success_steps=0/591, first_success_step=never, final_success=False)
+SOURCE 05_drill_lift state
+Episode demo_1 task success: True (success_steps=52/591, first_success_step=539, final_success=True)
