@@ -1,0 +1,106 @@
+{
+  "dataset": "linkenv/humanoidmimicgen-g1-benchmark",
+  "revision": "acf6b53853dd0199bf852286ca68067cc37472ff",
+  "shard": "shard_000",
+  "splits": {
+    "train": [
+      0,
+      12,
+      24,
+      48,
+      72,
+      96
+    ],
+    "val": [
+      36,
+      84
+    ],
+    "test": [
+      60,
+      108
+    ]
+  },
+  "pairs": [
+    {
+      "task": "02_push_button",
+      "episode": 0,
+      "sha256": {
+        "mp4": "39207af8771d4efe2f50eecefd81354ddeedfa7496b752426c7381d254e46f19",
+        "parquet": "cd1474239b6403b0f8a5b41d16bca4274b3c1dc1b5924d974b58bab533683da1"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 12,
+      "sha256": {
+        "mp4": "0b3f51cd041a31595fd9df211eb56eab4c3faf390f855c3d30af25fbf4015b54",
+        "parquet": "4aeb85e2b35092dc715d2fded16eb389f9f27d8f867c4b1a93ef4e87cd3f6cf3"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 24,
+      "sha256": {
+        "mp4": "4035ed915ff983662a0a5042f56e640f37888348c6217ed052f3a55ee746cbe6",
+        "parquet": "fc804ed6cc30f2c682ae707f3c450a86728d15f1fcb5d61326091973a524345f"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 36,
+      "sha256": {
+        "mp4": "05b0d7f6661b25588c094a1eeeba17f6fa48ef6139192cf39a27d57332e47aac",
+        "parquet": "4915315d79304a87357d8c1be347359d9a6c3c5bebcb951138c51c77a1888a8f"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 48,
+      "sha256": {
+        "mp4": "329448915bb61d7155f8f05e4c28d47f39d4c4a7e33515ed10a25c8ec9096eb3",
+        "parquet": "5e640d981b984a4c5b595001057697cf39386f36983b529f37936c2a6418a00b"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 60,
+      "sha256": {
+        "mp4": "54cfa1fed7cbd79b2954108c0019e3b14e8d11e2a3601d78d6b9230572e14e3b",
+        "parquet": "920977d68e8590fec5540a30b9de2d4fb3a05d4f64e82edd7b5f1c157e736b4a"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 72,
+      "sha256": {
+        "mp4": "5e3f7a9bdd9e186aa37acef712383414f89f754c6958af29c8eefa2ed495b9b3",
+        "parquet": "32faae5642633918f26545f546158c473f45f562b38ca3f514f4c6a0240cd94a"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 84,
+      "sha256": {
+        "mp4": "7ba42fe6d5b0ee46bd1369416ceaae27215e7551a68c2850e9d95a36dbecd358",
+        "parquet": "0aec647e013cfbeaafb487f35dd6b2f208a177ba51a1711157255de57fa25b65"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 96,
+      "sha256": {
+        "mp4": "a4653d4b0630a91434804fe0de09572727359e9a78447f97b150dcdd94773e6e",
+        "parquet": "87a1c94bd968c699df741402764af9954eddac1c6c168667c266c5e2b0a5326d"
+      }
+    },
+    {
+      "task": "02_push_button",
+      "episode": 108,
+      "sha256": {
+        "mp4": "67a163686107b63c80853f7c99ee2641ba9b150f498ba406ed25df59276c4ba9",
+        "parquet": "61ef9c442a2b646932cd86bed75c5a9be90fc604cccf19902e56de8be3d29a25"
+      }
+    }
+  ],
+  "errors": []
+}
