@@ -141,7 +141,7 @@ def locate_pixels(frame, pixel_xy, color):
 
 
 class Router(G1APIPlanner):
-    def select(self, task, rgb, state, moves):
+    def select(self, task, rgb, state, moves, history):
         def vector(size):
             return {'type': 'array', 'items': {'type': 'number'}, 'minItems': size, 'maxItems': size}
 
@@ -157,8 +157,8 @@ class Router(G1APIPlanner):
                                         'closure': {'type': 'number'}, 'stroke_m': vector(3)})
         available = ([move] if moves < 2 else [])+[action, call_schema('stop', {})]
         common = ('Choose which local expert to call. Use the robot head image and body state. '
-                  'Return a visible target point [x,y] normalized 0-1000, '
-                  'origin top left. Pick the red face for a button. For a yellow-black drill, '
+                  'Return RAW image pixels [x,y], x 0..639 and y 0..479, origin top left. '
+                  'Pick the red face for a button. For a yellow-black drill, '
                   'point at the lower yellow section next to the handle, just above the table. '
                   'Choose the more accessible hand, prefer the right hand for a nearly centered target. ')
         detail = ('Choose move when the target is farther than arm reach. Move preserves facing and approaches. '
@@ -167,10 +167,11 @@ class Router(G1APIPlanner):
                   'point, sets closure (0 open, 1 closed), then executes the stroke in meters '
                   '[forward,left,up] relative to the robot. For a button use fingers, closure 0, '
                   'and stroke [0.05,0,0]. For lifting a handled object use grasp_center, closure 1, '
-                  'and stroke [0,0,0.24]. Choose stop if the task target cannot be located. ')
+                   'and stroke [0,0,0.24]. If the previous point could not be localized, '
+                   'select a visible point on the target in the current frame. Stop if the target is occluded. ')
         context = ('This is the initial observation, before approaching.' if moves == 0 else
                    'The movement expert already approached the target. Choose action if now in reach.')
-        request = {'task': task, 'proprioception': state}
+        request = {'task': task, 'proprioception': state, 'recent_tools': history[-3:]}
         self.last_record = {'input': request, 'image': CAMERA, 'previous_move_calls': moves}
         response = self.client.responses.create(
             model=self.model, store=False, max_output_tokens=900, reasoning={'effort': 'low'},
@@ -737,7 +738,8 @@ def main():
                                                           [dict(r.get('execution_goal', r['goal']), execution=r.get('execution'),
                                                                 feedback=r.get('feedback')) for r in requests])
                 else:
-                    select = lambda: router.select(TRIALS[args.task], frame.rgb, state, moves)
+                    select = lambda: router.select(TRIALS[args.task], frame.rgb, state, moves,
+                                                   [dict(r['goal'], execution=r.get('execution')) for r in requests])
                 request = request_with_retry(
                     select, api_progress, max_requests=decision_budget+3, retries=args.api_retries, redactions=redactions,
                     on_progress=lambda: write_json(args.output/'api_progress.json', api_progress),
@@ -828,21 +830,38 @@ def main():
                 continue
             if recorded and expert == 'action' and request['pixel_xy'] is None:
                 request = dict(request, pixel_xy=project(frame, target))
-            validate(request, expert)
-            target = locate(frame, request['pixel_xy'], request['color'])
             record = {'expert': expert, 'goal': request, 'api': None if recorded else router.last_record,
-                      'visual_target_m': None if target is None else target.tolist(),
+                      'pixel_coordinates': 'normalized_0_to_1000' if recorded else 'raw_640x480',
                       'image_file': capture_path.name}
             requests.append(record)
+            try:
+                validate(request, expert)
+                if not recorded and (request['pixel_xy'][0] >= WIDTH or request['pixel_xy'][1] >= HEIGHT):
+                    raise ValueError('Expected a pixel inside the 640×480 head-camera image')
+            except ValueError as exc:
+                if recorded:
+                    raise
+                record.update(execution='invalid_goal', message=str(exc))
+                write_json(args.output/'expert_progress.json', requests)
+                continue
+            lookup = locate if recorded else locate_pixels
+            target = lookup(frame, request['pixel_xy'], request['color'])
+            record['visual_target_m'] = None if target is None else target.tolist()
             print(json.dumps({k:v for k,v in record.items() if k != 'api'}), flush=True)
             if target is None:
-                raise ValueError(f'{expert} did not receive a visible 3D target')
+                if recorded:
+                    raise ValueError(f'{expert} did not receive a visible 3D target')
+                record['execution'] = 'target_not_visible'
+                write_json(args.output/'expert_progress.json', requests)
+                continue
             if expert == 'move':
                 record['execution'] = MovementExpert().execute(request, target, heading, episode)
                 moves += 1
             else:
                 ActionExpert().execute(request, target, heading, episode)
+                record['execution'] = 'executed'
                 break
+            write_json(args.output/'expert_progress.json', requests)
     except Exception as exc:
         error = safe_error_chain(exc, redactions)[0]
     finally:
@@ -857,7 +876,8 @@ def main():
                   'code_sha256': code_hash,
                   'feedback_enabled': episode.feedback_enabled, 'completion': completion,
                   'replayed_prefix': str(args.prefix_plan) if args.prefix_plan else None,
-                  'pixel_coordinates': 'raw_640x480' if extended else 'normalized_0_to_1000',
+                  'pixel_coordinates': ('raw_640x480' if extended or not plan_path else
+                                        'normalized_0_to_1000' if args.local_plan else 'per_request'),
                   'any_success': bool(success), 'final_success': bool(final['official_task_success']),
                   'first_success_s': success[0]/50 if success else None, 'success_frames': len(success),
                   'duration_s': len(episode.scores)/50, 'requests': requests, 'trace': episode.traces,

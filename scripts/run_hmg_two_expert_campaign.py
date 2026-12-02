@@ -1,4 +1,4 @@
-"""Run the seven extended HMG tasks with at most two workers."""
+"""Run the selected HMG tasks with at most two workers."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -7,8 +7,9 @@ from pathlib import Path
 import subprocess
 
 
-TASKS = ('01_box_lift_floor', '03_box_lift', '04_push_shelf_forward', '06_drill_pnp',
-         '07_box_table_to_shelf', '08_pick_drill_from_holder', '09_obstacle_aware_pick_drill')
+EXTENDED_TASKS = ('01_box_lift_floor', '03_box_lift', '04_push_shelf_forward', '06_drill_pnp',
+                  '07_box_table_to_shelf', '08_pick_drill_from_holder', '09_obstacle_aware_pick_drill')
+TASKS = tuple(sorted((*EXTENDED_TASKS, '02_push_button', '05_drill_lift')))
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -36,7 +37,7 @@ def main():
     parser.add_argument('--max-decisions', type=int, default=7)
     parser.add_argument('--api-retries', type=int, choices=(0, 1, 2), default=1)
     args = parser.parse_args()
-    tasks = list(dict.fromkeys(args.task or TASKS))
+    tasks = list(dict.fromkeys(args.task or EXTENDED_TASKS))
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     summary = []
