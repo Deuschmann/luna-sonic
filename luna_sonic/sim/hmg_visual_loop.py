@@ -65,6 +65,7 @@ def run(args):
     from ..api_config import APISettings
     from ..visual_backends import GPTStrategy, LocalVisionWorker
 
+    calibrated_profile = args.lockstep or args.calibrated_profile
     args.output.mkdir(parents=True, exist_ok=False)
     hashes = {s: hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in CODE_SOURCES}
     manifest = ROOT.parent/'models/vision_jev/manifest.json'
@@ -104,7 +105,7 @@ def run(args):
         nonlocal last_snapshot
         last_snapshot += 1
         path = args.output/f'rgb_{last_snapshot:04}.png'
-        rgb = sensors.last_image if args.lockstep and sensors.last_image is not None else sensors.image()
+        rgb = sensors.last_image if calibrated_profile and sensors.last_image is not None else sensors.image()
         path.write_bytes(png_bytes(rgb))
         state = sensors.observation(adapter)
         evidence, _ = adapter.visual_context()
@@ -121,7 +122,8 @@ def run(args):
         source = ROOT.parent/'humanoidmimicgen/external/source_demo/datasets'/args.task/'demo.hdf5'
         robot = HMGTaskSonic(args.task, ROOT.parent/'SONIC', source, sensor_control=True)
         sensors = RGBSensors(robot, track_drill=args.task == '05_drill_lift')
-        adapter = ShortMotionAdapter(robot, sensors, validate_calibration=args.lockstep)
+        adapter = ShortMotionAdapter(robot, sensors, validate_calibration=calibrated_profile,
+                                     stabilize_reach=args.stabilize_reach)
         integration = mujoco.mjtState.mjSTATE_INTEGRATION
         before = np.empty(mujoco.mj_stateSize(robot.model, integration))
         after = np.empty_like(before)
@@ -134,7 +136,8 @@ def run(args):
         video = EpisodeVideo(robot, args.output/'episode.mp4', 10) if args.video else None
         instruction = robot.env.base_env.scene.instruction  # Task text, not state or scoring information.
         event('initialized', observation_channels=['head_rgb', 'encoders', 'pelvis_imu'],
-              task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file), lockstep=args.lockstep)
+              task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file),
+              lockstep=args.lockstep, calibrated_profile=calibrated_profile, stabilize_reach=args.stabilize_reach)
         physics_wall = time.monotonic()
         next_tick_wall = physics_wall
         script_index = 0
@@ -142,7 +145,7 @@ def run(args):
         last_hold_observation = -1000
         while robot.tick < round(args.seconds*50):
             now = sensors.ticket(task_version, strategy_version)
-            refresh_visual = (robot.tick % 12 == 0 if args.lockstep else
+            refresh_visual = (robot.tick % 12 == 0 if calibrated_profile else
                               adapter.active == 'approach_visible_target' and robot.tick % 14 == 0)
             if sensors.landmark is not None and refresh_visual:
                 sensors.image()
@@ -261,6 +264,8 @@ def run(args):
                         break
                     menu = [p for p in strategy.menu() if p.name not in rejected_actions]
                     if evidence and any(p.kind.startswith('rgb_') for p in menu):
+                        if args.stabilize_reach and 'right_fingers_retry' in strategy.allowed_actions:
+                            menu = [p for p in menu if p.name != 'right_fingers_open']
                         menu = [p for p in menu if p.kind != 'fingers' or p.amount > 0.
                                 or any(adapter.closure[s] > 0. for s in ('left', 'right')
                                        if p.side in (s, 'both'))]
@@ -313,6 +318,8 @@ def run(args):
                 # Never fast-forward the simulation to compensate for slow perception.
                 next_tick_wall = time.monotonic()
         event('physics_finished', outcome=outcome, elapsed_wall_s=time.monotonic()-physics_wall)
+        event('terminal_evaluation', first_success_tick=next((i+1 for i, score in enumerate(scores) if score), None),
+              final_success=bool(scores and scores[-1]), success_frames=sum(scores))
     except Exception as exc:
         outcome, error = 'error', type(exc).__name__
         event('error', type=error)
@@ -356,6 +363,8 @@ def run(args):
                       planner_reference_calls=len(robot.planner.records) if robot is not None else 0,
                       vision_source_commit=model_commit,
                       lockstep=args.lockstep,
+                      calibrated_profile=calibrated_profile,
+                      stabilize_reach=args.stabilize_reach,
                       peak_body_target_delta_rad=adapter.peak_target_delta if adapter is not None else None,
                       backend=args.backend,
                       confidence_threshold=args.threshold if args.backend == 'heads' else None,
@@ -386,6 +395,10 @@ def main():
     p.add_argument('--video', action='store_true')
     p.add_argument('--lockstep', action='store_true',
                    help='Calibration check for drill lift: pause the simulated clock during inference and make a decision every 45 ticks')
+    p.add_argument('--calibrated-profile', action='store_true',
+                   help='Use the validated drill stance and RGB sampling with asynchronous inference')
+    p.add_argument('--stabilize-reach', action='store_true',
+                   help='Keep the base stationary during a reachable drill grasp and correct wrist attitude from encoders')
     modes = p.add_mutually_exclusive_group()
     modes.add_argument('--strategy-file', type=Path)
     modes.add_argument('--scripted-primitives', choices=list(CATALOG), nargs='+')
@@ -393,8 +406,8 @@ def main():
     if not (0 < args.seconds <= 120 and 0 <= args.max_requests <= 12 and 1 <= args.max_choices <= 200
             and 0 <= args.threshold <= 1 and 1 <= args.replan_seconds <= 15):
         p.error('Invalid run bounds')
-    if args.lockstep and (args.task != '05_drill_lift' or args.scripted_primitives):
-        p.error('Lockstep calibration requires live local inference on 05_drill_lift')
+    if (args.lockstep or args.calibrated_profile or args.stabilize_reach) and (args.task != '05_drill_lift' or args.scripted_primitives):
+        p.error('Drill calibration requires live local inference on 05_drill_lift')
     raise SystemExit(run(args))
 
 

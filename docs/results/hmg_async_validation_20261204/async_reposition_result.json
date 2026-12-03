@@ -1,0 +1,452 @@
+{
+  "task": "05_drill_lift",
+  "outcome": "time_limit",
+  "error": null,
+  "video_error": null,
+  "simulation_seconds": 48.0,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "evaluation_only": {
+    "task": "05_drill_lift",
+    "instruction": "Pick up the drill.",
+    "time": 48.0000000000127,
+    "base": [
+      1.255615444465423,
+      0.06019865143175578,
+      0.7871863927717342
+    ],
+    "base_quaternion_wxyz": [
+      0.9996462784371262,
+      0.0016705532261390207,
+      -0.012705360577628418,
+      -0.023304528987194227
+    ],
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.7184046435424007,
+          0.1277573083289329,
+          0.8382901016677349
+        ],
+        "quaternion_wxyz": [
+          0.3920147551388768,
+          -0.3999142881326547,
+          0.5916441502225493,
+          -0.5799570616935326
+        ],
+        "displacement": [
+          -0.022766705803497045,
+          0.10446118059158369,
+          0.038269101667734784
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          1.4337209318466677,
+          0.1999549597244768,
+          0.871610566489603
+        ],
+        "quaternion_wxyz": [
+          0.9960987072465377,
+          0.02428772569854697,
+          0.08201452116073916,
+          -0.021704610591843698
+        ],
+        "target": [
+          1.4764422442712555,
+          0.20680848507115507,
+          0.8864117354223585
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            1.4944438845663932,
+            0.1354515776404893,
+            0.8582035854202935
+          ],
+          "index_1": [
+            1.6011881114330362,
+            0.1965575704009394,
+            0.8727652288469715
+          ],
+          "middle_1": [
+            1.5919304757268748,
+            0.19942556559015112,
+            0.8165951348516709
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          1.6056861869200314,
+          -0.047441761499459605,
+          0.9886299846806244
+        ],
+        "quaternion_wxyz": [
+          0.9997431159579684,
+          0.011312253089197536,
+          -0.009747044882803174,
+          -0.017050810559955887
+        ],
+        "target": [
+          1.641694086452732,
+          -0.03977127976124767,
+          0.9913257883927612
+        ],
+        "closure": 5.551115123125783e-17,
+        "fingertips": {
+          "thumb_2": [
+            1.6737865982728364,
+            0.012313649710425034,
+            0.9913188111957821
+          ],
+          "index_1": [
+            1.769862932920434,
+            -0.05676924518309311,
+            1.0201991755365025
+          ],
+          "middle_1": [
+            1.7709957993637813,
+            -0.05549923449591609,
+            0.9632245874592612
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": false,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "api_requests_started": 0,
+  "api_responses_consumed": 0,
+  "local_requests": 50,
+  "strategy_version": 1,
+  "physics_ticks_while_gpt_pending": 0,
+  "active_motion_ticks_while_gpt_pending": 0,
+  "physics_ticks_while_local_pending": 1045,
+  "planner_reference_calls": 50,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "lockstep": false,
+  "calibrated_profile": true,
+  "stabilize_reach": true,
+  "peak_body_target_delta_rad": 1.1307754314612513,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "fixed_strategy_live_vision",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "a3cd5bdb4855579d58ed52d7b2ec475661e5076631b9acf327267692b684891a",
+    "luna_sonic/visual_backends.py": "087a5361f4086628cee81287f6d450415f059ccbdb67c3e6d6ad99d3fbdf38ce",
+    "luna_sonic/sim/hmg_visual_adapter.py": "ab95da29148d0e0c0fe02699d43efdd89a4696c2fd556d47b41fb3056925dcaf",
+    "luna_sonic/sim/hmg_visual_loop.py": "e0eead51bf54750bad6607c6b9310298f58b95279d11ce3733106f75168a57bc",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": [
+    {
+      "tick": 48,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 92,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 136,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 180,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 224,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 268,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 312,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 356,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 400,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 444,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 488,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 546,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 588,
+      "action": "right_hand_clearance",
+      "status": "accepted"
+    },
+    {
+      "tick": 660,
+      "action": "right_hand_clearance",
+      "status": "accepted"
+    },
+    {
+      "tick": 730,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 797,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 864,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 931,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 999,
+      "action": "right_fingers_grip",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 1019,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 1082,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 1151,
+      "action": "right_hand_raise",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 1175,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 1212,
+      "action": "right_fingers_retry",
+      "status": "accepted"
+    },
+    {
+      "tick": 1281,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 1352,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 1416,
+      "action": "right_hand_raise",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 1436,
+      "action": "right_fingers_retry",
+      "status": "accepted"
+    },
+    {
+      "tick": 1500,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 1577,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 1643,
+      "action": "right_hand_raise",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 1666,
+      "action": "right_fingers_retry",
+      "status": "accepted"
+    },
+    {
+      "tick": 1733,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 1800,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 1872,
+      "action": "right_hand_raise",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 1890,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 1931,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 1968,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2004,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2040,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2078,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2114,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 2184,
+      "action": "right_hand_raise",
+      "status": "visual_precondition_changed"
+    },
+    {
+      "tick": 2208,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2244,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2280,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2316,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2352,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 2387,
+      "action": "hold",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 233.13577718287706
+}

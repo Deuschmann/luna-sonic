@@ -1,0 +1,249 @@
+[
+  {
+    "run": "async_reposition",
+    "application_tick": 1151,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2913,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0078,
+        "right_wrist_rise_m": 0.0041
+      },
+      {
+        "right_closing_resistance_rad": 0.0552,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0109,
+        "right_wrist_rise_m": 0.0081
+      }
+    ]
+  },
+  {
+    "run": "async_reposition",
+    "application_tick": 1416,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2932,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0083,
+        "right_wrist_rise_m": 0.002
+      },
+      {
+        "right_closing_resistance_rad": 0.0752,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0092,
+        "right_wrist_rise_m": 0.0017
+      }
+    ]
+  },
+  {
+    "run": "async_reposition",
+    "application_tick": 1643,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2913,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.022,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0652,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0225,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "async_reposition",
+    "application_tick": 1872,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2911,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0084,
+        "right_wrist_rise_m": 0.0019
+      },
+      {
+        "right_closing_resistance_rad": 0.0483,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0117,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "async_reposition",
+    "application_tick": 2184,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2912,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0141,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0527,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0158,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "async_contact",
+    "application_tick": 1195,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2915,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0233,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0583,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0208,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "async_contact",
+    "application_tick": 1357,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2911,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0411,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0467,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0363,
+        "right_wrist_rise_m": 0.0018
+      }
+    ]
+  },
+  {
+    "run": "async_contact",
+    "application_tick": 1591,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.291,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0294,
+        "right_wrist_rise_m": 0.0029
+      },
+      {
+        "right_closing_resistance_rad": 0.0613,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0301,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "async_contact",
+    "application_tick": 1823,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2913,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0228,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0505,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0237,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "live_end_to_end",
+    "application_tick": 1152,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2913,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0324,
+        "right_wrist_rise_m": 0.0
+      },
+      {
+        "right_closing_resistance_rad": 0.0484,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0316,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "live_end_to_end",
+    "application_tick": 1380,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2913,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0278,
+        "right_wrist_rise_m": 0.0025
+      },
+      {
+        "right_closing_resistance_rad": 0.0582,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0295,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "live_end_to_end",
+    "application_tick": 1617,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2914,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0449,
+        "right_wrist_rise_m": 0.0011
+      },
+      {
+        "right_closing_resistance_rad": 0.0552,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0485,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  },
+  {
+    "run": "live_end_to_end",
+    "application_tick": 1836,
+    "applied_status": "visual_precondition_changed",
+    "before_and_next_observation": [
+      {
+        "right_closing_resistance_rad": 0.2957,
+        "right_grip_unconfirmed": null,
+        "right_alignment_error_m": 0.0302,
+        "right_wrist_rise_m": 0.0012
+      },
+      {
+        "right_closing_resistance_rad": 0.0618,
+        "right_grip_unconfirmed": true,
+        "right_alignment_error_m": 0.0256,
+        "right_wrist_rise_m": 0.0
+      }
+    ]
+  }
+]

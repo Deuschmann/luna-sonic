@@ -91,9 +91,15 @@ class RGBSensors:
 
 
 class ShortMotionAdapter:
-    def __init__(self, robot, sensors, *, validate_calibration=False):
+    def __init__(self, robot, sensors, *, validate_calibration=False, stabilize_reach=False):
         self.robot, self.sensors = robot, sensors
         self.validate_calibration = validate_calibration
+        self.stabilize_reach = stabilize_reach
+        self.wrist_bias = np.zeros(3)
+        self.last_walk_tick = None
+        self.approach_stop = None
+        self.reach_error = None
+        self.reach_low_windows = 0
         body = sensors.body()
         yaw = Rotation.from_euler('z', body.heading)
         self.positions = {s: yaw.inv().apply(body.wrists[s]-body.base) for s in ('left', 'right')}
@@ -138,6 +144,11 @@ class ShortMotionAdapter:
         position = robot.data.qpos[self.sensors.finger_q[side]]
         return float(np.max(((command-position)*np.sign(command))[indices]))
 
+    def right_wrist_rotation_error(self, body, yaw):
+        actual = Rotation.from_quat(body.wrist_quaternions['right'], scalar_first=True)
+        desired = yaw*self.orientations['right']
+        return (yaw.inv()*(desired*actual.inv())*yaw).as_rotvec()
+
     def visual_context(self):
         tracker = self.sensors.landmark
         if tracker is None:
@@ -151,15 +162,23 @@ class ShortMotionAdapter:
                     'target_relative_m': rel.tolist() if rel is not None else None,
                     'calibrated_grasp_hand': 'right'}
         actions = {}
+        reaching = self.anchors['right'] is not None
+        stalled_reach = self.reach_low_windows >= 2
+        walk_settled = (not self.stabilize_reach or self.last_walk_tick is None
+                        or self.robot.tick-self.last_walk_tick >= 20)
+        stance_locked = bool(self.stabilize_reach and reaching and rel is not None
+                             and .31 < rel[0] < .59 and abs(rel[1]+.08) < .18 and not stalled_reach)
         if rel is not None and seen and rel[0] > .36:
             # Keep the target to the right of center for the right-hand work envelope.
             displacement = np.array([rel[0]-(.45 if self.validate_calibration else .43), rel[1]+.08])
             if rel[0] > .64:
                 displacement[1] *= .4
-            reaching = self.anchors['right'] is not None
             stand_off = .52 if self.validate_calibration else (.53 if reaching else .48)
             lateral_limit = .12 if self.validate_calibration else .14
-            if (rel[0] > stand_off or abs(displacement[1]) > lateral_limit) and not any(self.closure.values()):
+            if self.stabilize_reach and stalled_reach:
+                stand_off = .50
+            if (not stance_locked and (rel[0] > stand_off or abs(displacement[1]) > lateral_limit)
+                    and not any(self.closure.values())):
                 if not self.validate_calibration and rel[0] < .64 and abs(displacement[1]) < .08:
                     displacement[1] = 0.
                 actions['approach_visible_target'] = displacement
@@ -169,37 +188,55 @@ class ShortMotionAdapter:
                 actions['approach_visible_target'] = np.array([.24, 0.])
         if rel is None:
             return evidence, actions
+        reach_limit = .57 if self.validate_calibration else (.53 if reaching else .49)
+        recover_stance = stalled_reach and 'approach_visible_target' in actions
+        if self.stabilize_reach:
+            reach_limit = .52
         for side, sign in (('right', 1.),):
             wrist = body.wrists[side]
-            contact = target-yaw.apply([.102, sign*.055, -.077])
+            # The motion-validated grasp starts behind the visual handle landmark.
+            # Use the sensor-relative offset and keep the wrist stationary during closure.
+            hand_to_handle = [.130, sign*.058, -.085] if self.stabilize_reach else [.102, sign*.055, -.077]
+            contact = target-yaw.apply(hand_to_handle)
             # Search a small handle neighborhood only after sensor-confirmed loss.
             offsets = ([0., 0., 0.], [-.017, 0., -.032], [.016, .012, -.028], [0., -.016, .005])
             contact += yaw.apply(offsets[self.grip_attempt[side]])
             error = float(np.linalg.norm(contact-wrist))
             reached = self.grip_height[side]
             evidence[side+'_alignment_error_m'] = error
+            orientation_ready = True
+            if self.stabilize_reach:
+                angles = np.abs(self.right_wrist_rotation_error(body, yaw))
+                evidence[side+'_orientation_error_deg'] = np.rad2deg(angles).tolist()
+                evidence['stance_locked'] = stance_locked
+                evidence['reach_low_progress_windows'] = self.reach_low_windows
+                orientation_ready = bool(np.all(angles < [.25, .16, .25]))
             if reached is not None and self.closure[side] >= .8:
                 lifted = max(0., wrist[2]-reached)
                 evidence[side+'_wrist_rise_m'] = lifted
                 resistance = self.closing_resistance(side)
                 evidence[side+'_closing_resistance_rad'] = resistance
+                grip_age = self.robot.tick-self.grip_tick[side]
+                # An unloaded finger can still lag by 0.29 rad while the servo ramps closed.
+                # Inspect resistance after the measured unloaded settling period.
+                ready_tick = 65 if self.stabilize_reach else 42
+                retry_tick = 65 if self.stabilize_reach else 60
                 baseline = self.grip_pixel[side]
                 if baseline is not None and tracker.pixel is not None:
                     evidence[side+'_upward_image_motion_px'] = float(baseline[1]-tracker.pixel[1])
-                if resistance > .12 and self.robot.tick-self.grip_tick[side] >= 42:
+                if resistance > .12 and grip_age >= ready_tick:
                     if self.anchors[side][2]-reached < .175:
                         actions[side+'_hand_raise'] = self.anchors[side]+[0., 0., .06]
-                elif self.robot.tick-self.grip_tick[side] >= 60:
+                elif grip_age >= retry_tick:
                     evidence[side+'_grip_unconfirmed'] = True
                     if self.grip_attempt[side] < len(offsets)-1:
                         actions[side+'_fingers_retry'] = contact
-            elif (seen and .31 < rel[0] < (.57 if self.validate_calibration else
-                                          .53 if self.anchors[side] is not None else .49)
-                  and abs(rel[1]+sign*.08) < .15
+            elif (seen and walk_settled and not recover_stance
+                  and (stance_locked or (.31 < rel[0] < reach_limit and abs(rel[1]+sign*.08) < .15))
                   and not any(self.closure.values())):
                 if not self.clearance_reached[side] and wrist[2] < contact[2]+.075:
                     actions[side+'_hand_clearance'] = np.r_[wrist[:2], contact[2]+.11]
-                elif error > .036:
+                elif error > .036 or not orientation_ready:
                     actions[side+'_hand_align'] = contact
                 else:
                     actions[side+'_fingers_grip'] = contact
@@ -254,9 +291,16 @@ class ShortMotionAdapter:
                 self.orientations[side] = Rotation.identity()
                 if name.endswith('_align'):
                     self.clearance_reached[side] = True
+                    if self.stabilize_reach:
+                        distance = float(np.linalg.norm(delta))
+                        slow = self.reach_error is not None and distance > .045 and self.reach_error-distance < .012
+                        self.reach_low_windows = self.reach_low_windows+1 if slow else 0
+                        self.reach_error = distance
             else:
                 self.anchors[side] = grounded
                 if primitive.kind == 'rgb_grip':
+                    if self.stabilize_reach:
+                        self.anchors[side] = body.wrists[side].copy()
                     self.closure[side] = 1.
                     self.grip_height[side] = body.wrists[side][2]
                     self.grip_tick[side] = self.robot.tick
@@ -264,6 +308,9 @@ class ShortMotionAdapter:
                     self.grip_pixel[side] = pixel.copy() if pixel is not None else None
         self.hold()
         if primitive.kind in ('base', 'rgb_approach'):
+            self.wrist_bias[:] = 0.
+            self.reach_error = None
+            self.reach_low_windows = 0
             for s in self.anchors:
                 self.positions[s] = yaw.inv().apply(self.goal(s, body, yaw)-body.base)
                 self.anchors[s] = None
@@ -281,6 +328,13 @@ class ShortMotionAdapter:
                 self.velocity = grounded*(.24/np.linalg.norm(grounded))
             self.direction = math.remainder(self.sensors.body().heading+
                                             math.atan2(self.velocity[1], self.velocity[0]), 2*math.pi)
+            if self.stabilize_reach and grounded is not None and np.linalg.norm(grounded) < .20:
+                if self.approach_stop is None:
+                    self.approach_stop = (body.base[:2].copy(),
+                                          np.array([math.cos(self.direction), math.sin(self.direction)]),
+                                          float(np.clip(np.linalg.norm(grounded), .07, .13)))
+            else:
+                self.approach_stop = None
         elif primitive.kind == 'turn':
             self.facing = math.remainder(self.sensors.body().heading+primitive.amount, 2*math.pi)
         self.active, self.until_tick = name, self.robot.tick+round(primitive.seconds*50)
@@ -290,14 +344,29 @@ class ShortMotionAdapter:
         if self.robot.tick >= self.until_tick:
             self.hold()
         body = self.sensors.body()
+        if self.active == 'approach_visible_target' and self.approach_stop is not None:
+            origin, direction, distance = self.approach_stop
+            if float((body.base[:2]-origin) @ direction) >= distance:
+                self.hold()
+                self.until_tick = self.robot.tick
+        if self.active != 'approach_visible_target':
+            self.approach_stop = None
         yaw = Rotation.from_euler('z', body.heading)
         speed = float(np.linalg.norm(self.velocity))
+        if speed:
+            self.last_walk_tick = self.robot.tick
         command = replace(TaskDecision.idle(), mode='walk' if speed else 'idle', speed=speed,
                           facing_yaw=self.facing, movement_yaw=self.direction)
+        if self.stabilize_reach and self.anchors['right'] is not None and self.closure['right'] == 0.:
+            error = self.right_wrist_rotation_error(body, yaw)
+            self.wrist_bias = np.clip(self.wrist_bias+.02*error, -.35, .35)
         values = {}
         for s in ('left', 'right'):
             values[s+'_grasp_position'] = self.goal(s, body, yaw).tolist()
-            values[s+'_wrist_quaternion'] = (yaw*self.orientations[s]).as_quat(scalar_first=True).tolist()
+            orientation = self.orientations[s]
+            if self.stabilize_reach and s == 'right' and self.anchors[s] is not None:
+                orientation = Rotation.from_rotvec(self.wrist_bias)*orientation
+            values[s+'_wrist_quaternion'] = (yaw*orientation).as_quat(scalar_first=True).tolist()
             values[s+'_hand_closure'] = self.closure[s]
         self.robot.advance(replace(command, **values), measured_body=body)
         targets = self.robot.last_targets.copy()

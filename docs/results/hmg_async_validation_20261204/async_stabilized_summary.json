@@ -1,0 +1,20 @@
+{
+  "run": "async_stabilized",
+  "simulation_s": 0.0,
+  "physics_wall_s": null,
+  "local_choices": 0,
+  "api_requests": 0,
+  "gpt_pending_ticks": 0,
+  "local_pending_ticks": 0,
+  "local_latency_median_s": null,
+  "local_latency_p95_s": null,
+  "outcome": "error",
+  "final_success": false,
+  "first_success_tick": null,
+  "success_frames": 0,
+  "error": "RuntimeError",
+  "video_error": null,
+  "lift_m": null,
+  "accepted_actions": {},
+  "execution_feedback": {}
+}

@@ -1,0 +1,24 @@
+{
+  "run": "async_stabilized_valid",
+  "simulation_s": 40.0,
+  "physics_wall_s": 76.64097159402445,
+  "local_choices": 32,
+  "api_requests": 0,
+  "gpt_pending_ticks": 0,
+  "local_pending_ticks": 795,
+  "local_latency_median_s": 0.7951379891019315,
+  "local_latency_p95_s": 0.9166801164159551,
+  "outcome": "time_limit",
+  "final_success": false,
+  "first_success_tick": null,
+  "success_frames": 0,
+  "error": null,
+  "video_error": null,
+  "lift_m": -0.0005211567779400683,
+  "accepted_actions": {
+    "approach_visible_target": 10,
+    "right_hand_clearance": 3,
+    "right_hand_align": 18
+  },
+  "execution_feedback": {}
+}

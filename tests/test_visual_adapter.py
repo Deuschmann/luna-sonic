@@ -94,6 +94,69 @@ class ShortMotionTests(unittest.TestCase):
         self.assertIn('right_hand_clearance', options)
         self.assertNotIn('approach_visible_target', options)
 
+    def test_stabilized_reach_checks_attitude_without_restarting_walk(self):
+        import json
+        from types import SimpleNamespace
+        from scipy.spatial.transform import Rotation
+
+        self.adapter.stabilize_reach = True
+        target = self.np.array([.54, -.08, .93])
+        contact = target-[.102, .055, -.077]
+        self.adapter.sensors.landmark = SimpleNamespace(estimate=target, update_tick=0,
+                                                       pixel=self.np.array([300., 200.]))
+        self.adapter.anchors['right'] = contact.copy()
+        self.adapter.clearance_reached['right'] = True
+        self.body.wrists['right'] = contact.copy()
+        self.body.wrist_quaternions['right'] = Rotation.from_euler('y', -.28).as_quat(scalar_first=True)
+        evidence, options = self.adapter.visual_context()
+        self.assertTrue(json.loads(json.dumps(evidence))['stance_locked'])
+        self.assertIn('right_hand_align', options)
+        self.assertNotIn('right_fingers_grip', options)
+        self.assertNotIn('approach_visible_target', options)
+        self.adapter.tick()
+        self.assertGreater(self.adapter.wrist_bias[1], 0.)
+        self.body.wrist_quaternions['right'] = self.np.array([1., 0., 0., 0.])
+        _, options = self.adapter.visual_context()
+        self.assertIn('right_fingers_grip', options)
+
+    def test_short_visual_approach_stops_at_measured_distance(self):
+        from types import SimpleNamespace
+
+        self.adapter.stabilize_reach = True
+        self.adapter.sensors.landmark = SimpleNamespace(estimate=self.np.array([.56, -.08, .93]),
+                                                       update_tick=0, pixel=self.np.array([300., 200.]))
+        self.assertEqual(self.adapter.start('approach_visible_target'), 'accepted')
+        self.adapter.tick()
+        self.assertGreater(self.commands[-1].speed, 0.)
+        self.body.base[0] = .14
+        self.adapter.tick()
+        self.assertEqual(self.commands[-1].speed, 0.)
+        _, options = self.adapter.visual_context()
+        self.assertNotIn('right_hand_clearance', options)
+
+    def test_stabilized_grip_waits_out_unloaded_finger_lag(self):
+        from types import SimpleNamespace
+
+        self.adapter.stabilize_reach = True
+        self.adapter.sensors.landmark = SimpleNamespace(estimate=self.np.array([.45, -.08, .93]),
+                                                       update_tick=0, pixel=self.np.array([300., 200.]))
+        self.adapter.anchors['right'] = self.body.wrists['right'].copy()
+        self.adapter.closure['right'] = 1.
+        self.adapter.grip_height['right'] = self.body.wrists['right'][2]
+        self.adapter.grip_tick['right'] = 0
+        self.adapter.closing_resistance = lambda side: .2914
+        self.robot.tick = 50
+        _, options = self.adapter.visual_context()
+        self.assertNotIn('right_hand_raise', options)
+        self.assertNotIn('right_fingers_retry', options)
+        self.robot.tick = 65
+        self.adapter.closing_resistance = lambda side: .0742
+        _, options = self.adapter.visual_context()
+        self.assertIn('right_fingers_retry', options)
+        self.adapter.closing_resistance = lambda side: .23
+        _, options = self.adapter.visual_context()
+        self.assertIn('right_hand_raise', options)
+
 
 if __name__ == '__main__':
     unittest.main()
