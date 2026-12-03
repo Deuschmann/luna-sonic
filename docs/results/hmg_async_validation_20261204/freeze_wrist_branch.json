@@ -1,0 +1,12 @@
+{
+  "mode": "fixed_input_counterfactual",
+  "intervention_tick": 1053,
+  "terminal_tick": 1203,
+  "prefix_max_abs_qpos_error": 0.0,
+  "first_loss_tick": 1096,
+  "success_frames_after_branch": 42,
+  "final_success": false,
+  "final_lift_m": 0.038269101667734784,
+  "closing_command": 1.0,
+  "api_requests": 0
+}
