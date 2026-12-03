@@ -1,0 +1,588 @@
+[
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "original_action",
+    "reverse_options": false,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "{\"subgoal\": \"Approach the table while keeping the drill in view, then reach and grasp it.\", \"target\": \"The upright yellow-and-black drill near the center of the white tabletop ahead.\", \"constraints\": \"Keep both hands controlled and clear of the table legs. Approach gradually; do not close fingers until a hand is positioned around the drill handle.\", \"proprioception\": {\"time_s\": 3.02, \"base_estimate_m\": [0.0231, -0.0121, 0.7912], \"attitude_estimate_wxyz\": [0.9999, -0.0023, 0.0027, -0.0151], \"angular_velocity_rad_s\": [0.0039, -0.0413, -0.0084], \"body_joint_positions_rad\": [0.004, 0.0229, 0.0438, 0.1692, -0.1736, -0.0126, -0.0195, 0.0049, -0.1064, 0.1694, -0.151, -0.0166, 0.0159, 0.0112, 0.0069, 0.0679, 0.3475, -0.3296, -0.1163, -0.3426, 0.0087, 0.3509, 0.0464, -0.3859, 0.3247, -0.0666, 0.4249, -0.0496, -0.3109], \"hands\": {\"left\": {\"wrist_relative_m\": [0.1747, 0.1521, 0.0941], \"finger_positions_rad\": [-0.0007, 0.001, 0.0002, -0.0002, -0.0, -0.0002, -0.0], \"finger_command_error_rad\": [0.0007, -0.001, -0.0002, 0.0002, 0.0, 0.0002, 0.0], \"wrist_force_sensor_n\": [-1.0023, 0.1616, 10.4378], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0062}, \"right\": {\"wrist_relative_m\": [0.1842, -0.1568, 0.0906], \"finger_positions_rad\": [-0.0007, -0.0009, -0.0001, -0.0, -0.0, -0.0, -0.0], \"finger_command_error_rad\": [0.0007, 0.0009, 0.0001, 0.0, 0.0, 0.0, 0.0], \"wrist_force_sensor_n\": [-0.5923, 0.7023, 6.9669], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0068}}, \"estimation\": \"Local foot kinematics and IMU; drift possible. RGB only; no depth or object truth.\"}}",
+      "question": "Which next short robot action best advances the current subgoal in this image? Choose hold if motion is unnecessary or unsafe; choose replan if the strategy is invalid.",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "hold",
+          "text": "Hold the current body and hand targets; do not open fingers."
+        },
+        {
+          "id": "replan",
+          "text": "Hold and ask GPT for a revised strategy; evidence or progress is insufficient."
+        },
+        {
+          "id": "base_forward",
+          "text": "Move the body forward at 0.24 m/s for at most 1 s; preserve hand pose."
+        },
+        {
+          "id": "both_hand_up",
+          "text": "Move both hand(s) up by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "left_fingers_open",
+          "text": "Open left fingers by 20% of the full range; preserve wrist pose."
+        },
+        {
+          "id": "right_fingers_open",
+          "text": "Open right fingers by 20% of the full range; preserve wrist pose."
+        }
+      ]
+    },
+    "response": {
+      "action": "hold",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"hold\"}",
+      "latency_s": 1.4461535229347646,
+      "peak_gpu_bytes": 1979283456,
+      "id": 1
+    }
+  },
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "original_action",
+    "reverse_options": true,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "{\"subgoal\": \"Approach the table while keeping the drill in view, then reach and grasp it.\", \"target\": \"The upright yellow-and-black drill near the center of the white tabletop ahead.\", \"constraints\": \"Keep both hands controlled and clear of the table legs. Approach gradually; do not close fingers until a hand is positioned around the drill handle.\", \"proprioception\": {\"time_s\": 3.02, \"base_estimate_m\": [0.0231, -0.0121, 0.7912], \"attitude_estimate_wxyz\": [0.9999, -0.0023, 0.0027, -0.0151], \"angular_velocity_rad_s\": [0.0039, -0.0413, -0.0084], \"body_joint_positions_rad\": [0.004, 0.0229, 0.0438, 0.1692, -0.1736, -0.0126, -0.0195, 0.0049, -0.1064, 0.1694, -0.151, -0.0166, 0.0159, 0.0112, 0.0069, 0.0679, 0.3475, -0.3296, -0.1163, -0.3426, 0.0087, 0.3509, 0.0464, -0.3859, 0.3247, -0.0666, 0.4249, -0.0496, -0.3109], \"hands\": {\"left\": {\"wrist_relative_m\": [0.1747, 0.1521, 0.0941], \"finger_positions_rad\": [-0.0007, 0.001, 0.0002, -0.0002, -0.0, -0.0002, -0.0], \"finger_command_error_rad\": [0.0007, -0.001, -0.0002, 0.0002, 0.0, 0.0002, 0.0], \"wrist_force_sensor_n\": [-1.0023, 0.1616, 10.4378], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0062}, \"right\": {\"wrist_relative_m\": [0.1842, -0.1568, 0.0906], \"finger_positions_rad\": [-0.0007, -0.0009, -0.0001, -0.0, -0.0, -0.0, -0.0], \"finger_command_error_rad\": [0.0007, 0.0009, 0.0001, 0.0, 0.0, 0.0, 0.0], \"wrist_force_sensor_n\": [-0.5923, 0.7023, 6.9669], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0068}}, \"estimation\": \"Local foot kinematics and IMU; drift possible. RGB only; no depth or object truth.\"}}",
+      "question": "Which next short robot action best advances the current subgoal in this image? Choose hold if motion is unnecessary or unsafe; choose replan if the strategy is invalid.",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "right_fingers_open",
+          "text": "Open right fingers by 20% of the full range; preserve wrist pose."
+        },
+        {
+          "id": "left_fingers_open",
+          "text": "Open left fingers by 20% of the full range; preserve wrist pose."
+        },
+        {
+          "id": "both_hand_up",
+          "text": "Move both hand(s) up by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "base_forward",
+          "text": "Move the body forward at 0.24 m/s for at most 1 s; preserve hand pose."
+        },
+        {
+          "id": "replan",
+          "text": "Hold and ask GPT for a revised strategy; evidence or progress is insufficient."
+        },
+        {
+          "id": "hold",
+          "text": "Hold the current body and hand targets; do not open fingers."
+        }
+      ]
+    },
+    "response": {
+      "action": "hold",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"hold\"}",
+      "latency_s": 0.44405826227739453,
+      "peak_gpu_bytes": 1979283456,
+      "id": 2
+    }
+  },
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "object_identity",
+    "reverse_options": false,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "",
+      "question": "Which object is standing on the white table in this image?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "drill",
+          "text": "A yellow-and-black drill."
+        },
+        {
+          "id": "box",
+          "text": "A cardboard box."
+        },
+        {
+          "id": "button",
+          "text": "A push button."
+        }
+      ]
+    },
+    "response": {
+      "action": "drill",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"drill\"}",
+      "latency_s": 0.4267113949172199,
+      "peak_gpu_bytes": 1979283456,
+      "id": 3
+    }
+  },
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "object_identity",
+    "reverse_options": true,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "",
+      "question": "Which object is standing on the white table in this image?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "button",
+          "text": "A push button."
+        },
+        {
+          "id": "box",
+          "text": "A cardboard box."
+        },
+        {
+          "id": "drill",
+          "text": "A yellow-and-black drill."
+        }
+      ]
+    },
+    "response": {
+      "action": "drill",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"drill\"}",
+      "latency_s": 0.4236425179988146,
+      "peak_gpu_bytes": 1979283456,
+      "id": 4
+    }
+  },
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "reachability",
+    "reverse_options": false,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "",
+      "question": "From the visible separation between the robot hands and the yellow-and-black drill, which description best fits the current state?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "approach",
+          "text": "The robot must move its body closer before its hands can grasp the drill."
+        },
+        {
+          "id": "reach",
+          "text": "The robot is already close enough to grasp the drill without moving its body."
+        },
+        {
+          "id": "uncertain",
+          "text": "The image is insufficient to choose between these descriptions."
+        }
+      ]
+    },
+    "response": {
+      "action": "reach",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"reach\"}",
+      "latency_s": 0.3825166439637542,
+      "peak_gpu_bytes": 1979283456,
+      "id": 5
+    }
+  },
+  {
+    "scene": 0,
+    "source_input": "choice_000_input.json",
+    "probe": "reachability",
+    "reverse_options": true,
+    "image_sha256": "6e7fdce34c31e5c9903f88e47560d74dac2d49fe6186ff921d5b3af232eb2f0a",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0001.png",
+      "state_text": "",
+      "question": "From the visible separation between the robot hands and the yellow-and-black drill, which description best fits the current state?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "uncertain",
+          "text": "The image is insufficient to choose between these descriptions."
+        },
+        {
+          "id": "reach",
+          "text": "The robot is already close enough to grasp the drill without moving its body."
+        },
+        {
+          "id": "approach",
+          "text": "The robot must move its body closer before its hands can grasp the drill."
+        }
+      ]
+    },
+    "response": {
+      "action": "reach",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"reach\"}",
+      "latency_s": 0.38167394511401653,
+      "peak_gpu_bytes": 1979283456,
+      "id": 6
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "original_action",
+    "reverse_options": false,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "{\"subgoal\": \"Reach toward the drill on the tabletop, avoiding further base movement after the stall.\", \"target\": \"The upright yellow-and-black drill near the center of the white table.\", \"constraints\": \"Keep fingers open while approaching. Raise the right hand above the tabletop and advance cautiously; avoid pushing the drill or contacting the table edge.\", \"proprioception\": {\"time_s\": 30.02, \"base_estimate_m\": [0.407, -0.0385, 0.7884], \"attitude_estimate_wxyz\": [0.9999, -0.014, 0.0007, -0.0066], \"angular_velocity_rad_s\": [-0.0077, -0.0407, -0.0407], \"body_joint_positions_rad\": [0.0712, 0.0516, 0.0767, 0.17, -0.2397, -0.0179, -0.1237, -0.0261, -0.3218, 0.1686, -0.0414, -0.0403, 0.011, 0.0033, 0.0069, 0.0795, 0.3531, -0.3279, -0.1267, -0.3062, 0.0143, 0.3594, 0.0355, -0.3722, 0.352, -0.0435, 0.4265, -0.0782, -0.2831], \"hands\": {\"left\": {\"wrist_relative_m\": [0.1728, 0.155, 0.0898], \"finger_positions_rad\": [-0.0011, 0.001, 0.0001, -0.0002, -0.0, -0.0002, -0.0], \"finger_command_error_rad\": [0.0011, -0.001, -0.0001, 0.0002, 0.0, 0.0002, 0.0], \"wrist_force_sensor_n\": [-0.7023, 0.2369, 10.8198], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0095}, \"right\": {\"wrist_relative_m\": [0.1835, -0.1489, 0.0932], \"finger_positions_rad\": [-0.0011, -0.0007, -0.0001, -0.0, -0.0, -0.0, -0.0], \"finger_command_error_rad\": [0.0011, 0.0007, 0.0001, 0.0, 0.0, 0.0, 0.0], \"wrist_force_sensor_n\": [-0.6364, 0.1621, 7.2229], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0063}}, \"estimation\": \"Local foot kinematics and IMU; drift possible. RGB only; no depth or object truth.\"}}",
+      "question": "Which next short robot action best advances the current subgoal in this image? Choose hold if motion is unnecessary or unsafe; choose replan if the strategy is invalid.",
+      "allowed_history": [
+        {
+          "tick": 1134,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 367
+        },
+        {
+          "tick": 1170,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 331
+        },
+        {
+          "tick": 1206,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 295
+        },
+        {
+          "tick": 1242,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 259
+        },
+        {
+          "tick": 1278,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 223
+        },
+        {
+          "tick": 1314,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 187
+        }
+      ],
+      "options": [
+        {
+          "id": "hold",
+          "text": "Hold the current body and hand targets; do not open fingers."
+        },
+        {
+          "id": "replan",
+          "text": "Hold and ask GPT for a revised strategy; evidence or progress is insufficient."
+        },
+        {
+          "id": "right_hand_up",
+          "text": "Move right hand(s) up by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_forward",
+          "text": "Move right hand(s) forward by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_left",
+          "text": "Move right hand(s) left by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_right",
+          "text": "Move right hand(s) right by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_fingers_open",
+          "text": "Open right fingers by 20% of the full range; preserve wrist pose."
+        }
+      ]
+    },
+    "response": {
+      "action": "right_hand_up",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"right_hand_up\"}",
+      "latency_s": 0.5436763176694512,
+      "peak_gpu_bytes": 2007640064,
+      "id": 7
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "original_action",
+    "reverse_options": true,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "{\"subgoal\": \"Reach toward the drill on the tabletop, avoiding further base movement after the stall.\", \"target\": \"The upright yellow-and-black drill near the center of the white table.\", \"constraints\": \"Keep fingers open while approaching. Raise the right hand above the tabletop and advance cautiously; avoid pushing the drill or contacting the table edge.\", \"proprioception\": {\"time_s\": 30.02, \"base_estimate_m\": [0.407, -0.0385, 0.7884], \"attitude_estimate_wxyz\": [0.9999, -0.014, 0.0007, -0.0066], \"angular_velocity_rad_s\": [-0.0077, -0.0407, -0.0407], \"body_joint_positions_rad\": [0.0712, 0.0516, 0.0767, 0.17, -0.2397, -0.0179, -0.1237, -0.0261, -0.3218, 0.1686, -0.0414, -0.0403, 0.011, 0.0033, 0.0069, 0.0795, 0.3531, -0.3279, -0.1267, -0.3062, 0.0143, 0.3594, 0.0355, -0.3722, 0.352, -0.0435, 0.4265, -0.0782, -0.2831], \"hands\": {\"left\": {\"wrist_relative_m\": [0.1728, 0.155, 0.0898], \"finger_positions_rad\": [-0.0011, 0.001, 0.0001, -0.0002, -0.0, -0.0002, -0.0], \"finger_command_error_rad\": [0.0011, -0.001, -0.0001, 0.0002, 0.0, 0.0002, 0.0], \"wrist_force_sensor_n\": [-0.7023, 0.2369, 10.8198], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0095}, \"right\": {\"wrist_relative_m\": [0.1835, -0.1489, 0.0932], \"finger_positions_rad\": [-0.0011, -0.0007, -0.0001, -0.0, -0.0, -0.0, -0.0], \"finger_command_error_rad\": [0.0011, 0.0007, 0.0001, 0.0, 0.0, 0.0, 0.0], \"wrist_force_sensor_n\": [-0.6364, 0.1621, 7.2229], \"commanded_closure\": 0.0, \"tracking_error_m\": 0.0063}}, \"estimation\": \"Local foot kinematics and IMU; drift possible. RGB only; no depth or object truth.\"}}",
+      "question": "Which next short robot action best advances the current subgoal in this image? Choose hold if motion is unnecessary or unsafe; choose replan if the strategy is invalid.",
+      "allowed_history": [
+        {
+          "tick": 1134,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 367
+        },
+        {
+          "tick": 1170,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 331
+        },
+        {
+          "tick": 1206,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 295
+        },
+        {
+          "tick": 1242,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 259
+        },
+        {
+          "tick": 1278,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 223
+        },
+        {
+          "tick": 1314,
+          "action": "base_forward",
+          "status": "accepted",
+          "elapsed_control_ticks": 187
+        }
+      ],
+      "options": [
+        {
+          "id": "right_fingers_open",
+          "text": "Open right fingers by 20% of the full range; preserve wrist pose."
+        },
+        {
+          "id": "right_hand_right",
+          "text": "Move right hand(s) right by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_left",
+          "text": "Move right hand(s) left by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_forward",
+          "text": "Move right hand(s) forward by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "right_hand_up",
+          "text": "Move right hand(s) up by 2.5 cm in the body heading frame; preserve finger closure."
+        },
+        {
+          "id": "replan",
+          "text": "Hold and ask GPT for a revised strategy; evidence or progress is insufficient."
+        },
+        {
+          "id": "hold",
+          "text": "Hold the current body and hand targets; do not open fingers."
+        }
+      ]
+    },
+    "response": {
+      "action": "right_hand_forward",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"right_hand_forward\"}",
+      "latency_s": 0.5429939101450145,
+      "peak_gpu_bytes": 2007640064,
+      "id": 8
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "object_identity",
+    "reverse_options": false,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "",
+      "question": "Which object is standing on the white table in this image?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "drill",
+          "text": "A yellow-and-black drill."
+        },
+        {
+          "id": "box",
+          "text": "A cardboard box."
+        },
+        {
+          "id": "button",
+          "text": "A push button."
+        }
+      ]
+    },
+    "response": {
+      "action": "drill",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"drill\"}",
+      "latency_s": 0.42313540494069457,
+      "peak_gpu_bytes": 2007640064,
+      "id": 9
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "object_identity",
+    "reverse_options": true,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "",
+      "question": "Which object is standing on the white table in this image?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "button",
+          "text": "A push button."
+        },
+        {
+          "id": "box",
+          "text": "A cardboard box."
+        },
+        {
+          "id": "drill",
+          "text": "A yellow-and-black drill."
+        }
+      ]
+    },
+    "response": {
+      "action": "drill",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"drill\"}",
+      "latency_s": 0.42221407080069184,
+      "peak_gpu_bytes": 2007640064,
+      "id": 10
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "reachability",
+    "reverse_options": false,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "",
+      "question": "From the visible separation between the robot hands and the yellow-and-black drill, which description best fits the current state?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "approach",
+          "text": "The robot must move its body closer before its hands can grasp the drill."
+        },
+        {
+          "id": "reach",
+          "text": "The robot is already close enough to grasp the drill without moving its body."
+        },
+        {
+          "id": "uncertain",
+          "text": "The image is insufficient to choose between these descriptions."
+        }
+      ]
+    },
+    "response": {
+      "action": "reach",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"reach\"}",
+      "latency_s": 0.3848623977974057,
+      "peak_gpu_bytes": 2007640064,
+      "id": 11
+    }
+  },
+  {
+    "scene": 1,
+    "source_input": "choice_037_input.json",
+    "probe": "reachability",
+    "reverse_options": true,
+    "image_sha256": "a5f4f8f51b6b142fb8b4de8203481d31ee5d1f57b4bafefe1b56f772a18a925d",
+    "sample": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_visual_live_prefetch_20261204/rgb_0043.png",
+      "state_text": "",
+      "question": "From the visible separation between the robot hands and the yellow-and-black drill, which description best fits the current state?",
+      "allowed_history": [],
+      "options": [
+        {
+          "id": "uncertain",
+          "text": "The image is insufficient to choose between these descriptions."
+        },
+        {
+          "id": "reach",
+          "text": "The robot is already close enough to grasp the drill without moving its body."
+        },
+        {
+          "id": "approach",
+          "text": "The robot must move its body closer before its hands can grasp the drill."
+        }
+      ]
+    },
+    "response": {
+      "action": "reach",
+      "probabilities": null,
+      "confidence": null,
+      "source": "sft",
+      "raw_output": "{\"choice\":\"reach\"}",
+      "latency_s": 0.38364101527258754,
+      "peak_gpu_bytes": 2007640064,
+      "id": 12
+    }
+  }
+]

@@ -1,0 +1,1123 @@
+[
+  {
+    "event": "strategy_requested",
+    "tick": 0,
+    "request": 1,
+    "capture_tick": 0,
+    "image": "rgb_0000.png"
+  },
+  {
+    "tick": 151,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Approach the table while keeping the drill in view, then reach and grasp it.",
+      "target": "The upright yellow-and-black drill near the center of the white tabletop ahead.",
+      "constraints": "Keep both hands controlled and clear of the table legs. Approach gradually; do not close fingers until a hand is positioned around the drill handle.",
+      "allowed_actions": [
+        "base_forward",
+        "both_hand_up",
+        "left_fingers_open",
+        "right_fingers_open",
+        "replan",
+        "hold"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "initial",
+      "current_strategy": null,
+      "recent_actions": []
+    },
+    "request_time_s": 0.0
+  },
+  {
+    "event": "choice_applied",
+    "tick": 220,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 245,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 266,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 291,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 300,
+    "request": 2,
+    "capture_tick": 300,
+    "image": "rgb_0006.png"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 301,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 326,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 351,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 376,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "tick": 395,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Approach the table gradually while keeping the drill visible.",
+      "target": "The upright yellow-and-black drill near the center of the tabletop ahead.",
+      "constraints": "Stay clear of the table and its legs. Keep both hands controlled and fingers open; reassess before reaching or closing fingers.",
+      "allowed_actions": [
+        "base_forward",
+        "both_hand_up",
+        "left_fingers_open",
+        "right_fingers_open",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "accepted",
+      "current_strategy": {
+        "subgoal": "Approach the table while keeping the drill in view, then reach and grasp it.",
+        "target": "The upright yellow-and-black drill near the center of the white tabletop ahead.",
+        "constraints": "Keep both hands controlled and clear of the table legs. Approach gradually; do not close fingers until a hand is positioned around the drill handle.",
+        "allowed_actions": [
+          "base_forward",
+          "both_hand_up",
+          "left_fingers_open",
+          "right_fingers_open",
+          "replan",
+          "hold"
+        ],
+        "task_complete": false
+      },
+      "recent_actions": [
+        {
+          "tick": 220,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 245,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 266,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 291,
+          "action": "hold",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 6.0
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 401,
+    "reason": "strategy_changed"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 425,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 450,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 477,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 513,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "execution_feedback",
+    "tick": 528,
+    "reason": "movement_stalled"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 528,
+    "request": 3,
+    "capture_tick": 528,
+    "image": "rgb_0016.png"
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 535,
+    "reason": "strategy_changed"
+  },
+  {
+    "tick": 700,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Reassess the stalled approach before attempting to reach the drill.",
+      "target": "The upright yellow-and-black drill near the center of the tabletop, directly ahead.",
+      "constraints": "The drill is visible but still far from the hands. Recent forward movement stalled; do not reach or close fingers yet.",
+      "allowed_actions": [
+        "replan",
+        "hold"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "movement_stalled",
+      "current_strategy": null,
+      "recent_actions": [
+        {
+          "tick": 301,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 326,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 351,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 376,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 425,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 450,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 477,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 513,
+          "action": "base_forward",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 10.56
+  },
+  {
+    "event": "choice_applied",
+    "tick": 724,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 746,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 771,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 793,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 818,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 829,
+    "request": 4,
+    "capture_tick": 829,
+    "image": "rgb_0023.png"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 830,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 855,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 879,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 904,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 929,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "tick": 931,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Move closer to the table before reaching for the drill.",
+      "target": "The upright yellow-and-black drill standing near the center of the tabletop ahead.",
+      "constraints": "The drill is clearly visible but remains out of reach. Advance cautiously; keep fingers open and do not claim a grasp.",
+      "allowed_actions": [
+        "base_forward",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "accepted",
+      "current_strategy": {
+        "subgoal": "Reassess the stalled approach before attempting to reach the drill.",
+        "target": "The upright yellow-and-black drill near the center of the tabletop, directly ahead.",
+        "constraints": "The drill is visible but still far from the hands. Recent forward movement stalled; do not reach or close fingers yet.",
+        "allowed_actions": [
+          "replan",
+          "hold"
+        ],
+        "task_complete": false
+      },
+      "recent_actions": [
+        {
+          "tick": 450,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 477,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 513,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 724,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 746,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 771,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 793,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 818,
+          "action": "hold",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 16.58
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 954,
+    "reason": "strategy_changed"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 979,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1015,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1051,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 1087,
+    "reason": "base_moved"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1110,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 1129,
+    "request": 5,
+    "capture_tick": 1129,
+    "image": "rgb_0035.png"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1134,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1170,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1206,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1242,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "tick": 1244,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Move closer to the table before reaching for the drill.",
+      "target": "The upright yellow-and-black drill near the center of the tabletop ahead.",
+      "constraints": "The drill is visible but still too far away to grasp. Advance cautiously; keep fingers open and do not claim a grasp.",
+      "allowed_actions": [
+        "base_forward",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "accepted",
+      "current_strategy": {
+        "subgoal": "Move closer to the table before reaching for the drill.",
+        "target": "The upright yellow-and-black drill standing near the center of the tabletop ahead.",
+        "constraints": "The drill is clearly visible but remains out of reach. Advance cautiously; keep fingers open and do not claim a grasp.",
+        "allowed_actions": [
+          "base_forward",
+          "hold",
+          "replan"
+        ],
+        "task_complete": false
+      },
+      "recent_actions": [
+        {
+          "tick": 855,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 879,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 904,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 929,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 979,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1015,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1051,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1110,
+          "action": "base_forward",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 22.58
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1278,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1314,
+    "action": "base_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "execution_feedback",
+    "tick": 1328,
+    "reason": "movement_stalled"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 1328,
+    "request": 6,
+    "capture_tick": 1328,
+    "image": "rgb_0042.png"
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 1335,
+    "reason": "strategy_changed"
+  },
+  {
+    "tick": 1501,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Reach toward the drill on the tabletop, avoiding further base movement after the stall.",
+      "target": "The upright yellow-and-black drill near the center of the white table.",
+      "constraints": "Keep fingers open while approaching. Raise the right hand above the tabletop and advance cautiously; avoid pushing the drill or contacting the table edge.",
+      "allowed_actions": [
+        "right_hand_up",
+        "right_hand_forward",
+        "right_hand_left",
+        "right_hand_right",
+        "right_fingers_open",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "movement_stalled",
+      "current_strategy": null,
+      "recent_actions": [
+        {
+          "tick": 1051,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1110,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1134,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1170,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1206,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1242,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1278,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1314,
+          "action": "base_forward",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 26.56
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1529,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1558,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1584,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1613,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 1628,
+    "request": 7,
+    "capture_tick": 1628,
+    "image": "rgb_0048.png"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1629,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1655,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1679,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1704,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1729,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "tick": 1744,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Continue approaching the drill with the right hand while keeping it clear of the table edge.",
+      "target": "The upright yellow-and-black drill near the center of the white tabletop.",
+      "constraints": "Keep the right fingers open. Move gradually; avoid striking the tabletop or pushing the drill. Reassess alignment before closing the fingers.",
+      "allowed_actions": [
+        "right_hand_up",
+        "right_hand_forward",
+        "right_hand_left",
+        "right_fingers_open",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "accepted",
+      "current_strategy": {
+        "subgoal": "Reach toward the drill on the tabletop, avoiding further base movement after the stall.",
+        "target": "The upright yellow-and-black drill near the center of the white table.",
+        "constraints": "Keep fingers open while approaching. Raise the right hand above the tabletop and advance cautiously; avoid pushing the drill or contacting the table edge.",
+        "allowed_actions": [
+          "right_hand_up",
+          "right_hand_forward",
+          "right_hand_left",
+          "right_hand_right",
+          "right_fingers_open",
+          "hold",
+          "replan"
+        ],
+        "task_complete": false
+      },
+      "recent_actions": [
+        {
+          "tick": 1206,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1242,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1278,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1314,
+          "action": "base_forward",
+          "status": "accepted"
+        },
+        {
+          "tick": 1529,
+          "action": "right_hand_up",
+          "status": "accepted"
+        },
+        {
+          "tick": 1558,
+          "action": "right_hand_up",
+          "status": "accepted"
+        },
+        {
+          "tick": 1584,
+          "action": "right_hand_up",
+          "status": "accepted"
+        },
+        {
+          "tick": 1613,
+          "action": "right_hand_up",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 32.56
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 1754,
+    "reason": "strategy_changed"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1778,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1803,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1829,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1854,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1879,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1904,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "strategy_requested",
+    "tick": 1928,
+    "request": 8,
+    "capture_tick": 1928,
+    "image": "rgb_0061.png"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1929,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1954,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 1979,
+    "action": "hold",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2008,
+    "action": "right_hand_up",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "tick": 2028,
+    "event": "strategy_accepted",
+    "strategy": {
+      "subgoal": "Bring the right hand closer to the drill, staying above the tabletop.",
+      "target": "The upright yellow-and-black drill near the center of the white tabletop.",
+      "constraints": "Keep right fingers open. Make small adjustments; avoid the table surface and do not push the drill. Reassess alignment before closing.",
+      "allowed_actions": [
+        "right_hand_forward",
+        "right_hand_up",
+        "right_hand_left",
+        "right_fingers_open",
+        "hold",
+        "replan"
+      ],
+      "task_complete": false
+    },
+    "request_feedback": {
+      "reason": "accepted",
+      "current_strategy": {
+        "subgoal": "Continue approaching the drill with the right hand while keeping it clear of the table edge.",
+        "target": "The upright yellow-and-black drill near the center of the white tabletop.",
+        "constraints": "Keep the right fingers open. Move gradually; avoid striking the tabletop or pushing the drill. Reassess alignment before closing the fingers.",
+        "allowed_actions": [
+          "right_hand_up",
+          "right_hand_forward",
+          "right_hand_left",
+          "right_fingers_open",
+          "hold",
+          "replan"
+        ],
+        "task_complete": false
+      },
+      "recent_actions": [
+        {
+          "tick": 1704,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1729,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1778,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1803,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1829,
+          "action": "right_hand_up",
+          "status": "accepted"
+        },
+        {
+          "tick": 1854,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1879,
+          "action": "hold",
+          "status": "accepted"
+        },
+        {
+          "tick": 1904,
+          "action": "hold",
+          "status": "accepted"
+        }
+      ]
+    },
+    "request_time_s": 38.56
+  },
+  {
+    "event": "choice_rejected",
+    "tick": 2030,
+    "reason": "strategy_changed"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2058,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2084,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2113,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2139,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2169,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2195,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2225,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2252,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2279,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2309,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2335,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2365,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2391,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2421,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2448,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2477,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2503,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2529,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "accepted"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2558,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "outside_workspace"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2584,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "outside_workspace"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2614,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "outside_workspace"
+  },
+  {
+    "event": "choice_applied",
+    "tick": 2640,
+    "action": "right_hand_forward",
+    "confidence": null,
+    "status": "outside_workspace"
+  }
+]

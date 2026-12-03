@@ -1,0 +1,231 @@
+{
+  "baseline_reproduction": {
+    "mode": "fixed_input_failure_diagnostic",
+    "source": "runs/hmg_visual_live_prefetch_20261204",
+    "branch_tick": null,
+    "skip_strategy_hold": false,
+    "api_calls": 0,
+    "local_model_calls": 0,
+    "error": null,
+    "controller_sha256": {
+      "luna_sonic/sim/hmg_visual_adapter.py": "04c11b4f58fd7601999ea1bf31d99c83515229a89b791d37fda2d05b9dbde65c",
+      "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+      "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+      "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+      "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+      "luna_sonic/visual_control.py": "fd441d935d0a2611bb6c026413a792d7e2f7be83faee18977c4482e699e01878"
+    },
+    "diagnostic_sha256": "77edb408757a2d46764c4606bb9a67d883f9c7c2e4212a9dfb569376e9ebebde",
+    "simulation_s": 60.0,
+    "matched_prefix_ticks": 3000,
+    "prefix_max_abs_qpos_difference": 0.0,
+    "full_max_abs_qpos_difference": 0.0,
+    "final": {
+      "tick": 3000,
+      "active": "hold",
+      "base": [
+        0.3455584260029986,
+        -0.054717394289901786,
+        0.7823451613509125
+      ],
+      "estimated_base": [
+        0.3737369808170122,
+        -0.06304741150066877,
+        0.7859981086531144
+      ],
+      "object_relative_m": [
+        1.3906423986327194,
+        0.14119245576391104,
+        0.017154681871147544
+      ],
+      "wrist_target_relative_m": {
+        "left": [
+          0.18042873130628267,
+          0.1539106752012824,
+          0.09535988003111628
+        ],
+        "right": [
+          0.630428731306283,
+          -0.1539006752012824,
+          0.24535988003111625
+        ]
+      },
+      "wrist_tracking_error_m": {
+        "left": 0.06930289692934766,
+        "right": 0.17220794378805462
+      },
+      "finger_command": {
+        "left": 0.0,
+        "right": 0.0
+      },
+      "closest_fingertip_to_object_center_m": 0.8470331394540346
+    },
+    "continuation_base_delta_m": null,
+    "active_seconds": {
+      "base_forward": 7.14,
+      "hold": 43.34,
+      "right_hand_forward": 7.2,
+      "right_hand_up": 2.32
+    },
+    "events": [
+      {
+        "tick": 151,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 395,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 528,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.024060168390673545,
+        "actual_displacement_m": 0.02742103879226366,
+        "feedback": "movement_stalled"
+      },
+      {
+        "tick": 528,
+        "kind": "execution_feedback",
+        "reason": "movement_stalled"
+      },
+      {
+        "tick": 700,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 931,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 1030,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.08277963926742554,
+        "actual_displacement_m": 0.06801539034760246,
+        "feedback": null
+      },
+      {
+        "tick": 1081,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.11804772615534216,
+        "actual_displacement_m": 0.12318785395424367,
+        "feedback": null
+      },
+      {
+        "tick": 1141,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.11160721446877239,
+        "actual_displacement_m": 0.08126497670541301,
+        "feedback": null
+      },
+      {
+        "tick": 1192,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.06015283338057455,
+        "actual_displacement_m": 0.04636557056918343,
+        "feedback": null
+      },
+      {
+        "tick": 1243,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.10496537896927356,
+        "actual_displacement_m": 0.09477179884111418,
+        "feedback": null
+      },
+      {
+        "tick": 1244,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 1328,
+        "kind": "navigation_window",
+        "nominal_command_distance_m": 0.24479999999999996,
+        "estimated_displacement_m": 0.027713162143445984,
+        "actual_displacement_m": 0.023133289795452438,
+        "feedback": "movement_stalled"
+      },
+      {
+        "tick": 1328,
+        "kind": "execution_feedback",
+        "reason": "movement_stalled"
+      },
+      {
+        "tick": 1501,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 1744,
+        "kind": "strategy_handoff",
+        "hold": true
+      },
+      {
+        "tick": 2028,
+        "kind": "strategy_handoff",
+        "hold": true
+      }
+    ]
+  },
+  "branches": {
+    "continue_first_stall": {
+      "start_tick": 528,
+      "prefix_max_abs_qpos_difference": 0.0,
+      "baseline_4s_base_delta_m": [
+        0.04989449422378978,
+        -0.027516801862094768,
+        -0.0016264826123346676
+      ],
+      "continuation_4s_base_delta_m": [
+        0.7204313286367011,
+        -0.03714863764483657,
+        -0.005902814197374706
+      ],
+      "new_feedback": []
+    },
+    "continue_second_stall": {
+      "start_tick": 1328,
+      "prefix_max_abs_qpos_difference": 0.0,
+      "baseline_4s_base_delta_m": [
+        0.007869869964224285,
+        -0.024963392707431132,
+        0.005929728640646892
+      ],
+      "continuation_4s_base_delta_m": [
+        0.643639648712241,
+        -0.04937452849583332,
+        0.0009844816443403959
+      ],
+      "new_feedback": []
+    }
+  },
+  "handoff": {
+    "identical_prefix_ticks": 1244,
+    "baseline_final_base": [
+      0.3455584260029986,
+      -0.054717394289901786,
+      0.7823451613509125
+    ],
+    "without_handoff_hold_final_base": [
+      0.7283191463600948,
+      -0.06427338883309483,
+      0.7869175810558386
+    ],
+    "without_handoff_hold_feedback": [
+      {
+        "tick": 528,
+        "kind": "execution_feedback",
+        "reason": "movement_stalled"
+      }
+    ]
+  }
+}
