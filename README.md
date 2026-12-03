@@ -4,6 +4,8 @@
 
 [项目工作日志](docs/WORKLOG.md)记录已完成工作、实验结果和复现资料。
 
+**三层实验入口（2026-12-04）：** 已接通 GPT 策略 → 本地 Vision-Jev 0.8B 短动作选择 → SONIC，并实际检查异步交接。三次抬钻尝试均未成功，当前属于接入与控制诊断。见[实现与运行](docs/GPT_VISION_SONIC_IMPLEMENTATION.md)及[全部结果和视频](docs/results/hmg_visual_loop_20261204/README.md)。
+
 第一人称 GPT 已调用同一组移动与动作专家完成按按钮和提电钻。 [双专家接口、实验结果和视频](docs/results/hmg_two_experts_20261202/README.md)
 
 同一组专家已执行 HMG 其余七项，保存首轮、修正复测和动作诊断。 [七项实测、判定和视频](docs/results/hmg_two_expert_suite_20261202/README.md)

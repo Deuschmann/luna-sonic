@@ -1,0 +1,568 @@
+{
+  "task": "05_drill_lift",
+  "outcome": "time_limit",
+  "error": null,
+  "video_error": null,
+  "simulation_seconds": 60.0,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "evaluation_only": {
+    "task": "05_drill_lift",
+    "instruction": "Pick up the drill.",
+    "time": 60.00000000002736,
+    "base": [
+      0.3455584260029986,
+      -0.054717394289901786,
+      0.7823451613509125
+    ],
+    "base_quaternion_wxyz": [
+      0.9997117871063094,
+      -0.00028252803360145565,
+      0.007909447035260265,
+      -0.022665029146568438
+    ],
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.741171367014008,
+          0.02329612583455393,
+          0.79949984322206
+        ],
+        "quaternion_wxyz": [
+          0.9985616372498989,
+          1.71500342216594e-09,
+          3.194088027235011e-08,
+          -0.053615824276054914
+        ],
+        "displacement": [
+          1.766811030812221e-08,
+          -1.902795282449077e-09,
+          -0.0005211567779400683
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.4647725291388186,
+          0.08446871729115984,
+          0.8658625391810202
+        ],
+        "quaternion_wxyz": [
+          0.9914755213657939,
+          -0.0935975346998297,
+          0.08428274941087523,
+          0.03334981532608565
+        ],
+        "target": [
+          0.5596404112244967,
+          0.08390403221971925,
+          0.881339559849149
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.5333885092797122,
+            0.026846910531876864,
+            0.8658383482616685
+          ],
+          "index_1": [
+            0.6312696812257843,
+            0.10273723593615118,
+            0.8640238764958138
+          ],
+          "middle_1": [
+            0.6220991992364613,
+            0.09183764416771657,
+            0.8088323811422272
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.7984667057400535,
+          -0.21272076856811353,
+          1.0430908041031999
+        ],
+        "quaternion_wxyz": [
+          0.9823209502617807,
+          0.13047928394353803,
+          0.11682348245124036,
+          -0.06612851946277487
+        ],
+        "target": [
+          0.9972974450818937,
+          -0.24121771136535086,
+          1.031339559849149
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.870718756405932,
+            -0.15970325507942393,
+            1.0421014098219386
+          ],
+          "index_1": [
+            0.9628311641114081,
+            -0.2412779364406138,
+            1.0280164276517356
+          ],
+          "middle_1": [
+            0.9507323721969176,
+            -0.22578557687672585,
+            0.9745131003780689
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": false,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "api_requests_started": 8,
+  "api_responses_consumed": 8,
+  "local_requests": 80,
+  "strategy_version": 10,
+  "physics_ticks_while_gpt_pending": 1024,
+  "active_motion_ticks_while_gpt_pending": 136,
+  "physics_ticks_while_local_pending": 1978,
+  "planner_reference_calls": 68,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "peak_body_target_delta_rad": 1.1307754314612513,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "fd441d935d0a2611bb6c026413a792d7e2f7be83faee18977c4482e699e01878",
+    "luna_sonic/visual_backends.py": "2284792f287e3cd1d41217ec291d879a5b1b1f168360e17a3984b29f2660efd4",
+    "luna_sonic/sim/hmg_visual_adapter.py": "04c11b4f58fd7601999ea1bf31d99c83515229a89b791d37fda2d05b9dbde65c",
+    "luna_sonic/sim/hmg_visual_loop.py": "6c9e68de10ff68e3a25b2d6e437e26adc97f190e5fbeef615bd973ceea41a0a6",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": [
+    {
+      "tick": 220,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 245,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 266,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 291,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 301,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 326,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 351,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 376,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 425,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 450,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 477,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 513,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 724,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 746,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 771,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 793,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 818,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 830,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 855,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 879,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 904,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 929,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 979,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1015,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1051,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1110,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1134,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1170,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1206,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1242,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1278,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1314,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1529,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 1558,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 1584,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 1613,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 1629,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1655,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1679,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1704,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1729,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1778,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1803,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1829,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 1854,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1879,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1904,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1929,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1954,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 1979,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 2008,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 2058,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2084,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2113,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2139,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2169,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2195,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2225,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2252,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2279,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2309,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2335,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2365,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2391,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2421,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2448,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2477,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2503,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2529,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 2558,
+      "action": "right_hand_forward",
+      "status": "outside_workspace"
+    },
+    {
+      "tick": 2584,
+      "action": "right_hand_forward",
+      "status": "outside_workspace"
+    },
+    {
+      "tick": 2614,
+      "action": "right_hand_forward",
+      "status": "outside_workspace"
+    },
+    {
+      "tick": 2640,
+      "action": "right_hand_forward",
+      "status": "outside_workspace"
+    }
+  ],
+  "wall_seconds": 240.58378387475386
+}

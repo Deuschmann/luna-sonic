@@ -1,0 +1,17 @@
+[
+  {
+    "expected": "drill",
+    "raw_output": "{\"choice\":\"drill\"}\n",
+    "latency_s": 1.373551582917571
+  },
+  {
+    "expected": "box",
+    "raw_output": "{\"choice\":\"box\"}\n",
+    "latency_s": 0.3821624368429184
+  },
+  {
+    "expected": "button",
+    "raw_output": "{\"choice\":\"button\"}\n",
+    "latency_s": 0.38353124307468534
+  }
+]

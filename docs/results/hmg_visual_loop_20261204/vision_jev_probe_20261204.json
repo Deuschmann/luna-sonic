@@ -1,0 +1,200 @@
+[
+  {
+    "expected": "drill",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/docs/results/hmg_ego_pick_20261201/gpt_input.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "drill": 0.15136942267417908,
+        "box": 0.5616737008094788,
+        "button": 0.28695687651634216
+      },
+      "latency_s": 1.1171283777803183,
+      "peak_gpu_bytes": 1826742272,
+      "id": 1
+    }
+  },
+  {
+    "expected": "drill",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/docs/results/hmg_ego_pick_20261201/gpt_input.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "button": 0.29579558968544006,
+        "box": 0.5431019067764282,
+        "drill": 0.16110245883464813
+      },
+      "latency_s": 0.1137657449580729,
+      "peak_gpu_bytes": 1826742272,
+      "id": 2
+    }
+  },
+  {
+    "expected": "box",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_sensor_harness_20261202/final/table_box/input_00.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "drill": 0.04746377468109131,
+        "box": 0.6856265664100647,
+        "button": 0.2669096291065216
+      },
+      "latency_s": 0.10825423011556268,
+      "peak_gpu_bytes": 1826742272,
+      "id": 3
+    }
+  },
+  {
+    "expected": "box",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/runs/hmg_sensor_harness_20261202/final/table_box/input_00.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "button": 0.21544624865055084,
+        "box": 0.6813029050827026,
+        "drill": 0.10325083881616592
+      },
+      "latency_s": 0.1077346857637167,
+      "peak_gpu_bytes": 1826742272,
+      "id": 4
+    }
+  },
+  {
+    "expected": "button",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/docs/results/hmg_two_experts_20261202/button/input_00.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "drill": 0.022636104375123978,
+        "box": 0.5198959708213806,
+        "button": 0.4574679136276245
+      },
+      "latency_s": 0.10756056010723114,
+      "peak_gpu_bytes": 1826742272,
+      "id": 5
+    }
+  },
+  {
+    "expected": "button",
+    "input": {
+      "task_type": "choice",
+      "image": "/home/user/JunzheMa/VLA/luna-sonic/docs/results/hmg_two_experts_20261202/button/input_00.png",
+      "question": "What object should the robot interact with in this scene?",
+      "options": [
+        {
+          "id": "button",
+          "text": "A red push button on a control panel"
+        },
+        {
+          "id": "box",
+          "text": "A brown box"
+        },
+        {
+          "id": "drill",
+          "text": "A yellow-and-black cordless power drill"
+        }
+      ]
+    },
+    "result": {
+      "action": "box",
+      "probabilities": {
+        "button": 0.37348321080207825,
+        "box": 0.6033996343612671,
+        "drill": 0.02311716414988041
+      },
+      "latency_s": 0.10802588379010558,
+      "peak_gpu_bytes": 1826742272,
+      "id": 6
+    }
+  }
+]

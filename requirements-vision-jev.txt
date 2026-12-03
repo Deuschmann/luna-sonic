@@ -1,0 +1,8 @@
+# Dedicated MJZ_vision_jev environment only; do not install in the HMG environment.
+# Install torch==2.8.0 and torchvision==0.23.0 from the official cu128 index first.
+torch==2.8.0
+torchvision==0.23.0
+transformers==5.17.0
+peft==0.21.2
+accelerate==1.15.0
+safetensors==0.8.0

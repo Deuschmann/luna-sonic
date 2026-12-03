@@ -1,0 +1,83 @@
+[
+  {
+    "simulation_seconds": 30.0,
+    "any_success": false,
+    "final_success": false,
+    "api_requests_started": 4,
+    "local_requests": 48,
+    "physics_ticks_while_gpt_pending": 229,
+    "active_motion_ticks_while_gpt_pending": 113,
+    "physics_ticks_while_local_pending": 365,
+    "run": "hmg_visual_live_sft_20261204",
+    "label": "first",
+    "final_base_world": [
+      0.007404946733814562,
+      -0.05141118490823259,
+      0.7833133608532313
+    ],
+    "max_abs_world_yaw_deg": 102.56932987251551,
+    "max_target_step_rad": 1.0870232267199769,
+    "max_target_step_after_first_second_rad": 0.668511417805111,
+    "local_latency_median_s": 0.5619642329402268,
+    "peak_gpu_gib": 1.957298755645752,
+    "stalls": [],
+    "discarded_choices": 0
+  },
+  {
+    "simulation_seconds": 60.0,
+    "any_success": false,
+    "final_success": false,
+    "api_requests_started": 8,
+    "local_requests": 58,
+    "physics_ticks_while_gpt_pending": 1229,
+    "active_motion_ticks_while_gpt_pending": 444,
+    "physics_ticks_while_local_pending": 1487,
+    "run": "hmg_visual_live_fixed_20261204",
+    "label": "heading_fixed",
+    "final_base_world": [
+      -0.006125588859103292,
+      -0.007071047581445115,
+      0.7872629325171968
+    ],
+    "max_abs_world_yaw_deg": 3.156898765374215,
+    "max_target_step_rad": 1.1307754314612513,
+    "max_target_step_after_first_second_rad": 0.08860642960985998,
+    "local_latency_median_s": 0.5600848093163222,
+    "peak_gpu_gib": 1.9272856712341309,
+    "stalls": [],
+    "discarded_choices": 4
+  },
+  {
+    "simulation_seconds": 60.0,
+    "any_success": false,
+    "final_success": false,
+    "api_requests_started": 8,
+    "local_requests": 80,
+    "physics_ticks_while_gpt_pending": 1024,
+    "active_motion_ticks_while_gpt_pending": 136,
+    "physics_ticks_while_local_pending": 1978,
+    "run": "hmg_visual_live_prefetch_20261204",
+    "label": "prefetch",
+    "final_base_world": [
+      0.3455584260029986,
+      -0.054717394289901786,
+      0.7823451613509125
+    ],
+    "max_abs_world_yaw_deg": 9.286059828320218,
+    "max_target_step_rad": 1.1307754314612513,
+    "max_target_step_after_first_second_rad": 0.38891212457903523,
+    "local_latency_median_s": 0.5020338241010904,
+    "peak_gpu_gib": 1.8686466217041016,
+    "stalls": [
+      {
+        "tick": 528,
+        "reason": "movement_stalled"
+      },
+      {
+        "tick": 1328,
+        "reason": "movement_stalled"
+      }
+    ],
+    "discarded_choices": 7
+  }
+]
