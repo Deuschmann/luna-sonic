@@ -1,6 +1,6 @@
 """GPT strategy + local Vision-Jev short actions + SONIC, with nonblocking handoffs."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import asdict
 import hashlib
 import json
@@ -13,6 +13,7 @@ from ..visual_control import CATALOG, Strategy, validate_choice
 ROOT = Path(__file__).resolve().parents[2]
 CODE_SOURCES = ['luna_sonic/visual_control.py', 'luna_sonic/visual_backends.py',
                 'luna_sonic/sim/hmg_visual_adapter.py', 'luna_sonic/sim/hmg_visual_loop.py',
+                'luna_sonic/sim/hmg_rgb_target.py',
                 'luna_sonic/sim/hmg_suite.py', 'luna_sonic/sim/g1_sonic.py',
                 'luna_sonic/sim/sonic_native.py', 'luna_sonic/sim/hmg_sensor_state.py',
                 'luna_sonic/sim/hmg_episode_video.py', 'scripts/vision_jev_worker.py']
@@ -27,6 +28,28 @@ def compact(value):
     if isinstance(value, (list, tuple)):
         return [compact(v) for v in value]
     return value
+
+
+def local_prompt(strategy, state, feedback, menu):
+    evidence = state.get('visual_target_evidence')
+    if not evidence or not any(p.kind.startswith('rgb_') for p in strategy.menu()):
+        return json.dumps(dict(subgoal=strategy.subgoal, target=strategy.target, constraints=strategy.constraints,
+                               proprioception=state, last_execution_feedback=feedback), allow_nan=False)
+    facts = [f'Goal: {strategy.subgoal}', f'Target: {strategy.target}', f'Constraints: {strategy.constraints}']
+    if evidence['target_visible']:
+        facts.append('The target is visible in the robot camera.')
+    options = {p.kind for p in menu}
+    if 'rgb_approach' in options:
+        facts.append('The robot can take a short step to get closer to the target or improve its stance.')
+    if 'rgb_reach' in options:
+        facts.append('The robot is within reach. The open hand can safely move toward alignment.')
+    if 'rgb_grip' in options:
+        facts.append('The open hand is aligned with the handle and can grip it now.')
+    if 'rgb_raise' in options:
+        facts.append('Finger encoders show resistance around the handle. The robot can raise the closed hand now.')
+    if any(evidence.get(side+'_grip_unconfirmed') for side in ('left', 'right')):
+        facts.append('The drill slipped. Reopen and realign the fingers for another grasp when the retry action is available.')
+    return ' '.join(facts)
 
 
 def run(args):
@@ -66,6 +89,8 @@ def run(args):
     last_choice_tick = -100
     want_plan = True
     last_feedback = 'initial'
+    rejected_actions = set()
+    lifted_since = None
     outcome, error = 'time_limit', None
     started = time.monotonic()
 
@@ -79,8 +104,13 @@ def run(args):
         nonlocal last_snapshot
         last_snapshot += 1
         path = args.output/f'rgb_{last_snapshot:04}.png'
-        path.write_bytes(png_bytes(sensors.image()))
-        return path.resolve(), compact(sensors.observation(adapter))
+        rgb = sensors.last_image if args.lockstep and sensors.last_image is not None else sensors.image()
+        path.write_bytes(png_bytes(rgb))
+        state = sensors.observation(adapter)
+        evidence, _ = adapter.visual_context()
+        if evidence:
+            state['visual_target_evidence'] = evidence
+        return path.resolve(), compact(state)
 
     try:
         scripted = args.scripted_primitives is not None
@@ -90,8 +120,8 @@ def run(args):
             planner = GPTStrategy(APISettings.load(ROOT/'.env'))
         source = ROOT.parent/'humanoidmimicgen/external/source_demo/datasets'/args.task/'demo.hdf5'
         robot = HMGTaskSonic(args.task, ROOT.parent/'SONIC', source, sensor_control=True)
-        sensors = RGBSensors(robot)
-        adapter = ShortMotionAdapter(robot, sensors)
+        sensors = RGBSensors(robot, track_drill=args.task == '05_drill_lift')
+        adapter = ShortMotionAdapter(robot, sensors, validate_calibration=args.lockstep)
         integration = mujoco.mjtState.mjSTATE_INTEGRATION
         before = np.empty(mujoco.mj_stateSize(robot.model, integration))
         after = np.empty_like(before)
@@ -104,13 +134,18 @@ def run(args):
         video = EpisodeVideo(robot, args.output/'episode.mp4', 10) if args.video else None
         instruction = robot.env.base_env.scene.instruction  # Task text, not state or scoring information.
         event('initialized', observation_channels=['head_rgb', 'encoders', 'pelvis_imu'],
-              task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file))
+              task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file), lockstep=args.lockstep)
         physics_wall = time.monotonic()
         next_tick_wall = physics_wall
         script_index = 0
         next_script = 0
-        for _ in range(round(args.seconds*50)):
+        last_hold_observation = -1000
+        while robot.tick < round(args.seconds*50):
             now = sensors.ticket(task_version, strategy_version)
+            refresh_visual = (robot.tick % 12 == 0 if args.lockstep else
+                              adapter.active == 'approach_visible_target' and robot.tick % 14 == 0)
+            if sensors.landmark is not None and refresh_visual:
+                sensors.image()
             if pending_plan is not None and pending_plan[0].done():
                 future, ticket = pending_plan
                 pending_plan = None
@@ -124,26 +159,33 @@ def run(args):
                         want_plan = True
                         event('strategy_rejected', reason=stale, record=record)
                     else:
+                        continued = candidate.can_continue(strategy, adapter.active)
                         strategy = candidate
                         strategy_version += 1
                         strategy_accepted_at = robot.tick/50
                         low_confidence = 0
                         want_plan = False
-                        # Finish old bounded movement at the strategy boundary; retain hand pose.
-                        adapter.hold()
-                        event('strategy_accepted', strategy_version=strategy_version, record=record)
+                        rejected_actions.clear()
+                        if not continued:
+                            adapter.hold()
+                        event('strategy_accepted', strategy_version=strategy_version, record=record,
+                              continued_bounded_action=continued)
                         if strategy.task_complete:
                             outcome = 'planner_claimed_complete'
                             break
                 except Exception as exc:
                     want_plan = True
                     event('strategy_error', type=type(exc).__name__)
-            if pending_local is not None and pending_local[0].done():
+            navigation = CATALOG[adapter.active].kind in ('base', 'rgb_approach')
+            if (pending_local is not None and pending_local[0].done()
+                    and (args.lockstep or not navigation or robot.tick >= adapter.until_tick-6)):
                 future, ticket, menu = pending_local
                 pending_local = None
                 try:
                     response = future.result()
-                    stale = ticket.stale_reason(now, task_version=task_version, strategy_version=strategy_version)
+                    move_limit = .20 if navigation and response.get('action') == 'approach_visible_target' else .12
+                    stale = ticket.stale_reason(now, task_version=task_version, strategy_version=strategy_version,
+                                               max_move=move_limit, max_hand=.18 if move_limit == .20 else .10)
                     if stale:
                         event('choice_rejected', reason=stale, response=response)
                     else:
@@ -151,7 +193,11 @@ def run(args):
                         status = adapter.start(name)
                         last_feedback = status
                         low_confidence = low_confidence+1 if confidence is not None and confidence < args.threshold else 0
-                        if name == 'replan' or status != 'accepted' or low_confidence >= 3:
+                        if status == 'accepted' and name not in ('hold', 'replan'):
+                            rejected_actions.clear()
+                        elif status != 'accepted':
+                            rejected_actions.add(name)
+                        if name == 'replan' or (status != 'accepted' and status != 'visual_precondition_changed') or low_confidence >= 3:
                             want_plan = True
                             adapter.hold()
                         actual_commands.append(dict(tick=robot.tick, action=name, status=status))
@@ -175,13 +221,13 @@ def run(args):
                     next_script = robot.tick+50
             else:
                 elapsed = robot.tick/50
-                strategy_expired = strategy is not None and elapsed-strategy_accepted_at > 12.
+                strategy_expired = strategy is not None and elapsed-strategy_accepted_at > 75.
                 if strategy_expired and planner is not None:
                     adapter.hold()
                     want_plan = True
                 due = elapsed-last_plan_request >= args.replan_seconds
                 if (planner is not None and pending_plan is None and request_count < args.max_requests
-                        and (strategy is None or want_plan or due) and elapsed-last_plan_request >= 1.):
+                        and (strategy is None or (want_plan and due)) and elapsed-last_plan_request >= 1.):
                     path, state = snapshot()
                     ticket = sensors.ticket(task_version, strategy_version)
                     feedback = dict(reason=last_feedback, current_strategy=asdict(strategy) if strategy else None,
@@ -191,24 +237,54 @@ def run(args):
                     last_plan_request = elapsed
                     want_plan = False
                     event('strategy_requested', request=request_count, capture_tick=robot.tick, image=path.name)
+                    if args.lockstep:
+                        wait((pending_plan[0],))
+                        continue
+                action_kind = CATALOG[adapter.active].kind
+                prefetch = 34 if action_kind in ('base', 'rgb_approach') else 0
+                due_local = robot.tick % 45 == 0 if args.lockstep else robot.tick >= adapter.until_tick-prefetch
                 if (strategy is not None and pending_local is None and choice_count < args.max_choices
-                        and robot.tick >= adapter.until_tick-40 and robot.tick > last_choice_tick
+                        and due_local and robot.tick > last_choice_tick
+                        and robot.tick >= last_hold_observation+22
                         and not (strategy_expired and planner is not None)):
                     path, state = snapshot()
                     ticket = sensors.ticket(task_version, strategy_version)
-                    menu = strategy.menu()
-                    sample = dict(task_type='choice', image=str(path), state_text=json.dumps(dict(
-                        subgoal=strategy.subgoal, target=strategy.target, constraints=strategy.constraints,
-                        proprioception=state), allow_nan=False),
-                        question='Which next short robot action best advances the current subgoal in this image? '
-                                 'Choose hold if motion is unnecessary or unsafe; choose replan if the strategy is invalid.',
+                    evidence, grounded = adapter.visual_context()
+                    raised = any(evidence.get(s+'_wrist_rise_m', 0.) >= .10
+                                 and evidence.get(s+'_closing_resistance_rad', 0.) > .12
+                                 and evidence.get(s+'_upward_image_motion_px', 0.) >= 24
+                                 for s in ('left', 'right'))
+                    lifted_since = (robot.tick if lifted_since is None else lifted_since) if raised else None
+                    if lifted_since is not None and robot.tick-lifted_since >= 60:
+                        outcome = 'sensor_confirmed_lift'
+                        event('sensor_confirmed_lift', evidence=compact(evidence), first_tick=lifted_since)
+                        break
+                    menu = [p for p in strategy.menu() if p.name not in rejected_actions]
+                    if evidence and any(p.kind.startswith('rgb_') for p in menu):
+                        menu = [p for p in menu if p.kind != 'fingers' or p.amount > 0.
+                                or any(adapter.closure[s] > 0. for s in ('left', 'right')
+                                       if p.side in (s, 'both'))]
+                        menu = sorted((p for p in menu if not p.kind.startswith('rgb_') or p.name in grounded),
+                                      key=lambda p: not p.kind.startswith('rgb_'))
+                    if all(p.kind in ('hold', 'replan') for p in menu):
+                        last_hold_observation = robot.tick
+                        # A visual precondition can recover on the next fresh frame.
+                        rejected_actions.clear()
+                    prompt = local_prompt(strategy, state, last_feedback, menu)
+                    sample = dict(task_type='choice', image=str(path), state_text=prompt,
+                        question='Which action should the robot take next to make progress toward its goal?',
                         allowed_history=[dict(c, elapsed_control_ticks=robot.tick-c['tick'])
-                                         for c in actual_commands[-6:]],
+                                         for c in actual_commands[-3:] if c['action'] not in ('hold', 'replan')],
                         options=[dict(id=p.name, text=p.description) for p in menu])
-                    (args.output/f'choice_{choice_count:03}_input.json').write_text(json.dumps(sample, indent=2))
+                    (args.output/f'choice_{choice_count:03}_input.json').write_text(
+                        json.dumps(dict(sample, sensor_observation=state, last_execution_feedback=last_feedback,
+                                        movement_progress=adapter.nav_note), indent=2))
                     pending_local = pool.submit(worker.decide, sample), ticket, [p.name for p in menu]
                     choice_count += 1
                     event('choice_requested', request=choice_count, strategy_version=strategy_version)
+                    if args.lockstep:
+                        wait((pending_local[0],))
+                        continue
 
             if pending_plan is not None:
                 ticks_pending_plan += 1
@@ -217,9 +293,7 @@ def run(args):
             feedback = adapter.tick()
             if feedback:
                 last_feedback, want_plan = feedback, True
-                if not scripted:
-                    strategy = None
-                    strategy_version += 1
+                rejected_actions.add(actual_commands[-1]['action'] if actual_commands else 'hold')
                 event('execution_feedback', reason=feedback)
             # Evaluation is isolated from strategy/local observations and termination decisions.
             scores.append(bool(get_task_success(robot.env)))
@@ -281,6 +355,7 @@ def run(args):
                       physics_ticks_while_local_pending=ticks_pending_local,
                       planner_reference_calls=len(robot.planner.records) if robot is not None else 0,
                       vision_source_commit=model_commit,
+                      lockstep=args.lockstep,
                       peak_body_target_delta_rad=adapter.peak_target_delta if adapter is not None else None,
                       backend=args.backend,
                       confidence_threshold=args.threshold if args.backend == 'heads' else None,
@@ -309,6 +384,8 @@ def main():
     p.add_argument('--backend', choices=['heads', 'sft'], default='sft')
     p.add_argument('--gpu', default='0')
     p.add_argument('--video', action='store_true')
+    p.add_argument('--lockstep', action='store_true',
+                   help='Calibration check for drill lift: pause the simulated clock during inference and make a decision every 45 ticks')
     modes = p.add_mutually_exclusive_group()
     modes.add_argument('--strategy-file', type=Path)
     modes.add_argument('--scripted-primitives', choices=list(CATALOG), nargs='+')
@@ -316,6 +393,8 @@ def main():
     if not (0 < args.seconds <= 120 and 0 <= args.max_requests <= 12 and 1 <= args.max_choices <= 200
             and 0 <= args.threshold <= 1 and 1 <= args.replan_seconds <= 15):
         p.error('Invalid run bounds')
+    if args.lockstep and (args.task != '05_drill_lift' or args.scripted_primitives):
+        p.error('Lockstep calibration requires live local inference on 05_drill_lift')
     raise SystemExit(run(args))
 
 

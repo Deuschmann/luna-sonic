@@ -26,6 +26,13 @@ class VisualContractTests(unittest.TestCase):
         now = replace(self.ticket, strategy_version=3, capture_s=4.2)
         self.assertEqual(self.ticket.stale_reason(now, task_version=1, strategy_version=3), 'strategy_changed')
 
+    def test_only_compatible_strategy_handoffs_preserve_motion(self):
+        first = Strategy.parse(self.strategy)
+        self.assertTrue(replace(first, target='Yellow tool ').can_continue(first, 'base_forward'))
+        self.assertFalse(replace(first, target='other tool').can_continue(first, 'base_forward'))
+        self.assertFalse(replace(first, allowed_actions=('hold',)).can_continue(first, 'base_forward'))
+        self.assertFalse(replace(first, task_complete=True).can_continue(first, 'base_forward'))
+
     def test_late_or_displaced_reply_is_rejected(self):
         cases = [(dict(capture_s=6.1), 'observation_expired'),
                  (dict(base=(.2, 0., .8)), 'base_moved'),

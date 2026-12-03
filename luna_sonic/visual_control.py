@@ -25,6 +25,9 @@ def action_catalog():
         result.append(Primitive('base_'+label, f'Move the body {label} at {abs(amount)} m/s for at most 1 s; preserve hand pose.', 'base', axis=axis, amount=amount, seconds=1.))
     for label, amount in [('left', .10), ('right', -.10)]:
         result.append(Primitive('turn_'+label, f'Turn body {label} by 0.10 rad, keeping hand pose.', 'turn', amount=amount))
+    result.append(Primitive('approach_visible_target',
+                            'Walk one short increment toward a tracked visual target and stop at arm range.',
+                            'rgb_approach', seconds=1.))
     for side in ('left', 'right', 'both'):
         for label, axis, amount in [('forward', 0, .025), ('back', 0, -.025),
                                      ('left', 1, .025), ('right', 1, -.025),
@@ -35,6 +38,14 @@ def action_catalog():
         for label, axis, amount in [('pitch_up', 1, -.12), ('pitch_down', 1, .12),
                                      ('yaw_left', 2, .12), ('yaw_right', 2, -.12)]:
             result.append(Primitive(f'{side}_{label}', f'Rotate {side} wrist(s) {label} by 0.12 rad in the body heading frame.', 'rotation', side, axis, amount))
+    for side in ('left', 'right'):
+        result.extend((
+            Primitive(f'{side}_hand_clearance', f'Raise the open {side} wrist above the tracked target.', 'rgb_reach', side, seconds=1.),
+            Primitive(f'{side}_hand_align', f'Move the open {side} wrist one bounded increment toward the tracked handle.', 'rgb_reach', side, seconds=1.),
+            Primitive(f'{side}_fingers_grip', f'Close {side} fingers around the aligned handle; do not lift.', 'rgb_grip', side, seconds=1.),
+            Primitive(f'{side}_fingers_retry', f'Open {side} fingers after an unconfirmed grasp so it can be realigned and retried.', 'rgb_retry', side, seconds=1.),
+            Primitive(f'{side}_hand_raise', f'Raise the closed {side} hand by at most 6 cm while maintaining its grip.', 'rgb_raise', side, seconds=1.),
+        ))
     return {p.name: p for p in result}
 
 
@@ -66,6 +77,11 @@ class Strategy:
     def menu(self):
         names = tuple(dict.fromkeys(('hold', 'replan', *self.allowed_actions)))
         return [CATALOG[n] for n in names]
+
+    def can_continue(self, previous, action):
+        return (previous is not None and not self.task_complete and
+                previous.target.strip().casefold() == self.target.strip().casefold()
+                and action in previous.allowed_actions and action in self.allowed_actions)
 
 
 @dataclass(frozen=True)

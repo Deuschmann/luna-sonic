@@ -64,6 +64,36 @@ class ShortMotionTests(unittest.TestCase):
         self.assertEqual(self.adapter.start('right_hand_forward'), 'outside_workspace')
         self.np.testing.assert_array_equal(self.adapter.positions['right'], before)
 
+    def test_navigation_requires_consecutive_low_progress_windows(self):
+        for window in range(2):
+            self.assertEqual(self.adapter.start('base_forward'), 'accepted')
+            feedback = [self.adapter.tick() for _ in range(50)]
+            self.assertTrue(all(value is None for value in feedback[:-1]))
+            self.assertEqual(feedback[-1], 'movement_stalled' if window else None)
+
+    def test_monocular_triangulation_requires_translation(self):
+        from luna_sonic.sim.hmg_rgb_target import triangulate
+        np = self.np
+        point = np.array([1.4, .1, .9])
+        origins = np.array([[0., 0., 1.2], [.2, .04, 1.1], [.48, .02, 1.25]])
+        directions = point-origins
+        directions /= np.linalg.norm(directions, axis=1)[:, None]
+        np.testing.assert_allclose(triangulate(list(zip(origins, directions))), point, atol=1e-10)
+        self.assertIsNone(triangulate(list(zip(origins*.01, directions))))
+
+    def test_visual_reach_requires_closer_stance(self):
+        from types import SimpleNamespace
+
+        self.adapter.sensors.landmark = SimpleNamespace(estimate=self.np.array([.55, -.08, .93]),
+                                                       update_tick=0, pixel=self.np.array([300., 200.]))
+        _, options = self.adapter.visual_context()
+        self.assertIn('approach_visible_target', options)
+        self.assertNotIn('right_hand_clearance', options)
+        self.body.base[0] = .10
+        _, options = self.adapter.visual_context()
+        self.assertIn('right_hand_clearance', options)
+        self.assertNotIn('approach_visible_target', options)
+
 
 if __name__ == '__main__':
     unittest.main()

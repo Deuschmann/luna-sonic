@@ -1,0 +1,12 @@
+{"ids": "native", "reverse": false, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"approach_visible_target\"}"}
+{"ids": "native", "reverse": false, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"approach_visible_target\"}"}
+{"ids": "native", "reverse": true, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"approach_visible_target\"}"}
+{"ids": "native", "reverse": true, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"approach_visible_target\"}"}
+{"ids": "letters", "reverse": false, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"A\"}"}
+{"ids": "letters", "reverse": false, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"A\"}"}
+{"ids": "letters", "reverse": true, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"C\"}"}
+{"ids": "letters", "reverse": true, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"C\"}"}
+{"ids": "numbered", "reverse": false, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"option_1\"}"}
+{"ids": "numbered", "reverse": false, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"option_1\"}"}
+{"ids": "numbered", "reverse": true, "formulation": "compact", "decoded": "approach_visible_target", "raw": "{\"choice\":\"option_3\"}"}
+{"ids": "numbered", "reverse": true, "formulation": "neutral", "decoded": "approach_visible_target", "raw": "{\"choice\":\"option_3\"}"}

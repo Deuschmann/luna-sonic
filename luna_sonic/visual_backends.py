@@ -18,11 +18,16 @@ class GPTStrategy:
         self.model = settings.model
 
     def decide(self, instruction, image_path, state, feedback):
+        evidence = state.get('visual_target_evidence', {})
+        calibrated_side = evidence.get('calibrated_grasp_hand')
+        vocabulary = {name: action.description for name, action in CATALOG.items()
+                      if calibrated_side is None or not action.kind.startswith('rgb_')
+                      or not action.side or action.side == calibrated_side}
         properties = {k: {'type': 'string'} for k in ('subgoal', 'target', 'constraints')}
-        properties.update(allowed_actions={'type': 'array', 'items': {'type': 'string', 'enum': list(CATALOG)},
+        properties.update(allowed_actions={'type': 'array', 'items': {'type': 'string', 'enum': list(vocabulary)},
                                           'minItems': 1, 'maxItems': 12}, task_complete={'type': 'boolean'})
         payload = dict(task=instruction, proprioception=state, feedback=feedback,
-                       action_vocabulary={k:v.description for k,v in CATALOG.items()})
+                       action_vocabulary=vocabulary)
         response = self.client.responses.create(
             model=self.model, store=False, max_output_tokens=1600, reasoning={'effort': 'low'},
             instructions=(
@@ -31,6 +36,12 @@ class GPTStrategy:
                 'Provide one current subgoal, identify its target in the image, and state constraints. '
                 'Select at most 12 relevant primitive types, not an ordered script. Include corrective '
                 'directions when needed. The local model always can hold or request replanning. '
+                'For a single-object pickup, authorize the full pickup subgoal, including approach, '
+                'clearance, alignment, closure and raising when the matching visual primitives exist. '
+                'Grounded visual primitives are offered locally only once their live sensor preconditions '
+                'are met. Prefer them to ungrounded base, wrist and finger increments. '
+                'When calibrated_grasp_hand is provided, use that hand for the pickup and authorize its '
+                'clearance, alignment, grip, raise, and retry primitives together with approach_visible_target. '
                 'Do not give metric object coordinates, joint angles, or assume hidden simulator state. '
                 'If the target is out of view, restrict allowed_actions to turning, hold, replan and '
                 'opening fingers; do not offer forward movement or reaching until it is reacquired. '
