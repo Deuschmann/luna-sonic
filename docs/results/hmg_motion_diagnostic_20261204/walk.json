@@ -1,0 +1,300 @@
+{
+  "case": "walk",
+  "mode": "fixed_action_diagnostic",
+  "api_calls": 0,
+  "object_truth_used_for_control": false,
+  "error": null,
+  "simulation_s": 14.0,
+  "schedule": [
+    [
+      0,
+      "hold"
+    ],
+    [
+      100,
+      "base_forward"
+    ],
+    [
+      125,
+      "base_forward"
+    ],
+    [
+      150,
+      "base_forward"
+    ],
+    [
+      175,
+      "base_forward"
+    ],
+    [
+      200,
+      "base_forward"
+    ],
+    [
+      225,
+      "base_forward"
+    ],
+    [
+      250,
+      "base_forward"
+    ],
+    [
+      275,
+      "base_forward"
+    ],
+    [
+      300,
+      "base_forward"
+    ],
+    [
+      325,
+      "base_forward"
+    ],
+    [
+      350,
+      "base_forward"
+    ],
+    [
+      375,
+      "base_forward"
+    ],
+    [
+      400,
+      "base_forward"
+    ],
+    [
+      425,
+      "base_forward"
+    ],
+    [
+      450,
+      "base_forward"
+    ],
+    [
+      475,
+      "base_forward"
+    ],
+    [
+      500,
+      "base_forward"
+    ],
+    [
+      525,
+      "base_forward"
+    ],
+    [
+      550,
+      "base_forward"
+    ],
+    [
+      575,
+      "base_forward"
+    ],
+    [
+      600,
+      "hold"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 100,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 125,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 150,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 175,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 200,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 225,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 250,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 275,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 300,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 325,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 350,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 375,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 400,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 425,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 450,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 475,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 500,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 525,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 550,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 575,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 600,
+      "action": "hold",
+      "status": "accepted"
+    }
+  ],
+  "code_sha256": {
+    "luna_sonic/sim/hmg_motion_diagnostic.py": "ce4dfe28544ca0a77f6e15cd66a35fefc3057b2103802e48c4e3ade32fced21a",
+    "luna_sonic/sim/hmg_visual_adapter.py": "04c11b4f58fd7601999ea1bf31d99c83515229a89b791d37fda2d05b9dbde65c",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/visual_control.py": "fd441d935d0a2611bb6c026413a792d7e2f7be83faee18977c4482e699e01878"
+  },
+  "planner_calls": 24,
+  "wall_s": 29.55460847215727,
+  "actual_base_delta_m": [
+    1.4873034309978725,
+    -0.012381055506849927,
+    -0.008097536454272247
+  ],
+  "estimated_base_delta_m": [
+    1.5176376863749572,
+    -0.020965066594595787,
+    0.0013523809965878542
+  ],
+  "max_abs_yaw_deg": 6.641611256402085,
+  "minimum_base_height_m": 0.7559043687736121,
+  "peak_target_step_after_1s_rad": 0.25108165220489065,
+  "final": {
+    "tick": 700,
+    "active": "hold",
+    "estimated_base": [
+      1.5203467543382692,
+      -0.021985362258796805,
+      0.7869035221277478
+    ],
+    "actual_base": [
+      1.4863600707863165,
+      -0.012195184751953154,
+      0.7823982940828087
+    ],
+    "actual_yaw_rad": -0.03330566829869355,
+    "desired_wrists": {
+      "left": [
+        0.18042873130628267,
+        0.1539106752012824,
+        0.09535988003111628
+      ],
+      "right": [
+        0.18042873130628267,
+        -0.1539006752012824,
+        0.09535988003111628
+      ]
+    },
+    "actual_relative_wrists": {
+      "left": [
+        0.17122555695447533,
+        0.15076406056192246,
+        0.0890547247378145
+      ],
+      "right": [
+        0.1829628800451495,
+        -0.1576991297561878,
+        0.08580678647936313
+      ]
+    },
+    "estimated_tracking_errors": {
+      "left": 0.011417101863491284,
+      "right": 0.010832534714852392
+    },
+    "finger_command": {
+      "left": 0.0,
+      "right": 0.0
+    },
+    "finger_actual": {
+      "left": [
+        -0.001085040078449326,
+        -0.00933488185846768,
+        6.464950262847882e-05,
+        -3.127962085467447e-05,
+        -7.781450473558663e-06,
+        -0.01739017048086207,
+        -0.002732460228314866
+      ],
+      "right": [
+        -0.0011247893465996018,
+        -0.0007910473779537044,
+        -0.00011714605315172185,
+        -3.948810613971554e-06,
+        -5.28171498925126e-07,
+        -3.866614164809404e-06,
+        -5.118129237214734e-07
+      ]
+    }
+  }
+}

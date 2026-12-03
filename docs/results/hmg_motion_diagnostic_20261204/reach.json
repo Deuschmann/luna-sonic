@@ -1,0 +1,255 @@
+{
+  "case": "reach",
+  "mode": "fixed_action_diagnostic",
+  "api_calls": 0,
+  "object_truth_used_for_control": false,
+  "error": null,
+  "simulation_s": 20.0,
+  "schedule": [
+    [
+      0,
+      "hold"
+    ],
+    [
+      100,
+      "right_hand_up"
+    ],
+    [
+      150,
+      "right_hand_up"
+    ],
+    [
+      200,
+      "right_hand_up"
+    ],
+    [
+      250,
+      "right_hand_up"
+    ],
+    [
+      300,
+      "right_hand_forward"
+    ],
+    [
+      350,
+      "right_hand_forward"
+    ],
+    [
+      400,
+      "right_hand_forward"
+    ],
+    [
+      450,
+      "right_hand_forward"
+    ],
+    [
+      500,
+      "right_hand_back"
+    ],
+    [
+      550,
+      "right_hand_back"
+    ],
+    [
+      600,
+      "right_hand_back"
+    ],
+    [
+      650,
+      "right_hand_back"
+    ],
+    [
+      700,
+      "right_hand_down"
+    ],
+    [
+      750,
+      "right_hand_down"
+    ],
+    [
+      800,
+      "right_hand_down"
+    ],
+    [
+      850,
+      "right_hand_down"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 100,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 150,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 200,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 250,
+      "action": "right_hand_up",
+      "status": "accepted"
+    },
+    {
+      "tick": 300,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 350,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 400,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 450,
+      "action": "right_hand_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 500,
+      "action": "right_hand_back",
+      "status": "accepted"
+    },
+    {
+      "tick": 550,
+      "action": "right_hand_back",
+      "status": "accepted"
+    },
+    {
+      "tick": 600,
+      "action": "right_hand_back",
+      "status": "accepted"
+    },
+    {
+      "tick": 650,
+      "action": "right_hand_back",
+      "status": "accepted"
+    },
+    {
+      "tick": 700,
+      "action": "right_hand_down",
+      "status": "accepted"
+    },
+    {
+      "tick": 750,
+      "action": "right_hand_down",
+      "status": "accepted"
+    },
+    {
+      "tick": 800,
+      "action": "right_hand_down",
+      "status": "accepted"
+    },
+    {
+      "tick": 850,
+      "action": "right_hand_down",
+      "status": "accepted"
+    }
+  ],
+  "code_sha256": {
+    "luna_sonic/sim/hmg_motion_diagnostic.py": "ce4dfe28544ca0a77f6e15cd66a35fefc3057b2103802e48c4e3ade32fced21a",
+    "luna_sonic/sim/hmg_visual_adapter.py": "04c11b4f58fd7601999ea1bf31d99c83515229a89b791d37fda2d05b9dbde65c",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/visual_control.py": "fd441d935d0a2611bb6c026413a792d7e2f7be83faee18977c4482e699e01878"
+  },
+  "planner_calls": 20,
+  "wall_s": 32.27253939490765,
+  "actual_base_delta_m": [
+    -0.004237757637850435,
+    -0.007142172563702802,
+    -0.0035023816059629453
+  ],
+  "estimated_base_delta_m": [
+    0.01671383150374744,
+    -0.008971993445803322,
+    0.005270647762106506
+  ],
+  "max_abs_yaw_deg": 3.082263283038176,
+  "minimum_base_height_m": 0.7559043687736121,
+  "peak_target_step_after_1s_rad": 0.10186568733527479,
+  "final": {
+    "tick": 1000,
+    "active": "hold",
+    "estimated_base": [
+      0.01942289946705936,
+      -0.00999228911000434,
+      0.7908217888932665
+    ],
+    "actual_base": [
+      -0.005181117849406482,
+      -0.006956301808806028,
+      0.786993448931118
+    ],
+    "actual_yaw_rad": -0.018387521373114987,
+    "desired_wrists": {
+      "left": [
+        0.18042873130628267,
+        0.1539106752012824,
+        0.09535988003111628
+      ],
+      "right": [
+        0.1804287313062827,
+        -0.1539006752012824,
+        0.09535988003111628
+      ]
+    },
+    "actual_relative_wrists": {
+      "left": [
+        0.17698508956104678,
+        0.15311761697941323,
+        0.09143286118373495
+      ],
+      "right": [
+        0.1831146981986098,
+        -0.15039358470308947,
+        0.09037698941251204
+      ]
+    },
+    "estimated_tracking_errors": {
+      "left": 0.005237043140359935,
+      "right": 0.006694167989562301
+    },
+    "finger_command": {
+      "left": 0.0,
+      "right": 0.0
+    },
+    "finger_actual": {
+      "left": [
+        -0.001082085796268706,
+        0.0019602748376938246,
+        0.0002936733069415217,
+        -0.00014235449870020293,
+        -3.319896877124057e-05,
+        -0.00014189596536399332,
+        -3.3130019608898757e-05
+      ],
+      "right": [
+        -0.0011656103621834409,
+        -0.00015118094264750197,
+        -9.368138143109073e-05,
+        -2.6805567087487664e-06,
+        -3.0001968638949813e-07,
+        -3.110554735887236e-06,
+        -3.642418275766869e-07
+      ]
+    }
+  }
+}

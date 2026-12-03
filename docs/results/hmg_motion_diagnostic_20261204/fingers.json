@@ -1,0 +1,201 @@
+{
+  "case": "fingers",
+  "mode": "fixed_action_diagnostic",
+  "api_calls": 0,
+  "object_truth_used_for_control": false,
+  "error": null,
+  "simulation_s": 14.0,
+  "schedule": [
+    [
+      0,
+      "hold"
+    ],
+    [
+      100,
+      "right_fingers_close"
+    ],
+    [
+      150,
+      "right_fingers_close"
+    ],
+    [
+      200,
+      "right_fingers_close"
+    ],
+    [
+      250,
+      "right_fingers_close"
+    ],
+    [
+      300,
+      "right_fingers_close"
+    ],
+    [
+      350,
+      "right_fingers_open"
+    ],
+    [
+      400,
+      "right_fingers_open"
+    ],
+    [
+      450,
+      "right_fingers_open"
+    ],
+    [
+      500,
+      "right_fingers_open"
+    ],
+    [
+      550,
+      "right_fingers_open"
+    ]
+  ],
+  "events": [
+    {
+      "tick": 0,
+      "action": "hold",
+      "status": "accepted"
+    },
+    {
+      "tick": 100,
+      "action": "right_fingers_close",
+      "status": "accepted"
+    },
+    {
+      "tick": 150,
+      "action": "right_fingers_close",
+      "status": "accepted"
+    },
+    {
+      "tick": 200,
+      "action": "right_fingers_close",
+      "status": "accepted"
+    },
+    {
+      "tick": 250,
+      "action": "right_fingers_close",
+      "status": "accepted"
+    },
+    {
+      "tick": 300,
+      "action": "right_fingers_close",
+      "status": "accepted"
+    },
+    {
+      "tick": 350,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 400,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 450,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 500,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    },
+    {
+      "tick": 550,
+      "action": "right_fingers_open",
+      "status": "accepted"
+    }
+  ],
+  "code_sha256": {
+    "luna_sonic/sim/hmg_motion_diagnostic.py": "ce4dfe28544ca0a77f6e15cd66a35fefc3057b2103802e48c4e3ade32fced21a",
+    "luna_sonic/sim/hmg_visual_adapter.py": "04c11b4f58fd7601999ea1bf31d99c83515229a89b791d37fda2d05b9dbde65c",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/visual_control.py": "fd441d935d0a2611bb6c026413a792d7e2f7be83faee18977c4482e699e01878"
+  },
+  "planner_calls": 14,
+  "wall_s": 28.92767829215154,
+  "actual_base_delta_m": [
+    -0.0021191756299091054,
+    -0.008756412672544964,
+    -0.0035018741396859454
+  ],
+  "estimated_base_delta_m": [
+    0.021075964510001557,
+    -0.010522485652131833,
+    0.005456901139470061
+  ],
+  "max_abs_yaw_deg": 2.90090712509321,
+  "minimum_base_height_m": 0.7559043687736121,
+  "peak_target_step_after_1s_rad": 0.047431197758247556,
+  "final": {
+    "tick": 700,
+    "active": "hold",
+    "estimated_base": [
+      0.023785032473313476,
+      -0.01154278131633285,
+      0.79100804227063
+    ],
+    "actual_base": [
+      -0.0030625358414651522,
+      -0.008570541917648191,
+      0.786993956397395
+    ],
+    "actual_yaw_rad": -0.02068026402055885,
+    "desired_wrists": {
+      "left": [
+        0.18042873130628267,
+        0.1539106752012824,
+        0.09535988003111628
+      ],
+      "right": [
+        0.18042873130628267,
+        -0.1539006752012824,
+        0.09535988003111628
+      ]
+    },
+    "actual_relative_wrists": {
+      "left": [
+        0.17722079493128978,
+        0.15093044599336353,
+        0.09079998931943978
+      ],
+      "right": [
+        0.18438088519093326,
+        -0.152600673270753,
+        0.08900560059803952
+      ]
+    },
+    "estimated_tracking_errors": {
+      "left": 0.006327126022134104,
+      "right": 0.007735668309749236
+    },
+    "finger_command": {
+      "left": 0.0,
+      "right": 5.551115123125783e-17
+    },
+    "finger_actual": {
+      "left": [
+        -0.0011095045770522626,
+        0.0012559933295483137,
+        0.0001895314694273326,
+        -0.0001236816933352336,
+        -2.6520811493704512e-05,
+        -0.00012328725834185512,
+        -2.6452206111120504e-05
+      ],
+      "right": [
+        0.0009835394339975526,
+        -0.019554400603998857,
+        -0.018465503443771077,
+        0.018484380868667213,
+        0.018950600179273972,
+        0.01848683691496922,
+        0.01895089144695566
+      ]
+    }
+  }
+}
