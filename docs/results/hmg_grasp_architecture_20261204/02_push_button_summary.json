@@ -1,0 +1,31 @@
+{
+  "task": "02_push_button",
+  "outcome": "time_limit",
+  "simulation_seconds": 25.0,
+  "api_requests_started": 1,
+  "api_responses_consumed": 1,
+  "local_requests": 16,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "error": null,
+  "video_error": null,
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "e134a47bca0391d4d76972f075ca2f829cd7d73b583925402f313018d8ea5d85",
+    "luna_sonic/visual_backends.py": "d8c78f478cc74bc8ed389d3d9d4de72617b362a96083dbf53d29bbb9d3f5c78d",
+    "luna_sonic/sim/hmg_visual_adapter.py": "01e4ff5e82eded77d37a8cf712b076988d2684110a5f7108741692b3629f3c1e",
+    "luna_sonic/sim/hmg_visual_loop.py": "594d1eeba1e82e2702badae07cf7c34e1e2e5ded4383cdbbd629dc8404e1c306",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": {
+    "right_hand_left": 16
+  },
+  "execution_feedback": {}
+}

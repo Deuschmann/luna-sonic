@@ -1,0 +1,38 @@
+{
+  "task": "05_drill_lift",
+  "outcome": "time_limit",
+  "simulation_seconds": 52.0,
+  "api_requests_started": 0,
+  "api_responses_consumed": 0,
+  "local_requests": 59,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "error": null,
+  "video_error": null,
+  "mode": "fixed_strategy_live_vision",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "e134a47bca0391d4d76972f075ca2f829cd7d73b583925402f313018d8ea5d85",
+    "luna_sonic/visual_backends.py": "d8c78f478cc74bc8ed389d3d9d4de72617b362a96083dbf53d29bbb9d3f5c78d",
+    "luna_sonic/sim/hmg_visual_adapter.py": "434caa2921c025411957b13c7d4fdb477b916734804a3098f0871543559876e7",
+    "luna_sonic/sim/hmg_visual_loop.py": "e51d5834c868448c24e5699c2e154e2940fcd918e961e2841bcef1ad7c82517a",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": {
+    "approach_visible_target": 12,
+    "hold": 31,
+    "right_hand_clearance": 2,
+    "right_hand_align": 3,
+    "right_fingers_grip": 4,
+    "right_fingers_retry": 3
+  },
+  "execution_feedback": {
+    "grip_reseat_started": 1
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "task": "04_push_shelf_forward",
+  "outcome": "time_limit",
+  "error": null,
+  "video_error": null,
+  "simulation_seconds": 25.0,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "evaluation_only": {
+    "task": "04_push_shelf_forward",
+    "instruction": "Push the shelf with the box to the marked area.",
+    "time": 24.999999999997023,
+    "base": [
+      1.4234175866432126,
+      -0.07645729027658227,
+      0.7852033231707688
+    ],
+    "base_quaternion_wxyz": [
+      0.9994584757028321,
+      0.0031507309249306915,
+      -0.010212800057210031,
+      -0.031121165714079503
+    ],
+    "objects": {
+      "shelf": {
+        "position": [
+          2.2169565022243938,
+          0.018456027435428554,
+          -0.0004985836343485829
+        ],
+        "quaternion_wxyz": [
+          -0.008219701141958007,
+          -2.1600843801591767e-05,
+          3.989655464681015e-05,
+          -0.9999662166567463
+        ],
+        "displacement": [
+          0.7224439788631534,
+          -0.02179738964362922,
+          -0.00013358363434858294
+        ]
+      },
+      "box": {
+        "position": [
+          2.2337471630500496,
+          -0.01853580142116733,
+          1.1636492933929439
+        ],
+        "quaternion_wxyz": [
+          0.5405324611925397,
+          -0.00021175436013600772,
+          0.00029172983738744184,
+          0.8413230820861437
+        ],
+        "displacement": [
+          0.722913934763862,
+          -0.02169183024836301,
+          -0.005596506607056018
+        ]
+      },
+      "target": {
+        "position": [
+          3.9834580047888335,
+          0.023519029866711436,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.045584211430355626,
+          0.0,
+          0.0,
+          0.9989604995535473
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          1.6026315140540508,
+          0.06288969951390755,
+          0.8675496415284424
+        ],
+        "quaternion_wxyz": [
+          0.9972700340358364,
+          0.0130382824383209,
+          0.07124116625057954,
+          -0.01439370127790876
+        ],
+        "target": [
+          1.6678331881355464,
+          0.0689731194861372,
+          0.8873644611172956
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            1.6646199773846655,
+            -0.0008970803002578409,
+            0.85686029337332
+          ],
+          "index_1": [
+            1.7700677825081321,
+            0.06225351712882562,
+            0.8723534506719094
+          ],
+          "middle_1": [
+            1.7619898563042462,
+            0.06385275676490054,
+            0.8159514157721631
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          1.5915141121096503,
+          -0.24248595067387596,
+          0.8793557845089328
+        ],
+        "quaternion_wxyz": [
+          0.9994749206258885,
+          -0.002384002192852796,
+          -0.0022902701403127936,
+          -0.03223281303430425
+        ],
+        "target": [
+          1.6480959783311746,
+          -0.23820479310815823,
+          0.8873644611172956
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            1.65842366032212,
+            -0.18460039958364652,
+            0.8792962694943169
+          ],
+          "index_1": [
+            1.7557472800713865,
+            -0.2575613087727263,
+            0.9086571336449205
+          ],
+          "middle_1": [
+            1.7559994755005714,
+            -0.25784132947892663,
+            0.8516583793965123
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {
+      "shelf_wheel_fl_zrot": -0.025786132755110314,
+      "shelf_wheel_fl_spin": -16.20094853177274,
+      "shelf_wheel_fr_zrot": -0.0260507573407035,
+      "shelf_wheel_fr_spin": -16.08629950592716,
+      "shelf_wheel_rl_zrot": -0.0019564435028201132,
+      "shelf_wheel_rl_spin": -16.207978054855683,
+      "shelf_wheel_rr_zrot": -0.0019674087220531915,
+      "shelf_wheel_rr_spin": -16.093255355126235
+    },
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "IsUpright",
+          "satisfied": true,
+          "obj": "shelf",
+          "threshold": 0.8,
+          "symmetric": false
+        },
+        {
+          "predicate": "IsClose",
+          "satisfied": false,
+          "obj_a": "shelf",
+          "obj_b": "target",
+          "max_distance": 0.3,
+          "use_xy_only": true
+        },
+        {
+          "predicate": "IsInContact",
+          "satisfied": true,
+          "obj_a": "shelf",
+          "obj_b": "box"
+        }
+      ]
+    }
+  },
+  "api_requests_started": 1,
+  "api_responses_consumed": 1,
+  "local_requests": 20,
+  "strategy_version": 1,
+  "physics_ticks_while_gpt_pending": 282,
+  "active_motion_ticks_while_gpt_pending": 0,
+  "physics_ticks_while_local_pending": 744,
+  "planner_reference_calls": 36,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "lockstep": false,
+  "calibrated_profile": false,
+  "stabilize_reach": false,
+  "grasp_feedback": false,
+  "peak_body_target_delta_rad": 1.1307752550078476,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "e134a47bca0391d4d76972f075ca2f829cd7d73b583925402f313018d8ea5d85",
+    "luna_sonic/visual_backends.py": "d8c78f478cc74bc8ed389d3d9d4de72617b362a96083dbf53d29bbb9d3f5c78d",
+    "luna_sonic/sim/hmg_visual_adapter.py": "30f7c7c2d3cb7f699f90e8eb0fc46afa8b8b6d84a9c7208c3e0f99a02d6332db",
+    "luna_sonic/sim/hmg_visual_loop.py": "594d1eeba1e82e2702badae07cf7c34e1e2e5ded4383cdbbd629dc8404e1c306",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": [
+    {
+      "tick": 368,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 419,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 470,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 521,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 574,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 628,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 717,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 768,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 857,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 909,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1001,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1052,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1115,
+      "action": "base_forward",
+      "status": "accepted"
+    },
+    {
+      "tick": 1168,
+      "action": "base_forward",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 124.8496965947561
+}

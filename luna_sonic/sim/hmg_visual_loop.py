@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 import time
 
-from ..visual_control import CATALOG, Strategy, validate_choice
+from ..visual_control import CATALOG, Strategy, available_actions, changes_finger_closure, validate_choice
 
 ROOT = Path(__file__).resolve().parents[2]
 CODE_SOURCES = ['luna_sonic/visual_control.py', 'luna_sonic/visual_backends.py',
@@ -48,7 +48,10 @@ def local_prompt(strategy, state, feedback, menu):
     if 'rgb_raise' in options:
         facts.append('Finger encoders show resistance around the handle. The robot can raise the closed hand now.')
     if any(evidence.get(side+'_grip_unconfirmed') for side in ('left', 'right')):
-        facts.append('The drill slipped. Reopen and realign the fingers for another grasp when the retry action is available.')
+        if any(evidence.get(side+'_hold_for_retention_check') for side in ('left', 'right')):
+            facts.append('Grip support is uncertain and the object may still be raised. Keep the hand closed and hold.')
+        else:
+            facts.append('Grip support is missing. Reopen and realign the fingers when the retry action is available.')
     return ' '.join(facts)
 
 
@@ -123,7 +126,7 @@ def run(args):
         robot = HMGTaskSonic(args.task, ROOT.parent/'SONIC', source, sensor_control=True)
         sensors = RGBSensors(robot, track_drill=args.task == '05_drill_lift')
         adapter = ShortMotionAdapter(robot, sensors, validate_calibration=calibrated_profile,
-                                     stabilize_reach=args.stabilize_reach)
+                                     stabilize_reach=args.stabilize_reach, grasp_feedback=args.grasp_feedback)
         integration = mujoco.mjtState.mjSTATE_INTEGRATION
         before = np.empty(mujoco.mj_stateSize(robot.model, integration))
         after = np.empty_like(before)
@@ -137,7 +140,8 @@ def run(args):
         instruction = robot.env.base_env.scene.instruction  # Task text, not state or scoring information.
         event('initialized', observation_channels=['head_rgb', 'encoders', 'pelvis_imu'],
               task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file),
-              lockstep=args.lockstep, calibrated_profile=calibrated_profile, stabilize_reach=args.stabilize_reach)
+              lockstep=args.lockstep, calibrated_profile=calibrated_profile, stabilize_reach=args.stabilize_reach,
+              grasp_feedback=args.grasp_feedback)
         physics_wall = time.monotonic()
         next_tick_wall = physics_wall
         script_index = 0
@@ -200,7 +204,8 @@ def run(args):
                             rejected_actions.clear()
                         elif status != 'accepted':
                             rejected_actions.add(name)
-                        if name == 'replan' or (status != 'accepted' and status != 'visual_precondition_changed') or low_confidence >= 3:
+                        stale_precondition = status in ('visual_precondition_changed', 'finger_precondition_changed')
+                        if name == 'replan' or (status != 'accepted' and not stale_precondition) or low_confidence >= 3:
                             want_plan = True
                             adapter.hold()
                         actual_commands.append(dict(tick=robot.tick, action=name, status=status))
@@ -209,7 +214,7 @@ def run(args):
                 except Exception as exc:
                     adapter.hold()
                     want_plan = True
-                    event('choice_error', type=type(exc).__name__)
+                    event('choice_error', type=type(exc).__name__, detail=str(exc)[:180])
                     # Protocol failure must not poison the next request on this stream.
                     outcome, error = 'local_inference_error', type(exc).__name__
                     break
@@ -256,19 +261,21 @@ def run(args):
                     raised = any(evidence.get(s+'_wrist_rise_m', 0.) >= .10
                                  and evidence.get(s+'_closing_resistance_rad', 0.) > .12
                                  and evidence.get(s+'_upward_image_motion_px', 0.) >= 24
+                                 and (not args.grasp_feedback or (
+                                     evidence.get(s+'_opposition_ticks', 0) >= 5
+                                     and not evidence.get(s+'_grip_interrupted', True)))
                                  for s in ('left', 'right'))
                     lifted_since = (robot.tick if lifted_since is None else lifted_since) if raised else None
                     if lifted_since is not None and robot.tick-lifted_since >= 60:
                         outcome = 'sensor_confirmed_lift'
                         event('sensor_confirmed_lift', evidence=compact(evidence), first_tick=lifted_since)
                         break
-                    menu = [p for p in strategy.menu() if p.name not in rejected_actions]
+                    capabilities = available_actions(evidence.get('calibrated_grasp_hand'))
+                    menu = [p for p in strategy.menu() if p.name in capabilities and p.name not in rejected_actions
+                            and changes_finger_closure(p, adapter.closure)]
                     if evidence and any(p.kind.startswith('rgb_') for p in menu):
                         if args.stabilize_reach and 'right_fingers_retry' in strategy.allowed_actions:
                             menu = [p for p in menu if p.name != 'right_fingers_open']
-                        menu = [p for p in menu if p.kind != 'fingers' or p.amount > 0.
-                                or any(adapter.closure[s] > 0. for s in ('left', 'right')
-                                       if p.side in (s, 'both'))]
                         menu = sorted((p for p in menu if not p.kind.startswith('rgb_') or p.name in grounded),
                                       key=lambda p: not p.kind.startswith('rgb_'))
                     if all(p.kind in ('hold', 'replan') for p in menu):
@@ -296,8 +303,12 @@ def run(args):
                 moving_pending_plan += int(adapter.active not in ('hold', 'replan'))
             ticks_pending_local += int(pending_local is not None)
             feedback = adapter.tick()
-            if feedback:
-                last_feedback, want_plan = feedback, True
+            if feedback == 'grip_reseat_started':
+                last_feedback = feedback
+                event('execution_feedback', reason=feedback)
+            elif feedback:
+                last_feedback = feedback
+                want_plan |= feedback != 'grip_support_lost'
                 rejected_actions.add(actual_commands[-1]['action'] if actual_commands else 'hold')
                 event('execution_feedback', reason=feedback)
             # Evaluation is isolated from strategy/local observations and termination decisions.
@@ -365,6 +376,7 @@ def run(args):
                       lockstep=args.lockstep,
                       calibrated_profile=calibrated_profile,
                       stabilize_reach=args.stabilize_reach,
+                      grasp_feedback=args.grasp_feedback,
                       peak_body_target_delta_rad=adapter.peak_target_delta if adapter is not None else None,
                       backend=args.backend,
                       confidence_threshold=args.threshold if args.backend == 'heads' else None,
@@ -399,6 +411,8 @@ def main():
                    help='Use the validated drill stance and RGB sampling with asynchronous inference')
     p.add_argument('--stabilize-reach', action='store_true',
                    help='Keep the base stationary during a reachable drill grasp and correct wrist attitude from encoders')
+    p.add_argument('--grasp-feedback', action='store_true',
+                   help='Require sustained drill-specific opposition and monitor it during lift')
     modes = p.add_mutually_exclusive_group()
     modes.add_argument('--strategy-file', type=Path)
     modes.add_argument('--scripted-primitives', choices=list(CATALOG), nargs='+')
@@ -406,8 +420,11 @@ def main():
     if not (0 < args.seconds <= 120 and 0 <= args.max_requests <= 12 and 1 <= args.max_choices <= 200
             and 0 <= args.threshold <= 1 and 1 <= args.replan_seconds <= 15):
         p.error('Invalid run bounds')
-    if (args.lockstep or args.calibrated_profile or args.stabilize_reach) and (args.task != '05_drill_lift' or args.scripted_primitives):
+    if (args.lockstep or args.calibrated_profile or args.stabilize_reach or args.grasp_feedback) and (
+            args.task != '05_drill_lift' or args.scripted_primitives):
         p.error('Drill calibration requires live local inference on 05_drill_lift')
+    if args.grasp_feedback and not args.stabilize_reach:
+        p.error('Grasp feedback requires --stabilize-reach')
     raise SystemExit(run(args))
 
 

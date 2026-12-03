@@ -1,0 +1,286 @@
+{
+  "task": "02_push_button",
+  "outcome": "time_limit",
+  "error": null,
+  "video_error": null,
+  "simulation_seconds": 25.0,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "evaluation_only": {
+    "task": "02_push_button",
+    "instruction": "Press red button.",
+    "time": 24.999999999997023,
+    "base": [
+      0.15147499716318708,
+      0.014209171815697603,
+      0.7879698876559094
+    ],
+    "base_quaternion_wxyz": [
+      0.9991524007756976,
+      -0.017024527130738966,
+      0.020701987591668077,
+      -0.031242170377407258
+    ],
+    "objects": {
+      "control_box": {
+        "position": [
+          1.0516251478500749,
+          0.2398500199875725,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "control_panel": {
+        "position": [
+          0.7516251478500748,
+          -0.14421107727998472,
+          0.8
+        ],
+        "quaternion_wxyz": [
+          0.7071067657322372,
+          0.0,
+          0.0,
+          0.7071067966408575
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "control_panel_button": {
+        "position": [
+          0.6828251478500749,
+          -0.14421108028732835,
+          0.845464
+        ],
+        "quaternion_wxyz": [
+          0.7071067811865474,
+          1.5454310164919605e-08,
+          -0.7071067811865474,
+          1.5454310164919605e-08
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.3133626179087645,
+          0.20809825953494118,
+          0.8583253990584137
+        ],
+        "quaternion_wxyz": [
+          0.9786293373683262,
+          0.03484809907192079,
+          0.13367308682842088,
+          0.15232116035162577
+        ],
+        "target": [
+          0.20331190895777693,
+          0.14157994088070447,
+          0.8930917832924807
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.3907948286483531,
+            0.1689613178971962,
+            0.8352879141854577
+          ],
+          "index_1": [
+            0.47123323007927276,
+            0.2624415550708651,
+            0.8448235578515673
+          ],
+          "middle_1": [
+            0.4557446072663294,
+            0.2639105624983196,
+            0.7899878477310893
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.37718986801243365,
+          0.14116369792935035,
+          0.8764791288971798
+        ],
+        "quaternion_wxyz": [
+          0.9836997949433914,
+          -0.12250028548258575,
+          -0.09434800894344829,
+          -0.09179785778231203
+        ],
+        "target": [
+          0.20867922746603207,
+          0.233612212430578,
+          0.8930917832924807
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.4456190105729089,
+            0.1907528079312741,
+            0.8746396882740929
+          ],
+          "index_1": [
+            0.5309051110929943,
+            0.11824984222337626,
+            0.9389616081411732
+          ],
+          "middle_1": [
+            0.5402035058018976,
+            0.10352510162301963,
+            0.8846871033521869
+          ]
+        }
+      }
+    },
+    "hand_contacts": [
+      "gripper0_left_left_hand_index_0_link / gripper0_right_right_hand_thumb_2_link"
+    ],
+    "object_joints": {
+      "control_panel_button_z": 0.0,
+      "control_panel_lever_zrot": 0.0
+    },
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "IsJointQposInRange",
+      "satisfied": false,
+      "obj": "control_panel",
+      "joint_id": 0,
+      "min": -1,
+      "max": -0.01
+    }
+  },
+  "api_requests_started": 1,
+  "api_responses_consumed": 1,
+  "local_requests": 16,
+  "strategy_version": 1,
+  "physics_ticks_while_gpt_pending": 253,
+  "active_motion_ticks_while_gpt_pending": 0,
+  "physics_ticks_while_local_pending": 678,
+  "planner_reference_calls": 25,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "lockstep": false,
+  "calibrated_profile": false,
+  "stabilize_reach": false,
+  "grasp_feedback": false,
+  "peak_body_target_delta_rad": 1.1307754314612513,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "e134a47bca0391d4d76972f075ca2f829cd7d73b583925402f313018d8ea5d85",
+    "luna_sonic/visual_backends.py": "d8c78f478cc74bc8ed389d3d9d4de72617b362a96083dbf53d29bbb9d3f5c78d",
+    "luna_sonic/sim/hmg_visual_adapter.py": "01e4ff5e82eded77d37a8cf712b076988d2684110a5f7108741692b3629f3c1e",
+    "luna_sonic/sim/hmg_visual_loop.py": "594d1eeba1e82e2702badae07cf7c34e1e2e5ded4383cdbbd629dc8404e1c306",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "7cafbc6a0b6a80a9f813b14f52344a6d352c984c29fe9e6f3f48f7127627372c"
+  },
+  "commands": [
+    {
+      "tick": 344,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 402,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 454,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 512,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 571,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 631,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 694,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 750,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 809,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 870,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 930,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 989,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 1049,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 1112,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 1172,
+      "action": "right_hand_left",
+      "status": "accepted"
+    },
+    {
+      "tick": 1231,
+      "action": "right_hand_left",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 125.80350869288668
+}

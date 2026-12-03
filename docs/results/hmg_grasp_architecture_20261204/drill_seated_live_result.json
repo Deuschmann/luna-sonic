@@ -1,0 +1,238 @@
+{
+  "task": "05_drill_lift",
+  "outcome": "local_inference_error",
+  "error": "RuntimeError",
+  "video_error": null,
+  "simulation_seconds": 8.54,
+  "any_success": false,
+  "final_success": false,
+  "success_frames": 0,
+  "evaluation_only": {
+    "task": "05_drill_lift",
+    "instruction": "Pick up the drill.",
+    "time": 8.539999999999521,
+    "base": [
+      0.5736976064815242,
+      -0.04159502468135328,
+      0.7758577280959611
+    ],
+    "base_quaternion_wxyz": [
+      0.9994986572717568,
+      -0.016160963360808932,
+      -0.02643157987452364,
+      0.0065290857356785715
+    ],
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.741171367014008,
+          0.02329612583455393,
+          0.79949984322206
+        ],
+        "quaternion_wxyz": [
+          0.9985616372498989,
+          1.7150034230566415e-09,
+          3.1940880270489916e-08,
+          -0.053615824276054914
+        ],
+        "displacement": [
+          1.766811030812221e-08,
+          -1.902795282449077e-09,
+          -0.0005211567779400683
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.7371912146581742,
+          0.11915511928475665,
+          0.8582072250495416
+        ],
+        "quaternion_wxyz": [
+          0.9974624432824242,
+          -0.027937684457908653,
+          0.06529366715449066,
+          -0.0049896951517307275
+        ],
+        "target": [
+          0.7752259149161447,
+          0.13282183251203125,
+          0.876696149919225
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.8008060946365175,
+            0.05627687615256872,
+            0.8533148526816227
+          ],
+          "index_1": [
+            0.9045253676615608,
+            0.1230729305933569,
+            0.8647141391146625
+          ],
+          "middle_1": [
+            0.897084886732397,
+            0.1199333423887364,
+            0.8082891248970705
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.737646534845873,
+          -0.17177433334785597,
+          0.8698033853306327
+        ],
+        "quaternion_wxyz": [
+          0.9997202485756457,
+          0.014305143016790882,
+          0.013203740490608497,
+          0.013433119822915257
+        ],
+        "target": [
+          0.7669324247040467,
+          -0.1628693707644088,
+          0.8764943293333324
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.8004834837539093,
+            -0.1079645989761847,
+            0.8699202740787533
+          ],
+          "index_1": [
+            0.9034145310051004,
+            -0.17267834628207088,
+            0.8938560805237918
+          ],
+          "middle_1": [
+            0.9018878211842913,
+            -0.1710683133549513,
+            0.8368992815345347
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": false,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "api_requests_started": 1,
+  "api_responses_consumed": 1,
+  "local_requests": 7,
+  "strategy_version": 1,
+  "physics_ticks_while_gpt_pending": 114,
+  "active_motion_ticks_while_gpt_pending": 0,
+  "physics_ticks_while_local_pending": 217,
+  "planner_reference_calls": 10,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "lockstep": false,
+  "calibrated_profile": true,
+  "stabilize_reach": true,
+  "grasp_feedback": true,
+  "peak_body_target_delta_rad": 1.1307754314612513,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "e134a47bca0391d4d76972f075ca2f829cd7d73b583925402f313018d8ea5d85",
+    "luna_sonic/visual_backends.py": "d8c78f478cc74bc8ed389d3d9d4de72617b362a96083dbf53d29bbb9d3f5c78d",
+    "luna_sonic/sim/hmg_visual_adapter.py": "94e330396090109a73df1a8c4fc01b7c03e44dc11bcc52c502ce6d6cb7e255f2",
+    "luna_sonic/sim/hmg_visual_loop.py": "877623a8658f475df71f9dc315b4674e0a20823428d1ce876230a49c0cea22f9",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "c63f97a037808167c906de52a5f901f4d5da5f531ecda59f2c8e3eec22340537"
+  },
+  "commands": [
+    {
+      "tick": 163,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 207,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 251,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 295,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 339,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 383,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 70.10945281200111
+}

@@ -157,6 +157,40 @@ class ShortMotionTests(unittest.TestCase):
         _, options = self.adapter.visual_context()
         self.assertIn('right_hand_raise', options)
 
+    def test_grasp_feedback_blocks_two_digit_residual_and_stops_during_lift(self):
+        from types import SimpleNamespace
+
+        self.adapter.stabilize_reach = self.adapter.grasp_feedback = True
+        self.adapter.sensors.landmark = SimpleNamespace(estimate=self.np.array([.45, -.08, .93]),
+                                                       update_tick=125, pixel=self.np.array([300., 200.]))
+        self.adapter.anchors['right'] = self.body.wrists['right'].copy()
+        self.adapter.closure['right'] = 1.
+        self.adapter.grip_height['right'] = self.body.wrists['right'][2]
+        self.adapter.grip_tick['right'] = 0
+        self.robot.tick = 125
+        self.robot.hands = {'right': {'goal': self.adapter.anchors['right'].copy()}}
+        self.adapter.digit_residuals = lambda side: self.np.array([.25, .02, .21])
+        _, actions = self.adapter.visual_context()
+        self.assertNotIn('right_hand_raise', actions)
+        self.assertIn('right_fingers_retry', actions)
+        self.adapter.digit_residuals = lambda side: self.np.array([.23, .16, .06])
+        for _ in range(5):
+            self.assertIsNone(self.adapter.tick())
+        self.assertEqual(self.adapter.start('right_hand_raise'), 'accepted')
+        self.assertEqual(self.adapter.start('right_hand_raise'), 'accepted')
+        self.assertAlmostEqual(self.adapter.anchors['right'][2]-self.adapter.lift_origin_z, .12)
+        self.assertNotIn('right_hand_raise', self.adapter.visual_context()[1])
+        self.adapter.digit_residuals = lambda side: self.np.array([.25, .02, .21])
+        for _ in range(4):
+            self.assertIsNone(self.adapter.tick())
+        self.assertEqual(self.adapter.tick(), 'grip_support_lost')
+        evidence, actions = self.adapter.visual_context()
+        self.assertNotIn('right_hand_raise', actions)
+        self.assertNotIn('right_fingers_retry', actions)
+        self.assertTrue(evidence['right_hold_for_retention_check'])
+        self.adapter.grip_pixel['right'] = self.adapter.sensors.landmark.pixel.copy()
+        self.assertIn('right_fingers_retry', self.adapter.visual_context()[1])
+
 
 if __name__ == '__main__':
     unittest.main()

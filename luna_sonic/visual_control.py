@@ -52,6 +52,20 @@ def action_catalog():
 CATALOG = action_catalog()
 
 
+def available_actions(grounded_hand=None):
+    """The visual vocabulary depends on what the active sensor adapter provides."""
+    return {name: primitive for name, primitive in CATALOG.items()
+            if not primitive.kind.startswith('rgb_')
+            or (grounded_hand is not None and primitive.side in ('', grounded_hand))}
+
+
+def changes_finger_closure(primitive, closure):
+    if primitive.kind != 'fingers':
+        return True
+    sides = ('left', 'right') if primitive.side == 'both' else (primitive.side,)
+    return any(closure[side] < 1. if primitive.amount > 0. else closure[side] > 0. for side in sides)
+
+
 @dataclass(frozen=True)
 class Strategy:
     subgoal: str

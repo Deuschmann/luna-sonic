@@ -1,7 +1,7 @@
 import unittest
 from dataclasses import replace
 
-from luna_sonic.visual_control import CATALOG, Strategy, Ticket, validate_choice
+from luna_sonic.visual_control import CATALOG, Strategy, Ticket, available_actions, changes_finger_closure, validate_choice
 
 
 class VisualContractTests(unittest.TestCase):
@@ -73,6 +73,44 @@ class VisualContractTests(unittest.TestCase):
         self.assertTrue(all(abs(p.amount) <= .025 for p in CATALOG.values() if p.kind == 'hand'))
         self.assertNotIn('grasp_drill', CATALOG)
         self.assertNotIn('task_success', CATALOG)
+
+    def test_visual_capabilities_require_a_grounded_hand(self):
+        self.assertNotIn('approach_visible_target', available_actions())
+        self.assertIn('right_hand_up', available_actions())
+        right = available_actions('right')
+        self.assertIn('approach_visible_target', right)
+        self.assertIn('right_hand_align', right)
+        self.assertNotIn('left_hand_align', right)
+
+    def test_saturated_finger_actions_are_no_ops(self):
+        pose = {'left': 0., 'right': 1.}
+        self.assertFalse(changes_finger_closure(CATALOG['left_fingers_open'], pose))
+        self.assertFalse(changes_finger_closure(CATALOG['right_fingers_close'], pose))
+        self.assertTrue(changes_finger_closure(CATALOG['both_fingers_open'], pose))
+        self.assertTrue(changes_finger_closure(CATALOG['both_fingers_close'], pose))
+
+    def test_choice_generation_only_allows_the_offered_ids(self):
+        import json
+        from scripts.vision_jev_worker import choice_token_prefixes
+
+        class ByteTokenizer:
+            eos_token_id = 256
+
+            def encode(self, value, add_special_tokens=False):
+                return list(value.encode())
+
+        allowed, longest = choice_token_prefixes(ByteTokenizer(), [{'id': 'hold'}, {'id': 'move'}])
+        outputs = []
+        pending = [()]
+        while pending:
+            prefix = pending.pop()
+            for token in allowed[prefix]:
+                if token == 256:
+                    outputs.append(json.loads(bytes(prefix))['choice'])
+                    self.assertLessEqual(len(prefix)+1, longest)
+                else:
+                    pending.append((*prefix, token))
+        self.assertCountEqual(outputs, ['hold', 'move'])
 
 
 if __name__ == '__main__':

@@ -11,6 +11,19 @@ import sys
 import time
 
 
+def choice_token_prefixes(tokenizer, options):
+    """Keep generation within the offered candidate IDs and the choice schema."""
+    prefixes = {}
+    longest = 0
+    for option in options:
+        response = json.dumps({'choice': option['id']}, separators=(',', ':'))
+        tokens = tokenizer.encode(response, add_special_tokens=False)+[tokenizer.eos_token_id]
+        longest = max(longest, len(tokens))
+        for i, token in enumerate(tokens):
+            prefixes.setdefault(tuple(tokens[:i]), set()).add(token)
+    return {prefix: sorted(tokens) for prefix, tokens in prefixes.items()}, longest
+
+
 class VisionJev:
     def __init__(self, source, weights, device):
         sys.path.insert(0, str(source))
@@ -56,9 +69,17 @@ class VisionJev:
                 enable_thinking=False, return_dict=True, return_tensors='pt',
                 processor_kwargs={'images_kwargs': {'size': {'shortest_edge': 65536,
                     'longest_edge': self.extractor.budget.visual_budget([sample])*16*16*4}}}).to(self.device)
+            length = batch['input_ids'].shape[1]
+            prefixes, longest = choice_token_prefixes(processor.tokenizer, sample['options'])
+            eos = processor.tokenizer.eos_token_id
+
+            def allowed_tokens(_, sequence):
+                return prefixes.get(tuple(sequence[length:].tolist()), [eos])
+
             with torch.inference_mode():
-                output = self.model.generate(**batch, max_new_tokens=48, do_sample=False)
-            raw = processor.decode(output[0, batch['input_ids'].shape[1]:], skip_special_tokens=True).strip()
+                output = self.model.generate(**batch, max_new_tokens=longest, do_sample=False,
+                                             eos_token_id=eos, prefix_allowed_tokens_fn=allowed_tokens)
+            raw = processor.decode(output[0, length:], skip_special_tokens=True).strip()
             parsed = json.loads(raw)
             if not isinstance(parsed, dict) or set(parsed) != {'choice'}:
                 raise ValueError('SFT returned invalid choice fields')

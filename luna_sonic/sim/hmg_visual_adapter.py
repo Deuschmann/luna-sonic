@@ -14,7 +14,7 @@ from .hmg_ego_pick import CAMERA
 from .hmg_rgb_target import DrillLandmark
 from .hmg_sensor_state import SensorOdometry, sensor_slice
 from .hmg_tasks import TaskDecision
-from ..visual_control import CATALOG, Ticket
+from ..visual_control import CATALOG, Ticket, changes_finger_closure
 
 
 class RGBSensors:
@@ -91,10 +91,19 @@ class RGBSensors:
 
 
 class ShortMotionAdapter:
-    def __init__(self, robot, sensors, *, validate_calibration=False, stabilize_reach=False):
+    def __init__(self, robot, sensors, *, validate_calibration=False, stabilize_reach=False,
+                 grasp_feedback=False):
         self.robot, self.sensors = robot, sensors
         self.validate_calibration = validate_calibration
         self.stabilize_reach = stabilize_reach
+        self.grasp_feedback = grasp_feedback
+        self.opposition_ticks = 0
+        self.opposition_missing_ticks = 0
+        self.lifting_with_feedback = False
+        self.grip_interrupted = False
+        self.reseat_until_tick = None
+        self.lift_origin_z = None
+        self.lift_origin_wrist_z = None
         self.wrist_bias = np.zeros(3)
         self.last_walk_tick = None
         self.approach_stop = None
@@ -137,12 +146,19 @@ class ShortMotionAdapter:
     def goal(self, side, body, yaw):
         return self.anchors[side] if self.anchors[side] is not None else body.base+yaw.apply(self.positions[side])
 
-    def closing_resistance(self, side):
+    def digit_residuals(self, side):
         robot = self.robot
         indices = [2, 4, 6]
         command = robot.data.ctrl[robot.hands[side]['act']]
         position = robot.data.qpos[self.sensors.finger_q[side]]
-        return float(np.max(((command-position)*np.sign(command))[indices]))
+        return np.maximum(0., ((command-position)*np.sign(command))[indices])
+
+    def closing_resistance(self, side):
+        return float(np.max(self.digit_residuals(side)))
+
+    def drill_opposition(self, side):
+        thumb, index, _ = self.digit_residuals(side)
+        return bool(thumb >= .12 and index >= .09)
 
     def right_wrist_rotation_error(self, body, yaw):
         actual = Rotation.from_quat(body.wrist_quaternions['right'], scalar_first=True)
@@ -200,6 +216,8 @@ class ShortMotionAdapter:
             contact = target-yaw.apply(hand_to_handle)
             # Search a small handle neighborhood only after sensor-confirmed loss.
             offsets = ([0., 0., 0.], [-.017, 0., -.032], [.016, .012, -.028], [0., -.016, .005])
+            if self.grasp_feedback:
+                offsets = ([0., 0., 0.], [0., -.015, .012], [.012, .013, -.010], [-.012, .015, .012])
             contact += yaw.apply(offsets[self.grip_attempt[side]])
             error = float(np.linalg.norm(contact-wrist))
             reached = self.grip_height[side]
@@ -212,6 +230,8 @@ class ShortMotionAdapter:
                 evidence['reach_low_progress_windows'] = self.reach_low_windows
                 orientation_ready = bool(np.all(angles < [.25, .16, .25]))
             if reached is not None and self.closure[side] >= .8:
+                if self.grasp_feedback and self.lift_origin_wrist_z is not None:
+                    reached = self.lift_origin_wrist_z
                 lifted = max(0., wrist[2]-reached)
                 evidence[side+'_wrist_rise_m'] = lifted
                 resistance = self.closing_resistance(side)
@@ -221,15 +241,42 @@ class ShortMotionAdapter:
                 # Inspect resistance after the measured unloaded settling period.
                 ready_tick = 65 if self.stabilize_reach else 42
                 retry_tick = 65 if self.stabilize_reach else 60
+                confirmed = resistance > .12
+                if self.grasp_feedback:
+                    confirmed = self.opposition_ticks >= 5 and not self.grip_interrupted
+                    retry_tick = 125
+                    if self.reseat_until_tick is not None and self.robot.tick < self.reseat_until_tick:
+                        confirmed = False
+                    evidence[side+'_digit_residual_rad'] = dict(zip(('thumb', 'index', 'middle'),
+                                                                   self.digit_residuals(side).tolist()))
+                    evidence[side+'_opposition_ticks'] = self.opposition_ticks
+                    evidence[side+'_grip_interrupted'] = self.grip_interrupted
+                    evidence[side+'_reseat_in_progress'] = (self.reseat_until_tick is not None
+                                                            and self.robot.tick < self.reseat_until_tick)
                 baseline = self.grip_pixel[side]
+                image_rise = None
                 if baseline is not None and tracker.pixel is not None:
-                    evidence[side+'_upward_image_motion_px'] = float(baseline[1]-tracker.pixel[1])
-                if resistance > .12 and grip_age >= ready_tick:
-                    if self.anchors[side][2]-reached < .175:
+                    image_rise = float(baseline[1]-tracker.pixel[1])
+                    evidence[side+'_upward_image_motion_px'] = image_rise
+                if confirmed and grip_age >= ready_tick:
+                    height = self.anchors[side][2]
+                    if self.grasp_feedback:
+                        origin = height if self.lift_origin_z is None else self.lift_origin_z
+                        remaining = origin+.12-height
+                        evidence[side+'_lift_budget_remaining_m'] = max(0., remaining)
+                        if remaining > .002:
+                            actions[side+'_hand_raise'] = self.anchors[side]+[0., 0., min(.06, remaining)]
+                    elif height-reached < .175:
                         actions[side+'_hand_raise'] = self.anchors[side]+[0., 0., .06]
                 elif grip_age >= retry_tick:
                     evidence[side+'_grip_unconfirmed'] = True
-                    if self.grip_attempt[side] < len(offsets)-1:
+                    # A low residual stops motion. Reopening after a lift also needs
+                    # visual evidence that the object is back near its original height.
+                    retain = (self.grasp_feedback and self.grip_interrupted and self.lift_origin_z is not None
+                              and (image_rise is None or image_rise > 12.))
+                    if retain:
+                        evidence[side+'_hold_for_retention_check'] = True
+                    elif self.grip_attempt[side] < len(offsets)-1:
                         actions[side+'_fingers_retry'] = contact
             elif (seen and walk_settled and not recover_stance
                   and (stance_locked or (.31 < rel[0] < reach_limit and abs(rel[1]+sign*.08) < .15))
@@ -273,6 +320,8 @@ class ShortMotionAdapter:
             for s in sides:
                 self.orientations[s] = Rotation.from_rotvec(vector)*self.orientations[s]
         elif primitive.kind == 'fingers':
+            if not changes_finger_closure(primitive, self.closure):
+                return 'finger_precondition_changed'
             for s in sides:
                 self.closure[s] = float(np.clip(self.closure[s]+primitive.amount, 0., 1.))
                 if self.closure[s] < .8:
@@ -282,6 +331,8 @@ class ShortMotionAdapter:
             self.closure[side] = 0.
             self.grip_height[side] = None
             self.grip_attempt[side] += 1
+            self.lifting_with_feedback = False
+            self.grip_interrupted = False
         elif primitive.kind in ('rgb_reach', 'rgb_grip', 'rgb_raise'):
             side = primitive.side
             if primitive.kind == 'rgb_reach':
@@ -297,15 +348,30 @@ class ShortMotionAdapter:
                         self.reach_low_windows = self.reach_low_windows+1 if slow else 0
                         self.reach_error = distance
             else:
+                previous_height = self.anchors[side][2] if self.anchors[side] is not None else None
                 self.anchors[side] = grounded
                 if primitive.kind == 'rgb_grip':
                     if self.stabilize_reach:
                         self.anchors[side] = body.wrists[side].copy()
+                    if self.grasp_feedback:
+                        # Seat the grip during the closing ramp, after the open hand is aligned.
+                        self.anchors[side] += yaw.apply([-.015, .026, -.042])
                     self.closure[side] = 1.
                     self.grip_height[side] = body.wrists[side][2]
                     self.grip_tick[side] = self.robot.tick
+                    self.opposition_ticks = 0
+                    self.opposition_missing_ticks = 0
+                    self.grip_interrupted = False
+                    self.reseat_until_tick = None
+                    self.lift_origin_z = None
+                    self.lift_origin_wrist_z = None
                     pixel = self.sensors.landmark.pixel
                     self.grip_pixel[side] = pixel.copy() if pixel is not None else None
+                elif self.grasp_feedback:
+                    if self.lift_origin_z is None:
+                        self.lift_origin_z = previous_height
+                        self.lift_origin_wrist_z = float(body.wrists[side][2])
+                    self.lifting_with_feedback = True
         self.hold()
         if primitive.kind in ('base', 'rgb_approach'):
             self.wrist_bias[:] = 0.
@@ -373,6 +439,28 @@ class ShortMotionAdapter:
         delta = 0. if self.previous_targets is None else float(np.max(np.abs(targets-self.previous_targets)))
         self.previous_targets = targets
         self.peak_target_delta = max(self.peak_target_delta, delta)
+        if self.grasp_feedback and self.grip_tick['right'] is not None and self.closure['right'] >= .8:
+            grip_age = self.robot.tick-self.grip_tick['right']
+            mature = grip_age >= 65
+            supported = mature and self.drill_opposition('right')
+            self.opposition_ticks = self.opposition_ticks+1 if supported else 0
+            self.opposition_missing_ticks = 0 if supported else self.opposition_missing_ticks+1
+            if self.lifting_with_feedback and self.opposition_missing_ticks >= 5:
+                goal = self.robot.hands['right']['goal']
+                if goal is not None:
+                    self.anchors['right'] = goal.copy()
+                self.lifting_with_feedback = False
+                self.grip_interrupted = True
+                self.hold()
+                return 'grip_support_lost'
+            if (grip_age >= 85 and self.anchors['right'] is not None and self.reseat_until_tick is None
+                    and not supported and not self.lifting_with_feedback and not self.grip_interrupted):
+                thumb, index, middle = self.digit_residuals('right')
+                if thumb >= .12 and index < .09 and middle >= .12:
+                    # A bounded local adjustment for the calibrated drill grip.
+                    self.anchors['right'] += yaw.apply([-.008, .012, -.018])
+                    self.reseat_until_tick = self.robot.tick+35
+                    return 'grip_reseat_started'
         if speed:
             self.nav_distance += speed*.02
             if self.nav_distance >= .24-1e-9:

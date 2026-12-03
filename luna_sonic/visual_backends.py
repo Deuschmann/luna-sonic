@@ -8,7 +8,7 @@ import selectors
 import subprocess
 import sys
 
-from .visual_control import CATALOG, Strategy
+from .visual_control import Strategy, available_actions
 
 
 class GPTStrategy:
@@ -20,9 +20,7 @@ class GPTStrategy:
     def decide(self, instruction, image_path, state, feedback):
         evidence = state.get('visual_target_evidence', {})
         calibrated_side = evidence.get('calibrated_grasp_hand')
-        vocabulary = {name: action.description for name, action in CATALOG.items()
-                      if calibrated_side is None or not action.kind.startswith('rgb_')
-                      or not action.side or action.side == calibrated_side}
+        vocabulary = {name: action.description for name, action in available_actions(calibrated_side).items()}
         properties = {k: {'type': 'string'} for k in ('subgoal', 'target', 'constraints')}
         properties.update(allowed_actions={'type': 'array', 'items': {'type': 'string', 'enum': list(vocabulary)},
                                           'minItems': 1, 'maxItems': 12}, task_complete={'type': 'boolean'})
@@ -107,7 +105,8 @@ class LocalVisionWorker:
             raise RuntimeError('Local visual process exited; inspect its log')
         result = json.loads(line)
         if 'error' in result:
-            raise RuntimeError('Local visual inference failed: '+result['error'])
+            message = result.get('message', '')
+            raise RuntimeError(f"Local visual inference failed: {result['error']} {message[:120]}".strip())
         return result
 
     def decide(self, sample):
