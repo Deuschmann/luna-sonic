@@ -1,0 +1,263 @@
+[
+  {
+    "tick": 914,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4731,
+        -0.0044,
+        0.1172
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0389,
+      "right_orientation_error_deg": [
+        2.677,
+        0.6356,
+        0.9497
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0163,
+      "right_closing_resistance_rad": 0.472,
+      "right_upward_image_motion_px": 13.247
+    },
+    "options": [
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 951,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4703,
+        -0.0092,
+        0.1173
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0383,
+      "right_orientation_error_deg": [
+        1.1794,
+        2.1906,
+        0.5896
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0191,
+      "right_closing_resistance_rad": 0.2696,
+      "right_upward_image_motion_px": 13.3571
+    },
+    "options": [
+      "right_hand_raise",
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1022,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4678,
+        -0.0202,
+        0.1175
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0831,
+      "right_orientation_error_deg": [
+        10.2402,
+        2.0201,
+        1.217
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0639,
+      "right_closing_resistance_rad": 0.2426,
+      "right_upward_image_motion_px": 22.3739
+    },
+    "options": [
+      "right_hand_raise",
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1091,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4684,
+        -0.0225,
+        0.1175
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.147,
+      "right_orientation_error_deg": [
+        13.9828,
+        9.4146,
+        4.0399
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.1285,
+      "right_closing_resistance_rad": 0.2306,
+      "right_upward_image_motion_px": 61.1065
+    },
+    "options": [
+      "right_hand_raise",
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1107,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4664,
+        -0.0202,
+        0.1175
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.1452,
+      "right_orientation_error_deg": [
+        14.6249,
+        9.9421,
+        3.3998
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.1262,
+      "right_closing_resistance_rad": 0.0865,
+      "right_upward_image_motion_px": 18.6352,
+      "right_grip_unconfirmed": true
+    },
+    "options": [
+      "right_fingers_retry",
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1394,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4683,
+        -0.0256,
+        0.1168
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0112,
+      "right_orientation_error_deg": [
+        1.2001,
+        4.0277,
+        2.3024
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0,
+      "right_closing_resistance_rad": 0.2913,
+      "right_upward_image_motion_px": 1.5074
+    },
+    "options": [
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1432,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4698,
+        -0.0242,
+        0.117
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0169,
+      "right_orientation_error_deg": [
+        1.4304,
+        1.3943,
+        0.0867
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0,
+      "right_closing_resistance_rad": 0.0357,
+      "right_upward_image_motion_px": 3.1666,
+      "right_grip_unconfirmed": true
+    },
+    "options": [
+      "right_fingers_retry",
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1634,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.4612,
+        -0.0068,
+        0.1172
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0228,
+      "right_orientation_error_deg": [
+        0.0765,
+        0.2377,
+        1.8335
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0,
+      "right_closing_resistance_rad": 0.2912,
+      "right_upward_image_motion_px": -2.2653
+    },
+    "options": [
+      "hold",
+      "replan"
+    ]
+  },
+  {
+    "tick": 1670,
+    "evidence": {
+      "target_visible": true,
+      "recent_visual_support": true,
+      "target_relative_m": [
+        0.459,
+        -0.0124,
+        0.1175
+      ],
+      "calibrated_grasp_hand": "right",
+      "right_alignment_error_m": 0.0225,
+      "right_orientation_error_deg": [
+        0.39,
+        0.231,
+        3.0821
+      ],
+      "stance_locked": true,
+      "reach_low_progress_windows": 0,
+      "right_wrist_rise_m": 0.0,
+      "right_closing_resistance_rad": 0.0364,
+      "right_upward_image_motion_px": -3.0488,
+      "right_grip_unconfirmed": true
+    },
+    "options": [
+      "right_fingers_retry",
+      "hold",
+      "replan"
+    ]
+  }
+]
