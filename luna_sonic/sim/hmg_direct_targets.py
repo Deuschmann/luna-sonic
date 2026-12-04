@@ -1,4 +1,4 @@
-"""A position-only Vision-Jev to SONIC trial with no task action menu."""
+"""Test position targets from Vision-Jev with text output or generic action choices."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
@@ -9,6 +9,35 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
+
+SHORT_ACTIONS = {
+    'walk_forward': ('Walk forward one short step', (.24, 0), (0, 0, 0), None),
+    'walk_back': ('Walk backward one short step', (-.24, 0), (0, 0, 0), None),
+    'walk_left': ('Step to the left', (0, .24), (0, 0, 0), None),
+    'walk_right': ('Step to the right', (0, -.24), (0, 0, 0), None),
+    'hand_forward': ('Move the right hand 5 cm forward', (0, 0), (.05, 0, 0), None),
+    'hand_back': ('Move the right hand 5 cm backward', (0, 0), (-.05, 0, 0), None),
+    'hand_left': ('Move the right hand 5 cm left', (0, 0), (0, .05, 0), None),
+    'hand_right': ('Move the right hand 5 cm right', (0, 0), (0, -.05, 0), None),
+    'hand_up': ('Move the right hand 5 cm up', (0, 0), (0, 0, .05), None),
+    'hand_down': ('Move the right hand 5 cm down', (0, 0), (0, 0, -.05), None),
+    'open': ('Open the right fingers', (0, 0), (0, 0, 0), 0),
+    'close': ('Close the right fingers', (0, 0), (0, 0, 0), 1),
+    'hold': ('Hold still and keep the current hand position and grip', (0, 0), (0, 0, 0), None),
+}
+
+
+def choice_sample(goal, state, image, previous_action):
+    return dict(task_type='choice', image=str(image),
+                state_text=f'Task: {goal}\nRobot measurements: {json.dumps(state)}',
+                question='Which one action should the robot perform next to make progress on the task?',
+                options=[dict(id=key, text=action[0]) for key, action in SHORT_ACTIONS.items()],
+                allowed_history=[dict(action=previous_action)] if previous_action else [])
+
+
+def choice_targets(action, current_grip):
+    _, walk, wrist, grip = SHORT_ACTIONS[action]
+    return dict(walk=list(walk), wrist=list(wrist), grip=current_grip if grip is None else grip)
 
 
 def parse_targets(raw):
@@ -77,6 +106,8 @@ def run(args):
         walk, grip, expires = (0., 0.), 0., 0
         movement = facing
         pending = None
+        previous_action = None
+        generic_choices = getattr(args, 'generic_choices', False)
         scores, trajectory = [], []
         requests = pending_steps = accepted = moving_steps = invalid = 0
         next_request, deadline = 0, time.monotonic()
@@ -98,7 +129,8 @@ def run(args):
                     try:
                         if tick-issued > 100 or np.linalg.norm(body.base-base) > .14:
                             raise ValueError('Observation expired')
-                        target = parse_targets(output['raw_output'])
+                        target = (choice_targets(output['action'], grip) if generic_choices
+                                  else parse_targets(output['raw_output']))
                         if any(target['wrist']):
                             proposal = yaw.inv().apply(body.wrists['right']-body.base)+target['wrist']
                             if not (-.15 <= proposal[0] <= .65 and abs(proposal[1]) <= .55 and abs(proposal[2]) <= .50):
@@ -107,6 +139,7 @@ def run(args):
                         walk, grip, expires = target['walk'], target['grip'], tick+45
                         # Resolve the robot-relative command once, as SONIC's planner expects.
                         movement = math.remainder(body.heading+math.atan2(walk[1], walk[0]), 2*math.pi)
+                        previous_action = output.get('action')
                         accepted += 1
                         event('targets_applied', targets=target, **output)
                     except (ValueError, KeyError) as exc:
@@ -119,7 +152,8 @@ def run(args):
                                  right_fingers_rad=robot.data.qpos[sensors.finger_q['right']].round(3).tolist(), grip=grip)
                     image = out/f'rgb_{requests:03d}.png'
                     image.write_bytes(png_bytes(sensors.image()))
-                    sample = dict(task_type='direct_targets', image=str(image), prompt=target_prompt(goal, state))
+                    sample = (choice_sample(goal, state, image, previous_action) if generic_choices else
+                              dict(task_type='direct_targets', image=str(image), prompt=target_prompt(goal, state)))
                     pending = pool.submit(worker.decide, sample), tick, body.base.copy()
                     next_request = tick+20
                     requests += 1
@@ -136,12 +170,13 @@ def run(args):
                 scores.append(bool(get_task_success(robot.env)))
                 trajectory.append(robot.data.qpos.copy())
                 if robot.tick%10 == 0:
-                    video.record(robot, 'direct walk' if speed else 'direct wrist / hold')
+                    video.record(robot, previous_action or ('direct walk' if speed else 'direct wrist / hold'))
                 deadline = max(deadline+.02, time.monotonic())
                 time.sleep(max(0., deadline-time.monotonic()))
             if pending is not None:
                 event('terminal_reply_discarded', **pending[0].result())
-        result = dict(task=args.task, goal=goal, simulation_seconds=len(scores)/50.,
+        result = dict(task=args.task, goal=goal, mode='generic_choices' if generic_choices else 'direct_targets',
+                      simulation_seconds=len(scores)/50.,
                       local_requests=requests, accepted_targets=accepted, rejected_targets=invalid,
                       moving_steps=moving_steps, pending_physics_steps=pending_steps,
                       planner_reference_calls=len(robot.planner.records),
@@ -165,6 +200,7 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--task', choices=TASKS, default='05_drill_lift')
     parser.add_argument('--goal', help='Optional previously obtained high-level goal')
+    parser.add_argument('--generic-choices', action='store_true', help='Use fixed generic short actions')
     parser.add_argument('--seconds', type=float, default=35.)
     parser.add_argument('--max-requests', type=int, default=30)
     parser.add_argument('--device', choices=('cuda', 'cpu'), default='cuda')

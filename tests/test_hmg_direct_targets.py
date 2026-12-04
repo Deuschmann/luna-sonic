@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from luna_sonic.sim.hmg_direct_targets import parse_targets
+from luna_sonic.sim.hmg_direct_targets import choice_targets, parse_targets
 
 
 class DirectTargetsTests(unittest.TestCase):
@@ -16,3 +16,10 @@ class DirectTargetsTests(unittest.TestCase):
                     '{"walk":[0,0],"wrist":[0,0,0],"grip":true}'):
             with self.subTest(raw=raw), self.assertRaises(ValueError):
                 parse_targets(raw)
+
+    def test_generic_motion_preserves_current_grip(self):
+        self.assertEqual(choice_targets('walk_forward', 1),
+                         {'walk': [.24, 0], 'wrist': [0, 0, 0], 'grip': 1})
+        self.assertEqual(choice_targets('hand_up', 1),
+                         {'walk': [0, 0], 'wrist': [0, 0, .05], 'grip': 1})
+        self.assertEqual(choice_targets('open', 1)['grip'], 0)
