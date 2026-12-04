@@ -54,7 +54,23 @@ class VisionJev:
         self.extractor = FeatureExtractor(self.model, processor, config, torch.device(device))
         self.probabilities = calibrated_probabilities
 
+    def direct_targets(self, sample):
+        """Ask the same local model for numbers instead of a candidate ID."""
+        processor = self.extractor.processor
+        messages = [dict(role='user', content=[dict(type='image', image=sample['image']),
+                                               dict(type='text', text=sample['prompt'])])]
+        batch = processor.apply_chat_template(
+            messages, tokenize=True, add_generation_prompt=True, enable_thinking=False,
+            return_dict=True, return_tensors='pt').to(self.device)
+        start = time.monotonic()
+        with self.torch.inference_mode():
+            output = self.model.generate(**batch, max_new_tokens=72, do_sample=False)
+        raw = processor.decode(output[0, batch['input_ids'].shape[1]:], skip_special_tokens=True).strip()
+        return dict(raw_output=raw, latency_s=time.monotonic()-start)
+
     def predict(self, sample, backend='heads'):
+        if sample['task_type'] == 'direct_targets':
+            return self.direct_targets(sample)
         if sample['task_type'] != 'choice' or not 2 <= len(sample['options']) <= 50:
             raise ValueError('Worker requires 2..50 explicit choice candidates')
         if not Path(sample['image']).is_file():

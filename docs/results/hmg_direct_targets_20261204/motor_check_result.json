@@ -1,0 +1,177 @@
+{
+  "task": "05_drill_lift",
+  "goal": "Motor check with a fixed forward command",
+  "simulation_seconds": 5.0,
+  "local_requests": 12,
+  "accepted_targets": 12,
+  "rejected_targets": 0,
+  "moving_steps": 249,
+  "pending_physics_steps": 12,
+  "any_success": false,
+  "final_success": false,
+  "success_steps": 0,
+  "evaluation_only": {
+    "task": "05_drill_lift",
+    "instruction": "Pick up the drill.",
+    "time": 4.999999999999671,
+    "base": [
+      0.23461260266757783,
+      0.27603020024546426,
+      0.765391506499042
+    ],
+    "base_quaternion_wxyz": [
+      0.9957950716577185,
+      0.08657945499195693,
+      0.012124127079596854,
+      0.02737113037587251
+    ],
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.7411713670139861,
+          0.023296125834556362,
+          0.79949984322206
+        ],
+        "quaternion_wxyz": [
+          0.9985616372498989,
+          1.715003422276792e-09,
+          3.1940880271253596e-08,
+          -0.053615824276054914
+        ],
+        "displacement": [
+          1.766808832570632e-08,
+          -1.9027928503667635e-09,
+          -0.0005211567779400683
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          0.35773091494540016,
+          0.3937926264600992,
+          0.8483921903163436
+        ],
+        "quaternion_wxyz": [
+          0.9867763419950989,
+          0.004764840530011119,
+          0.1602208925051621,
+          -0.02406268435451265
+        ],
+        "target": [
+          0.3761066044922896,
+          0.22273369059309953,
+          0.8709041921607555
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.41586336237691607,
+            0.3287998210623632,
+            0.827853998651544
+          ],
+          "index_1": [
+            0.5232989222522139,
+            0.3903086995290083,
+            0.8232238829716754
+          ],
+          "middle_1": [
+            0.5052883600653968,
+            0.39128455067421775,
+            0.7691529354640874
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          0.3895244864608674,
+          0.09565344630090038,
+          0.8436924918637554
+        ],
+        "quaternion_wxyz": [
+          0.9993655785289051,
+          0.02893532931222995,
+          -0.016519577878680115,
+          0.012581363832684857
+        ],
+        "target": [
+          0.3864918050007497,
+          -0.08638258084767989,
+          0.871566637729075
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            0.4523145890665948,
+            0.15918941961709454,
+            0.8494313514792835
+          ],
+          "index_1": [
+            0.5535820080812872,
+            0.09339363774118528,
+            0.8774332076663333
+          ],
+          "middle_1": [
+            0.5554225455155709,
+            0.09671380682738816,
+            0.8205597613209995
+          ]
+        }
+      }
+    },
+    "hand_contacts": [],
+    "object_joints": {},
+    "official_task_success": false,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": false,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": false,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": true,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": false,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": false,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  }
+}

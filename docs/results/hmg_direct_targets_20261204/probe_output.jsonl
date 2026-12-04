@@ -1,0 +1,4 @@
+{"ready": true}
+{"raw_output": "{\"walk\":[0,0],\"wrist\":[0,0,0],\"grip\":0}", "latency_s": 2.72468006843701, "id": 0}
+{"raw_output": "{\"walk\":[0,0],\"wrist\":[0,0,0],\"grip\":0}", "latency_s": 1.337688212748617, "id": 4}
+{"raw_output": "{\"walk\":[0,0],\"wrist\":[0,0,0],\"grip\":0}", "latency_s": 1.3443042282015085, "id": 12}
