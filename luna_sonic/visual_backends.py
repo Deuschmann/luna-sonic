@@ -64,6 +64,30 @@ class GPTStrategy:
         return strategy, dict(request=payload, strategy=asdict(strategy), response_id=response.id,
                               usage=response.usage.model_dump() if response.usage else None)
 
+    def correct(self, goal, image_path, state, feedback):
+        response = self.client.responses.create(
+            model=self.model, store=False, max_output_tokens=400, reasoning={'effort': 'low'},
+            instructions=(
+                'Revise the next subgoal for a humanoid based on its head-camera image and failed motions. '
+                'The local model chooses short walking, wrist translation, wrist rotation, and finger actions. '
+                'Give one concrete correction to the current strategy, expressed in the robot frame. '
+                'Use measured progress to avoid repeating an ineffective approach. '
+                'Treat contact as uncertain and do not invent object coordinates.'),
+            input=[{'role': 'user', 'content': [
+                {'type': 'input_text', 'text': json.dumps(dict(goal=goal, state=state, recent_feedback=feedback))},
+                {'type': 'input_image', 'image_url': 'data:image/png;base64,'+
+                 base64.b64encode(Path(image_path).read_bytes()).decode()}]}],
+            text={'format': {'type': 'json_schema', 'name': 'revised_subgoal', 'strict': True,
+                             'schema': {'type': 'object', 'properties': {'subgoal': {'type': 'string'}},
+                                        'required': ['subgoal'], 'additionalProperties': False}}})
+        if response.status != 'completed' or not response.output_text:
+            raise ValueError('No completed correction')
+        subgoal = json.loads(response.output_text)['subgoal'].strip()
+        if not subgoal or len(subgoal) > 600:
+            raise ValueError('Invalid corrective subgoal')
+        return dict(subgoal=subgoal, model=response.model,
+                    usage=response.usage.model_dump() if response.usage else None)
+
     def close(self):
         self.client.close()
 

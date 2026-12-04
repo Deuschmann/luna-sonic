@@ -55,6 +55,15 @@ def local_prompt(strategy, state, feedback, menu):
     return ' '.join(facts)
 
 
+def lift_confirmed(evidence, grasp_feedback):
+    return any(evidence.get(side+'_wrist_rise_m', 0.) >= .10
+               and evidence.get(side+'_closing_resistance_rad', 0.) > .12
+               and evidence.get(side+'_upward_image_motion_px', 0.) >= 24
+               and (not grasp_feedback or (evidence.get(side+'_opposition_ticks', 0) >= 5
+                                            and not evidence.get(side+'_grip_interrupted', True)))
+               for side in ('left', 'right'))
+
+
 def run(args):
     from .software_render import select_software_egl
     select_software_egl()
@@ -68,7 +77,8 @@ def run(args):
     from ..api_config import APISettings
     from ..visual_backends import GPTStrategy, LocalVisionWorker
 
-    calibrated_profile = args.lockstep or args.calibrated_profile
+    local_pickup = args.local_pickup or args.dispatch_pickup
+    calibrated_profile = args.lockstep or args.calibrated_profile or local_pickup
     args.output.mkdir(parents=True, exist_ok=False)
     hashes = {s: hashlib.sha256((ROOT/s).read_bytes()).hexdigest() for s in CODE_SOURCES}
     manifest = ROOT.parent/'models/vision_jev/manifest.json'
@@ -118,9 +128,9 @@ def run(args):
 
     try:
         scripted = args.scripted_primitives is not None
-        if not scripted:
+        if not scripted and (not local_pickup or args.dispatch_pickup):
             worker = LocalVisionWorker(ROOT, args.output/'vision_worker.log', args.device, args.gpu, args.backend)
-        if not scripted and not args.strategy_file:
+        if not scripted and not args.strategy_file and not local_pickup:
             planner = GPTStrategy(APISettings.load(ROOT/'.env'))
         source = ROOT.parent/'humanoidmimicgen/external/source_demo/datasets'/args.task/'demo.hdf5'
         robot = HMGTaskSonic(args.task, ROOT.parent/'SONIC', source, sensor_control=True)
@@ -140,10 +150,12 @@ def run(args):
         instruction = robot.env.base_env.scene.instruction  # Task text, not state or scoring information.
         event('initialized', observation_channels=['head_rgb', 'encoders', 'pelvis_imu'],
               task=instruction, scripted=scripted, static_strategy=bool(args.strategy_file),
-              lockstep=args.lockstep, calibrated_profile=calibrated_profile, stabilize_reach=args.stabilize_reach,
+              local_pickup=local_pickup, dispatch_pickup=args.dispatch_pickup, lockstep=args.lockstep,
+              calibrated_profile=calibrated_profile, stabilize_reach=args.stabilize_reach,
               grasp_feedback=args.grasp_feedback)
         physics_wall = time.monotonic()
         next_tick_wall = physics_wall
+        pickup_dispatched = not args.dispatch_pickup
         script_index = 0
         next_script = 0
         last_hold_observation = -1000
@@ -219,7 +231,31 @@ def run(args):
                     outcome, error = 'local_inference_error', type(exc).__name__
                     break
 
-            if scripted:
+            if local_pickup:
+                # The pickup tool executes its visual servo internally at a fixed sensor cadence.
+                if robot.tick % 45 == 0:
+                    evidence, grounded = adapter.visual_context()
+                    if not pickup_dispatched and choice_count < args.max_choices:
+                        path, state = snapshot()
+                        response = worker.decide(dict(task_type='choice', image=str(path),
+                            state_text=f'Goal: {instruction} Target visible: {evidence["target_visible"]}.',
+                            question='Which tool can carry out the requested robot task?',
+                            options=[dict(id='pickup', text='Use the local vision-guided pickup tool to approach, align, grip and lift the visible target.'),
+                                     dict(id='hold', text='Hold and observe because the target is unclear.')]))
+                        choice_count += 1
+                        pickup_dispatched = response['action'] == 'pickup'
+                        event('pickup_dispatch_decision', image=path.name, observation=state, response=response)
+                    raised = lift_confirmed(evidence, args.grasp_feedback)
+                    lifted_since = (robot.tick if lifted_since is None else lifted_since) if raised else None
+                    if lifted_since is not None and robot.tick-lifted_since >= 60:
+                        outcome = 'sensor_confirmed_lift'
+                        event('sensor_confirmed_lift', evidence=compact(evidence), first_tick=lifted_since)
+                        break
+                    name = next(iter(grounded), 'hold') if pickup_dispatched else 'hold'
+                    status = adapter.start(name)
+                    actual_commands.append(dict(tick=robot.tick, action=name, status=status))
+                    event('pickup_feedback', action=name, status=status, evidence=compact(evidence))
+            elif scripted:
                 if robot.tick >= next_script and script_index < len(args.scripted_primitives):
                     name = args.scripted_primitives[script_index]
                     status = adapter.start(name)
@@ -258,13 +294,7 @@ def run(args):
                     path, state = snapshot()
                     ticket = sensors.ticket(task_version, strategy_version)
                     evidence, grounded = adapter.visual_context()
-                    raised = any(evidence.get(s+'_wrist_rise_m', 0.) >= .10
-                                 and evidence.get(s+'_closing_resistance_rad', 0.) > .12
-                                 and evidence.get(s+'_upward_image_motion_px', 0.) >= 24
-                                 and (not args.grasp_feedback or (
-                                     evidence.get(s+'_opposition_ticks', 0) >= 5
-                                     and not evidence.get(s+'_grip_interrupted', True)))
-                                 for s in ('left', 'right'))
+                    raised = lift_confirmed(evidence, args.grasp_feedback)
                     lifted_since = (robot.tick if lifted_since is None else lifted_since) if raised else None
                     if lifted_since is not None and robot.tick-lifted_since >= 60:
                         outcome = 'sensor_confirmed_lift'
@@ -352,17 +382,8 @@ def run(args):
         if worker is not None:
             worker.close()
         evaluation = robot.observe() if robot is not None else None
-        video_error = None
-        if video is not None:
-            try:
-                video.write(robot)
-            except Exception as exc:
-                video_error = type(exc).__name__
-        if sensors is not None:
-            sensors.close()
-        if robot is not None:
-            robot.close()
-        result = dict(task=args.task, outcome=outcome, error=error, video_error=video_error,
+        result = dict(task=args.task, outcome=outcome, error=error, video_error=None,
+                      video_pending=video is not None,
                       simulation_seconds=len(scores)/50, any_success=any(scores),
                       final_success=bool(evaluation and evaluation['official_task_success']),
                       success_frames=sum(scores), evaluation_only=evaluation,
@@ -381,12 +402,27 @@ def run(args):
                       backend=args.backend,
                       confidence_threshold=args.threshold if args.backend == 'heads' else None,
                       calibration_scope='upstream static tasks, not robotics' if args.backend == 'heads' else 'uncalibrated SFT generation',
-                      mode='scripted_diagnostic' if args.scripted_primitives else
+                      mode='vision_dispatch_pickup' if args.dispatch_pickup else 'local_pickup' if local_pickup else
+                           'scripted_diagnostic' if args.scripted_primitives else
                            'fixed_strategy_live_vision' if args.strategy_file else 'gpt_vision_sonic',
                       code_sha256=hashes, commands=actual_commands, wall_seconds=time.monotonic()-started)
         (args.output/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False))
         np.savez_compressed(args.output/'trajectory.npz', qpos=np.asarray(joints), body_targets=np.asarray(targets))
         stream.close()
+        try:
+            if video is not None:
+                try:
+                    video.write(robot)
+                except Exception as exc:
+                    result['video_error'] = type(exc).__name__
+                result['video_pending'] = False
+                result['wall_seconds'] = time.monotonic()-started
+                (args.output/'result.json').write_text(json.dumps(result, indent=2, allow_nan=False))
+        finally:
+            if sensors is not None:
+                sensors.close()
+            if robot is not None:
+                robot.close()
         print(json.dumps({k:v for k,v in result.items() if k not in ('evaluation_only','commands','code_sha256')}), flush=True)
     return 0 if error is None else 2
 
@@ -416,6 +452,8 @@ def main():
     modes = p.add_mutually_exclusive_group()
     modes.add_argument('--strategy-file', type=Path)
     modes.add_argument('--scripted-primitives', choices=list(CATALOG), nargs='+')
+    modes.add_argument('--local-pickup', action='store_true', help='Execute the calibrated RGB pickup tool as one local skill')
+    modes.add_argument('--dispatch-pickup', action='store_true', help='Let Vision-Jev dispatch the calibrated local pickup tool')
     args = p.parse_args()
     if not (0 < args.seconds <= 120 and 0 <= args.max_requests <= 12 and 1 <= args.max_choices <= 200
             and 0 <= args.threshold <= 1 and 1 <= args.replan_seconds <= 15):
@@ -425,6 +463,8 @@ def main():
         p.error('Drill calibration requires live local inference on 05_drill_lift')
     if args.grasp_feedback and not args.stabilize_reach:
         p.error('Grasp feedback requires --stabilize-reach')
+    if (args.local_pickup or args.dispatch_pickup) and (args.task != '05_drill_lift' or args.lockstep):
+        p.error('The local RGB pickup tool is calibrated for Drill Lift')
     raise SystemExit(run(args))
 
 

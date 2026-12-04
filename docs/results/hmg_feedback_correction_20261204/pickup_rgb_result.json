@@ -1,0 +1,318 @@
+{
+  "task": "05_drill_lift",
+  "outcome": "sensor_confirmed_lift",
+  "error": null,
+  "video_error": null,
+  "simulation_seconds": 18.9,
+  "any_success": true,
+  "final_success": true,
+  "success_frames": 126,
+  "evaluation_only": {
+    "task": "05_drill_lift",
+    "instruction": "Pick up the drill.",
+    "time": 18.900000000000404,
+    "base": [
+      1.2010479138237056,
+      0.03873278533692966,
+      0.7819525088085763
+    ],
+    "base_quaternion_wxyz": [
+      0.9991846056223103,
+      0.009585764857636654,
+      -0.03804878850754381,
+      -0.009514551623279034
+    ],
+    "objects": {
+      "table": {
+        "position": [
+          2.0080322453166004,
+          0.011243799231032959,
+          0.0
+        ],
+        "quaternion_wxyz": [
+          0.010456566186947548,
+          0.0,
+          0.0,
+          -0.999945328617309
+        ],
+        "displacement": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "bottle": {
+        "position": [
+          1.6284303037584342,
+          0.04696090424264601,
+          1.0473860194499252
+        ],
+        "quaternion_wxyz": [
+          0.8863209666527059,
+          -0.10157492453297814,
+          0.24299171230377592,
+          0.38088411167914454
+        ],
+        "displacement": [
+          -0.11274104558746356,
+          0.0236647765052968,
+          0.24736501944992506
+        ]
+      }
+    },
+    "hands": {
+      "left": {
+        "position": [
+          1.3504282262948424,
+          0.18760022029094736,
+          0.8779973101154593
+        ],
+        "quaternion_wxyz": [
+          0.9912679749558087,
+          -0.05751542865246202,
+          0.11853965884860578,
+          0.005303449254144041
+        ],
+        "target": [
+          1.4165909738204485,
+          0.18321928317845995,
+          0.8826516660093173
+        ],
+        "closure": 0.0,
+        "fingertips": {
+          "thumb_2": [
+            1.4147140789161943,
+            0.12571273323996696,
+            0.8697753665100533
+          ],
+          "index_1": [
+            1.5173511655089387,
+            0.19494081381675313,
+            0.8661118199979398
+          ],
+          "middle_1": [
+            1.5039079024544308,
+            0.18425250817789815,
+            0.8116025705654604
+          ]
+        }
+      },
+      "right": {
+        "position": [
+          1.564033060209449,
+          -0.03292510704051714,
+          1.1974823870792963
+        ],
+        "quaternion_wxyz": [
+          0.9914436852353403,
+          0.091382908789783,
+          -0.005904746132158871,
+          0.09302535654971296
+        ],
+        "target": [
+          1.638193156943479,
+          -0.036296134053083934,
+          1.2318427211514171
+        ],
+        "closure": 1.0,
+        "fingertips": {
+          "thumb_2": [
+            1.6148154091452211,
+            0.038699439404397185,
+            1.2103651861755365
+          ],
+          "index_1": [
+            1.7116242260485448,
+            0.013804318608122125,
+            1.2343380501570511
+          ],
+          "middle_1": [
+            1.702833794668955,
+            0.02974108454331697,
+            1.179367937490804
+          ]
+        }
+      }
+    },
+    "hand_contacts": [
+      "bottle_body / gripper0_right_right_hand_index_1_link",
+      "bottle_body / gripper0_right_right_hand_middle_1_link",
+      "bottle_body / gripper0_right_right_hand_thumb_2_link",
+      "gripper0_left_left_hand_middle_1_link / table_main"
+    ],
+    "object_joints": {},
+    "official_task_success": true,
+    "success_criteria": {
+      "predicate": "AllCriteria",
+      "satisfied": true,
+      "criteria": [
+        {
+          "predicate": "NotCriteria",
+          "satisfied": true,
+          "criteria": {
+            "predicate": "IsInContact",
+            "satisfied": false,
+            "obj_a": "bottle",
+            "obj_b": "table"
+          }
+        },
+        {
+          "predicate": "IsPositionInRange",
+          "satisfied": true,
+          "target": "bottle",
+          "axis": 2,
+          "min": 0.9,
+          "max": "inf"
+        },
+        {
+          "predicate": "IsGrasped",
+          "satisfied": true,
+          "obj": "bottle",
+          "grippers": [
+            "left",
+            "right"
+          ]
+        }
+      ]
+    }
+  },
+  "api_requests_started": 0,
+  "api_responses_consumed": 0,
+  "local_requests": 0,
+  "strategy_version": 0,
+  "physics_ticks_while_gpt_pending": 0,
+  "active_motion_ticks_while_gpt_pending": 0,
+  "physics_ticks_while_local_pending": 0,
+  "planner_reference_calls": 21,
+  "vision_source_commit": "39b0e7ba798901ff4f948891972d4feca5aa159e",
+  "lockstep": false,
+  "calibrated_profile": true,
+  "stabilize_reach": false,
+  "grasp_feedback": false,
+  "peak_body_target_delta_rad": 1.1237779691401075,
+  "backend": "sft",
+  "confidence_threshold": null,
+  "calibration_scope": "uncalibrated SFT generation",
+  "mode": "gpt_vision_sonic",
+  "code_sha256": {
+    "luna_sonic/visual_control.py": "93b7f403dc8c1ece1dcac491287587a22ee77ec2e9f58f41463fe4acdba26c5f",
+    "luna_sonic/visual_backends.py": "d434ea9e41b31c20a04c9ed35ccdca2b5a021453c8c7609d183bc88d6252bbb3",
+    "luna_sonic/sim/hmg_visual_adapter.py": "6ba9cb3553bc9d05f235c98654642aac024387fad8716ed65f980bce49e77c4b",
+    "luna_sonic/sim/hmg_visual_loop.py": "b04e897b3670e91e0597ebd60453c5655239fe1db0980bc0fe8955b9cca9c530",
+    "luna_sonic/sim/hmg_rgb_target.py": "c30cc29fb581b76c776d849e76baaa6b70b0fca2d93477a83464d5b3557d92f3",
+    "luna_sonic/sim/hmg_suite.py": "09d8b4c55f4cb8b49ca82f8368dbe574daf3dc4752e06c1ba3acec7e9955440d",
+    "luna_sonic/sim/g1_sonic.py": "1fbf3870701f25827772242d1909bbffe1c043e1c82ea32e482c14245dd8faf3",
+    "luna_sonic/sim/sonic_native.py": "c6442712494577b1953bff798a19ac85fd18c79f8683c8d50af0d71dec8429d7",
+    "luna_sonic/sim/hmg_sensor_state.py": "29b165d3a0bb42f6886271348c49e29fcfc4309ac3d6ebbf755c848bc308fc28",
+    "luna_sonic/sim/hmg_episode_video.py": "ee58b215ce122fb144b2f544f08bdfe934b68fea2fd5cb23b30776ed6759334b",
+    "scripts/vision_jev_worker.py": "0275e1a9d32d188afe0d0a1f8ffc6532f5f3c8873d5b18efef3fb77767dedf23"
+  },
+  "commands": [
+    {
+      "tick": 0,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 45,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 90,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 135,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 180,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 225,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 270,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 315,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 360,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 405,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 450,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 495,
+      "action": "approach_visible_target",
+      "status": "accepted"
+    },
+    {
+      "tick": 540,
+      "action": "right_hand_clearance",
+      "status": "accepted"
+    },
+    {
+      "tick": 585,
+      "action": "right_hand_clearance",
+      "status": "accepted"
+    },
+    {
+      "tick": 630,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 675,
+      "action": "right_hand_align",
+      "status": "accepted"
+    },
+    {
+      "tick": 720,
+      "action": "right_fingers_grip",
+      "status": "accepted"
+    },
+    {
+      "tick": 765,
+      "action": "right_hand_raise",
+      "status": "accepted"
+    },
+    {
+      "tick": 810,
+      "action": "right_hand_raise",
+      "status": "accepted"
+    },
+    {
+      "tick": 855,
+      "action": "right_hand_raise",
+      "status": "accepted"
+    },
+    {
+      "tick": 900,
+      "action": "right_hand_raise",
+      "status": "accepted"
+    }
+  ],
+  "wall_seconds": 125.0498091080226
+}
