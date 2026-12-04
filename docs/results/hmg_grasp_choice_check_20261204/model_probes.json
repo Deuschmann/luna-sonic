@@ -1,0 +1,202 @@
+[
+  {
+    "tick": 1413,
+    "input": {
+      "task_type": "choice",
+      "image": "rgb_1413.png",
+      "state_text": "Task: Approach the visible yellow and black drill while it is out of arm reach. Keep the right hand open while walking. When within reach, move the right wrist toward the handle, close only when fingers surround the handle, then lift and hold the drill.\nRobot measurements: {\"base_estimate_m\": [1.242, 0.056, 0.788], \"right_wrist_m\": [0.372, -0.133, 0.166], \"right_fingers_rad\": [0.001, 0.009, -0.0, 0.001, 0.0, 0.002, 0.001], \"grip\": 0.0}",
+      "question": "Which one action should the robot perform next to make progress on the task?",
+      "options": [
+        {
+          "id": "walk_forward",
+          "text": "Walk forward one short step"
+        },
+        {
+          "id": "walk_back",
+          "text": "Walk backward one short step"
+        },
+        {
+          "id": "walk_left",
+          "text": "Step to the left"
+        },
+        {
+          "id": "walk_right",
+          "text": "Step to the right"
+        },
+        {
+          "id": "hand_forward",
+          "text": "Move the right hand 5 cm forward"
+        },
+        {
+          "id": "hand_back",
+          "text": "Move the right hand 5 cm backward"
+        },
+        {
+          "id": "hand_left",
+          "text": "Move the right hand 5 cm left"
+        },
+        {
+          "id": "hand_right",
+          "text": "Move the right hand 5 cm right"
+        },
+        {
+          "id": "hand_up",
+          "text": "Move the right hand 5 cm up"
+        },
+        {
+          "id": "hand_down",
+          "text": "Move the right hand 5 cm down"
+        },
+        {
+          "id": "open",
+          "text": "Open the right fingers"
+        },
+        {
+          "id": "close",
+          "text": "Close the right fingers"
+        },
+        {
+          "id": "hold",
+          "text": "Hold still and keep the current hand position and grip"
+        }
+      ],
+      "allowed_history": [
+        {
+          "action": "hand_forward"
+        }
+      ]
+    },
+    "vision_jev": {
+      "action": "hand_forward",
+      "tick": 1443,
+      "raw_output": "{\"choice\":\"hand_forward\"}",
+      "latency_s": 0.6875894297845662
+    },
+    "gpt": {
+      "tick": 1413,
+      "model": "gpt-6-luna",
+      "latency_s": 7.221896474715322,
+      "status": "completed",
+      "output": {
+        "choice": "walk_forward",
+        "reason": "The drill is still just ahead of the hand, so take a short step forward while keeping the grip open."
+      },
+      "usage": {
+        "input_tokens": 910,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 249,
+        "output_tokens_details": {
+          "reasoning_tokens": 208
+        },
+        "total_tokens": 1159
+      }
+    }
+  },
+  {
+    "tick": 1960,
+    "input": {
+      "task_type": "choice",
+      "image": "rgb_1960.png",
+      "state_text": "Task: Approach the visible yellow and black drill while it is out of arm reach. Keep the right hand open while walking. When within reach, move the right wrist toward the handle, close only when fingers surround the handle, then lift and hold the drill.\nRobot measurements: {\"base_estimate_m\": [1.278, 0.03, 0.789], \"right_wrist_m\": [0.414, -0.152, 0.233], \"right_fingers_rad\": [-0.001, 0.007, -0.0, -0.0, -0.0, -0.0, -0.0], \"grip\": 0.0}",
+      "question": "Which one action should the robot perform next to make progress on the task?",
+      "options": [
+        {
+          "id": "walk_forward",
+          "text": "Walk forward one short step"
+        },
+        {
+          "id": "walk_back",
+          "text": "Walk backward one short step"
+        },
+        {
+          "id": "walk_left",
+          "text": "Step to the left"
+        },
+        {
+          "id": "walk_right",
+          "text": "Step to the right"
+        },
+        {
+          "id": "hand_forward",
+          "text": "Move the right hand 5 cm forward"
+        },
+        {
+          "id": "hand_back",
+          "text": "Move the right hand 5 cm backward"
+        },
+        {
+          "id": "hand_left",
+          "text": "Move the right hand 5 cm left"
+        },
+        {
+          "id": "hand_right",
+          "text": "Move the right hand 5 cm right"
+        },
+        {
+          "id": "hand_up",
+          "text": "Move the right hand 5 cm up"
+        },
+        {
+          "id": "hand_down",
+          "text": "Move the right hand 5 cm down"
+        },
+        {
+          "id": "open",
+          "text": "Open the right fingers"
+        },
+        {
+          "id": "close",
+          "text": "Close the right fingers"
+        },
+        {
+          "id": "hold",
+          "text": "Hold still and keep the current hand position and grip"
+        }
+      ],
+      "allowed_history": [
+        {
+          "action": "walk_forward"
+        }
+      ]
+    },
+    "vision_jev": {
+      "action": "hand_forward",
+      "tick": 1993,
+      "raw_output": "{\"choice\":\"hand_forward\"}",
+      "latency_s": 1.0781264919787645
+    },
+    "gpt": {
+      "tick": 1960,
+      "model": "gpt-6-luna",
+      "latency_s": 3.683197859209031,
+      "status": "completed",
+      "output": {
+        "choice": "walk_forward",
+        "reason": "The drill is still ahead of the open right hand, so take another short step closer before reaching for its handle."
+      },
+      "usage": {
+        "input_tokens": 910,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          }
+        },
+        "output_tokens": 277,
+        "output_tokens_details": {
+          "reasoning_tokens": 235
+        },
+        "total_tokens": 1187
+      }
+    }
+  }
+]

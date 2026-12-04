@@ -7,6 +7,10 @@ import math
 from pathlib import Path
 import time
 
+import numpy as np
+from scipy.spatial.transform import Rotation
+
+from .hmg_tasks import TaskDecision
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -73,15 +77,46 @@ def target_prompt(goal, state):
     )
 
 
+class MotionTargets:
+    def __init__(self, robot, body):
+        robot.planner.frames[:, :7] = np.r_[body.base, body.quaternion]
+        yaw = Rotation.from_euler('z', body.heading)
+        self.facing = self.movement = body.heading
+        self.positions = {s: yaw.inv().apply(body.wrists[s]-body.base) for s in robot.hands}
+        self.orientations = {s: yaw.inv()*Rotation.from_quat(body.wrist_quaternions[s], scalar_first=True)
+                             for s in robot.hands}
+        self.walk, self.grip, self.expires = (0., 0.), 0., 0
+
+    def expire(self, tick):
+        if tick >= self.expires:
+            self.walk = (0., 0.)
+
+    def apply(self, target, tick, body, yaw, generic_choices):
+        if any(target['wrist']):
+            proposal = yaw.inv().apply(body.wrists['right']-body.base)+target['wrist']
+            if not (-.15 <= proposal[0] <= .65 and abs(proposal[1]) <= .55 and abs(proposal[2]) <= .50):
+                raise ValueError('Wrist target outside workspace')
+            self.positions['right'] = proposal
+        self.walk, self.grip, self.expires = target['walk'], target['grip'], tick+45
+        if generic_choices and any(self.walk):
+            self.expires = tick+100
+        self.movement = math.remainder(body.heading+math.atan2(self.walk[1], self.walk[0]), 2*math.pi)
+
+    def command(self, body, yaw):
+        speed = math.hypot(*self.walk)
+        return replace(TaskDecision.idle(), mode='walk' if speed else 'idle', speed=speed,
+                       facing_yaw=self.facing, movement_yaw=self.movement, right_hand_closure=self.grip,
+                       **{f'{s}_grasp_position': (body.base+yaw.apply(p)).tolist() for s, p in self.positions.items()},
+                       **{f'{s}_wrist_quaternion': (yaw*r).as_quat(scalar_first=True).tolist()
+                          for s, r in self.orientations.items()})
+
+
 def run(args):
     from .software_render import select_software_egl
     select_software_egl()
-    import numpy as np
-    from scipy.spatial.transform import Rotation
     from humanoidmimicgen.dataset_playback import get_task_success
     from .hmg_suite import HMGTaskSonic
     from .hmg_visual_adapter import RGBSensors
-    from .hmg_tasks import TaskDecision
     from .hmg_episode_video import EpisodeVideo
     from .render import png_bytes
     from ..visual_backends import LocalVisionWorker
@@ -96,15 +131,7 @@ def run(args):
         sensors = RGBSensors(robot)
         video = EpisodeVideo(robot, out/'episode.mp4', 10)
         goal = args.goal or robot.env.base_env.scene.instruction
-        body = sensors.body()
-        robot.planner.frames[:, :7] = np.r_[body.base, body.quaternion]
-        yaw = Rotation.from_euler('z', body.heading)
-        facing = body.heading
-        positions = {s: yaw.inv().apply(body.wrists[s]-body.base) for s in robot.hands}
-        orientations = {s: yaw.inv()*Rotation.from_quat(body.wrist_quaternions[s], scalar_first=True)
-                        for s in robot.hands}
-        walk, grip, expires = (0., 0.), 0., 0
-        movement = facing
+        motion = MotionTargets(robot, sensors.body())
         pending = None
         previous_action = None
         generic_choices = getattr(args, 'generic_choices', False)
@@ -120,8 +147,7 @@ def run(args):
                 tick = robot.tick
                 body = sensors.body()
                 yaw = Rotation.from_euler('z', body.heading)
-                if tick >= expires:
-                    walk = (0., 0.)
+                motion.expire(tick)
                 if pending is not None and pending[0].done():
                     future, issued, base = pending
                     pending = None
@@ -129,31 +155,23 @@ def run(args):
                     try:
                         if tick-issued > 100 or np.linalg.norm(body.base-base) > .14:
                             raise ValueError('Observation expired')
-                        target = (choice_targets(output['action'], grip) if generic_choices
+                        target = (choice_targets(output['action'], motion.grip) if generic_choices
                                   else parse_targets(output['raw_output']))
-                        if any(target['wrist']):
-                            proposal = yaw.inv().apply(body.wrists['right']-body.base)+target['wrist']
-                            if not (-.15 <= proposal[0] <= .65 and abs(proposal[1]) <= .55 and abs(proposal[2]) <= .50):
-                                raise ValueError('Wrist target outside workspace')
-                            positions['right'] = proposal
-                        walk, grip, expires = target['walk'], target['grip'], tick+45
-                        if generic_choices and any(walk):
-                            # Give SONIC time to establish a gait before requesting a new action.
-                            expires = tick+100
-                            next_request = expires
-                        # Resolve the robot-relative command once, as SONIC's planner expects.
-                        movement = math.remainder(body.heading+math.atan2(walk[1], walk[0]), 2*math.pi)
+                        motion.apply(target, tick, body, yaw, generic_choices)
+                        if generic_choices and any(motion.walk):
+                            next_request = motion.expires
                         previous_action = output.get('action')
                         accepted += 1
                         event('targets_applied', targets=target, **output)
                     except (ValueError, KeyError) as exc:
                         invalid += 1
-                        walk = (0., 0.)
+                        motion.walk = (0., 0.)
                         event('targets_rejected', reason=str(exc), **output)
                 if pending is None and tick >= next_request and requests < args.max_requests:
                     state = dict(base_estimate_m=body.base.round(3).tolist(),
                                  right_wrist_m=yaw.inv().apply(body.wrists['right']-body.base).round(3).tolist(),
-                                 right_fingers_rad=robot.data.qpos[sensors.finger_q['right']].round(3).tolist(), grip=grip)
+                                 right_fingers_rad=robot.data.qpos[sensors.finger_q['right']].round(3).tolist(),
+                                 grip=motion.grip)
                     image = out/f'rgb_{requests:03d}.png'
                     image.write_bytes(png_bytes(sensors.image()))
                     sample = (choice_sample(goal, state, image, previous_action) if generic_choices else
@@ -162,19 +180,14 @@ def run(args):
                     next_request = tick+20
                     requests += 1
                     event('targets_requested', observation=state, image=image.name)
-                speed = math.hypot(*walk)
-                command = replace(TaskDecision.idle(), mode='walk' if speed else 'idle', speed=speed,
-                                  facing_yaw=facing, movement_yaw=movement, right_hand_closure=grip,
-                                  **{f'{s}_grasp_position': (body.base+yaw.apply(positions[s])).tolist() for s in robot.hands},
-                                  **{f'{s}_wrist_quaternion': (yaw*orientations[s]).as_quat(scalar_first=True).tolist()
-                                     for s in robot.hands})
+                command = motion.command(body, yaw)
                 pending_steps += pending is not None
-                moving_steps += bool(speed)
+                moving_steps += bool(command.speed)
                 robot.advance(command, measured_body=body)
                 scores.append(bool(get_task_success(robot.env)))
                 trajectory.append(robot.data.qpos.copy())
                 if robot.tick%10 == 0:
-                    video.record(robot, previous_action or ('direct walk' if speed else 'direct wrist / hold'))
+                    video.record(robot, previous_action or ('direct walk' if command.speed else 'direct wrist / hold'))
                 deadline = max(deadline+.02, time.monotonic())
                 time.sleep(max(0., deadline-time.monotonic()))
             if pending is not None:
