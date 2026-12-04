@@ -138,7 +138,8 @@ def run(args):
                             positions['right'] = proposal
                         walk, grip, expires = target['walk'], target['grip'], tick+45
                         if generic_choices and any(walk):
-                            # A discrete step gets its full execution window before a fresh choice.
+                            # Give SONIC time to establish a gait before requesting a new action.
+                            expires = tick+100
                             next_request = expires
                         # Resolve the robot-relative command once, as SONIC's planner expects.
                         movement = math.remainder(body.heading+math.atan2(walk[1], walk[0]), 2*math.pi)
